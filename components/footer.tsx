@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { links } from "@/lib/content";
+import { Mark } from "./header";
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-about">
+            <Link href="/" className="brand">
+              <Mark />
+              <span>
+                Imperial<span className="brand-light">DAO</span>
+              </span>
+            </Link>
+            <p>
+              Imperial Fintech &amp; Blockchain Society.
+              <br />
+              Research with conviction. Build with purpose.
+            </p>
+            <span className="micro">IMPERIAL COLLEGE LONDON</span>
+          </div>
+          <div className="footer-links">
+            <span className="micro">EXPLORE</span>
+            {["About", "Research", "Events", "Software"].map((item) => (
+              <Link key={item} href={`/${item.toLowerCase()}`}>
+                {item}
+              </Link>
+            ))}
+          </div>
+          <div className="footer-links">
+            <span className="micro">FIND US ELSEWHERE</span>
+            {(
+              ["instagram", "linkedin", "x", "youtube", "whatsapp"] as const
+            ).map((item) => (
+              <a key={item} href={links[item]}>
+                {
+                  {
+                    instagram: "Instagram",
+                    linkedin: "LinkedIn",
+                    x: "X / Twitter",
+                    youtube: "YouTube",
+                    whatsapp: "WhatsApp",
+                  }[item]
+                }
+                <ArrowUpRight size={13} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} ImperialDAO</span>
+          <span>Student led. Community driven.</span>
+          <a href={links.linktree}>
+            All our links <ArrowUpRight size={12} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

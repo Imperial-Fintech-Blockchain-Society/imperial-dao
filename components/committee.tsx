@@ -1,0 +1,62 @@
+"use client";
+import { useState } from "react";
+import { Users, ArrowUpRight } from "lucide-react";
+import { committee } from "@/lib/content";
+import { EmptyState } from "./ui";
+export function Committee() {
+  const [tab, setTab] = useState("Current committee");
+  const people = committee.filter(
+    (p) => p.current === (tab === "Current committee"),
+  );
+  return (
+    <>
+      <div className="tabs" role="group" aria-label="Committee archive">
+        {["Current committee", "Past committees"].map((t) => (
+          <button
+            className={tab === t ? "active" : ""}
+            onClick={() => setTab(t)}
+            key={t}
+            aria-pressed={tab === t}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {people.length ? (
+        <div className="people-grid">
+          {people.map((p) => (
+            <article className="person" key={`${p.name}-${p.year}`}>
+              <span className="person-initials">
+                {p.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")}
+              </span>
+              <span className="micro">{p.year}</span>
+              <h3>{p.name}</h3>
+              <p>{p.role}</p>
+              {p.linkedin && (
+                <a className="text-link" href={p.linkedin}>
+                  LinkedIn <ArrowUpRight size={16} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title={
+            tab === "Current committee"
+              ? "Meet the committee, soon."
+              : "Our story is still being collected."
+          }
+          icon={<Users size={26} />}
+        >
+          {tab === "Current committee"
+            ? "The current committee directory will be published here once confirmed. In the meantime, meet the society through our community."
+            : "Past committee members will be recognised here as we bring our society archive together."}
+        </EmptyState>
+      )}
+    </>
+  );
+}

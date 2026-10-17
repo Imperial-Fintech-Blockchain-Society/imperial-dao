@@ -1,0 +1,99 @@
+// Public links verified against https://linktr.ee/blockchain_ic.
+export const links = {
+  membership:
+    "https://www-s.imperialcollegeunion.org/shop/product/2179-blockchain-membership-26-27",
+  whatsapp: "https://chat.whatsapp.com/DzjUl923jBVJW586ULhzBs",
+  instagram: "https://www.instagram.com/imperialfintech_",
+  linkedin: "https://www.linkedin.com/company/imperial-blockchain/",
+  x: "https://x.com/iclblockchain",
+  youtube: "https://www.youtube.com/@ImperialBlockchainFintech",
+  linktree: "https://linktr.ee/blockchain_ic",
+  consensus: "https://ifbsconsensus.com",
+};
+export type CommitteeMember = {
+  name: string;
+  role: string;
+  year: string;
+  current: boolean;
+  linkedin?: string;
+};
+export type ResearchItem = {
+  title: string;
+  type: "Article" | "Investment pitch" | "Slides";
+  topic: string;
+  date: string;
+  author: string;
+  url: string;
+  description: string;
+};
+export type SocietyEvent = {
+  title: string;
+  date: string;
+  endDate?: string;
+  time: string;
+  location: string;
+  description?: string;
+  type: "Trading" | "Engineering" | "Community";
+  url?: string;
+};
+// Committee and events supplied by the society. Add approved research when available.
+export const committee: CommitteeMember[] = [
+  {
+    name: "Eren Geridonmez",
+    role: "Co-president",
+    year: "2026–27",
+    current: true,
+  },
+  { name: "May Yu", role: "Co-president", year: "2026–27", current: true },
+  { name: "Yin Chun", role: "Treasurer", year: "2026–27", current: true },
+  {
+    name: "Zak Nowshadi",
+    role: "Head of ImperialDAO",
+    year: "2026–27",
+    current: true,
+  },
+  { name: "Qi Z.", role: "Head of Marketing", year: "2026–27", current: true },
+  {
+    name: "Kieran Kwa",
+    role: "Head of Outreach",
+    year: "2026–27",
+    current: true,
+  },
+];
+export const research: ResearchItem[] = [];
+// Event dates use YYYY-MM-DD and are interpreted as Europe/London calendar dates.
+export const events: SocietyEvent[] = [
+  {
+    title: "Frontiers in AI — Microsoft AI talk",
+    date: "2026-10-16",
+    time: "To be announced",
+    location: "To be announced",
+    type: "Community",
+  },
+  {
+    title: "Intro to ImperialDAO",
+    description:
+      "An introduction led by members of the Imperial blockchain team.",
+    date: "2026-10-21",
+    time: "To be announced",
+    location: "To be announced",
+    type: "Community",
+  },
+  {
+    title: "Hackathon workshop week — Google DeepMind & partners",
+    description:
+      "A week of sessions from Google DeepMind and partner companies.",
+    date: "2026-10-26",
+    endDate: "2026-10-30",
+    time: "To be announced",
+    location: "To be announced",
+    type: "Engineering",
+  },
+  {
+    title: "Hackathon — Google DeepMind & partners",
+    date: "2026-10-31",
+    time: "To be announced",
+    location: "To be announced",
+    type: "Engineering",
+  },
+];
