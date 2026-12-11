@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { palette, contrastRatio } from "../lib/theme.ts";
+import { palette, contrastRatio, focusRing } from "../lib/theme.ts";
 test("contrastRatio matches known values", () => {
   assert.equal(Math.round(contrastRatio("#000000", "#ffffff") * 10) / 10, 21);
   assert.equal(contrastRatio("#0B1240", "#0B1240"), 1);
@@ -24,4 +24,9 @@ test("orange is retired from the palette", () => {
 test("focus outline colours meet 3:1 against their backgrounds", () => {
   assert.ok(contrastRatio(palette.navy, palette.paper) >= 3);
   assert.ok(contrastRatio(palette.paper, palette.navy) >= 3);
+});
+test("focus ring colour is at least 3:1 on every background it sits on", () => {
+  assert.ok(contrastRatio(focusRing.onLight, palette.paper) >= 3);
+  assert.ok(contrastRatio(focusRing.onDark, palette.navy) >= 3);
+  assert.ok(contrastRatio(focusRing.onDark, palette.ink) >= 3);
 });

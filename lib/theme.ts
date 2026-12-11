@@ -8,6 +8,9 @@ export const palette = {
   navySoft: "#2f3f8f",
 } as const;
 
+/** Keyboard focus outline colour: navy on light surfaces, paper on navy/ink surfaces. */
+export const focusRing = { onLight: palette.navy, onDark: palette.paper } as const;
+
 function channel(v: number): number {
   const s = v / 255;
   return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;

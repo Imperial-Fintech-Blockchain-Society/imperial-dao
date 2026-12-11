@@ -17,7 +17,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header-h) + 1px); /* header border */
 }
 body {
   margin: 0;
@@ -765,7 +765,11 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 .site-footer p {
   color: #c9cde0;
 }
-.site-footer a:focus-visible {
+/* Navy/ink surfaces: the global navy outline would be invisible. */
+.site-footer :is(a, button, input):focus-visible,
+.consensus-section :is(a, button, input):focus-visible,
+.software-feature :is(a, button, input):focus-visible,
+.manifesto-strip :is(a, button, input):focus-visible {
   outline-color: var(--paper);
 }
 .footer-top {

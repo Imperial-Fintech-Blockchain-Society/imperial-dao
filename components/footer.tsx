@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
-import { Mark } from "./header";
 export function Footer() {
   return (
     <footer className="site-footer">
