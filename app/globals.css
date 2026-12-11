@@ -324,59 +324,51 @@ h3 {
   font-size: 8px;
   color: var(--muted);
 }
-.globe-art {
-  position: relative;
-  width: 100%;
-  max-width: 530px;
-  justify-self: end;
-  margin-top: 10px;
-  margin-left: 0;
+/* Scattered crest pieces may drift past the viewport edge while assembling. */
+#main-content {
+  overflow-x: clip;
 }
-.globe-art > svg {
+.hero-crest {
+  position: relative;
+  width: min(100%, 330px);
+  justify-self: center;
+  margin-top: 10px;
+  text-align: center;
+}
+.hero-crest-art {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
+  overflow: visible;
+  fill: var(--navy);
 }
-.art-note {
-  position: absolute;
-  left: 15%;
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: var(--muted);
+.hero-motto {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--navy);
 }
-.art-note-top {
-  top: 0;
-  display: flex;
-  gap: 8px;
-  align-items: center;
+/* Before the animation takes over, hide only when JavaScript is running, so
+   no-JS visitors get the assembled crest and motto. A delayed reveal keeps
+   them visible even if the script never starts. */
+html.js .hero-crest:not([data-ready]) .hero-crest-art,
+html.js .hero-crest:not([data-ready]) .hero-motto {
+  opacity: 0;
+  animation: hero-crest-failsafe 0s 2.5s forwards;
 }
-.art-note-top i {
-  height: 4px;
-  width: 4px;
-  background: var(--orange);
+@keyframes hero-crest-failsafe {
+  to {
+    opacity: 1;
+  }
 }
-.art-note-bottom {
-  bottom: 4%;
-  left: 13%;
-  right: 9%;
-  display: flex;
-  justify-content: space-between;
-}
-.globe-tag {
-  position: absolute;
-  right: -8px;
-  top: 63%;
-  background: var(--paper);
-  border: 1px solid #ddd7c9;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 20px #74654c08;
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero-crest:not([data-ready]) .hero-crest-art,
+  html.js .hero-crest:not([data-ready]) .hero-motto {
+    opacity: 1;
+    animation: none;
+  }
 }
 .manifesto-strip {
   background: var(--ink);
@@ -1358,9 +1350,6 @@ h3 {
   .hero h1 {
     font-size: 86px;
   }
-  .globe-art {
-    max-width: 530px;
-  }
 }
 @media (max-width: 1150px) {
   .container {
@@ -1387,14 +1376,6 @@ h3 {
   }
   .hero-actions .text-link {
     font-size: 11px;
-  }
-  .hero .globe-art {
-    margin-right: -15px;
-  }
-  .globe-tag {
-    right: 0;
-    font-size: 6px;
-    padding: 8px;
   }
   .consensus-layout {
     gap: 50px;
@@ -1506,18 +1487,12 @@ h3 {
     font-size: 11px;
     gap: 6px;
   }
-  .globe-art {
-    width: min(100%, 390px);
-    justify-self: center;
-    margin-top: 24px !important;
-    margin-right: 0 !important;
+  .hero-crest {
+    width: min(100%, 250px);
+    margin-top: 16px;
   }
-  .globe-tag {
-    font-size: 7px;
-    right: 0;
-  }
-  .art-note {
-    font-size: 6px;
+  .hero-motto {
+    font-size: 17px;
   }
   .hero-side {
     display: none;

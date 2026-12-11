@@ -7,7 +7,8 @@ import {
   Code2,
   GitBranch,
 } from "lucide-react";
-import { Globe, TradingArt, EngineeringArt } from "@/components/art";
+import { TradingArt, EngineeringArt } from "@/components/art";
+import { HeroCrest } from "@/components/crest/hero-crest";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { links } from "@/lib/content";
 export default function Home() {
@@ -35,7 +36,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Globe />
+        <HeroCrest />
         <a className="scroll-cue micro" href="#divisions">
           <ArrowDown size={14} /> SCROLL TO EXPLORE
         </a>
