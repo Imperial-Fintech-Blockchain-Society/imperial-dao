@@ -298,6 +298,25 @@ h3 {
   padding-top: 50px;
   padding-bottom: 100px;
   gap: 0;
+  /* Own stacking context, so the network (z-index -1) paints above the paper
+     and the body grain but below every piece of hero content. */
+  isolation: isolate;
+}
+/* Block-network backdrop (components/hero/block-network.tsx). Full bleed:
+   the hero's height, the viewport's width, centred on the (centred) hero.
+   The script sets the exact width from documentElement.clientWidth, so the
+   vertical scrollbar is excluded; #main-content clips any overflow-x. It
+   never takes the pointer and sits behind all hero content. */
+.hero-network {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .hero-copy {
   position: relative;

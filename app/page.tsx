@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { TradingArt, EngineeringArt } from "@/components/art";
 import { HeroCrest } from "@/components/crest/hero-crest";
+import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { MagneticSpan } from "@/components/motion/magnetic";
 import { StatementBand } from "@/components/statement-band";
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       <section className="hero container">
+        <BlockNetwork />
         <div className="hero-copy">
           <Label>IMPERIAL FINTECH &amp; BLOCKCHAIN SOCIETY</Label>
           <h1>
