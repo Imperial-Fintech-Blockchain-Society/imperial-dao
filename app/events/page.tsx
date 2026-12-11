@@ -24,7 +24,7 @@ export default function Events() {
         </p>
       </PageIntro>
       <section className="section container calendar-section">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>COME ALONG</Label>
             <h2>See what’s next.</h2>

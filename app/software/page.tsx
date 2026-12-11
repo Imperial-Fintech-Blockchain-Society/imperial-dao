@@ -82,7 +82,7 @@ export default function Software() {
         </div>
       </section>
       <section className="section container">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>TWO SIDES OF ENGINEERING</Label>
             <h2>
@@ -92,7 +92,7 @@ export default function Software() {
             </h2>
           </div>
         </div>
-        <div className="about-divisions">
+        <div className="about-divisions reveal">
           <article>
             <Code2 size={29} />
             <span className="micro">OFF-CHAIN / CURRENT PLATFORM</span>
@@ -116,13 +116,13 @@ export default function Software() {
         </div>
       </section>
       <section className="section container roadmap-section">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>THE DIRECTION OF TRAVEL</Label>
             <h2>Built with the long view.</h2>
           </div>
         </div>
-        <div className="roadmap">
+        <div className="roadmap reveal">
           {[
             {
               n: "01",

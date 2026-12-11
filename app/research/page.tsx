@@ -39,7 +39,7 @@ export default function Research() {
         </a>
       </section>
       <section className="section container">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>THE ARCHIVE</Label>
             <h2>Research, in the open.</h2>

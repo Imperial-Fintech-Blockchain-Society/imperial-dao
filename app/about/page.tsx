@@ -23,7 +23,7 @@ export default function About() {
           about finance, technology, and what happens where they meet.
         </p>
       </PageIntro>
-      <section className="container about-statement">
+      <section className="container about-statement reveal">
         <span className="micro">WHAT BRINGS US TOGETHER</span>
         <h2>
           We learn by questioning.
@@ -38,13 +38,13 @@ export default function About() {
         </p>
       </section>
       <section className="section container">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>HOW WE WORK</Label>
             <h2>Find your people.</h2>
           </div>
         </div>
-        <div className="about-divisions">
+        <div className="about-divisions reveal">
           <article>
             <TrendingUp size={28} />
             <span className="micro">01 / TRADING</span>
@@ -75,7 +75,7 @@ export default function About() {
         </div>
       </section>
       <section className="section container committee-section">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>THE PEOPLE BEHIND IMPERIALDAO</Label>
             <h2>

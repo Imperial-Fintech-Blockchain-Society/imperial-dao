@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,13 +11,8 @@ import {
   crestViewBox,
   letteringClipPath,
 } from "@/components/crest/crest-data";
-import {
-  depthFor,
-  motionMode,
-  parallaxOffset,
-  scatterFor,
-  type MotionMode,
-} from "@/lib/motion";
+import { depthFor, parallaxOffset, scatterFor } from "@/lib/motion";
+import { useMotionMode } from "@/components/motion/motion-provider";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -42,44 +37,14 @@ const STAGGER_SPREAD = 0.8;
 const PARALLAX_DURATION = 0.6;
 const MOTTO_FADE = 0.6;
 
-// Temporary inline reader for the motion mode. Task 5 replaces this with the
-// shared useMotionMode() hook (and moves the `js` class into a provider).
-const queries = [
-  "(prefers-reduced-motion: reduce)",
-  "(hover: hover)",
-  "(pointer: fine)",
-] as const;
-
-function subscribeToMotionQueries(onChange: () => void) {
-  const lists = queries.map((q) => window.matchMedia(q));
-  lists.forEach((l) => l.addEventListener("change", onChange));
-  return () => lists.forEach((l) => l.removeEventListener("change", onChange));
-}
-
-function readMotionMode(): MotionMode {
-  const [reducedMotion, canHover, finePointer] = queries.map(
-    (q) => window.matchMedia(q).matches,
-  );
-  return motionMode({ reducedMotion, canHover, finePointer });
-}
-
-function useInlineMotionMode(): MotionMode | null {
-  return useSyncExternalStore(
-    subscribeToMotionQueries,
-    readMotionMode,
-    () => null, // server and hydration: unknown, render the assembled crest
-  );
-}
-
 export function HeroCrest() {
   const root = useRef<HTMLDivElement>(null);
-  const mode = useInlineMotionMode();
+  const mode = useMotionMode(); // null until hydrated: render assembled
 
   useGSAP(
     (_context, contextSafe) => {
       const el = root.current;
       if (!el || mode === null) return;
-      document.documentElement.classList.add("js");
 
       const svg = el.querySelector<SVGSVGElement>("svg")!;
       const motto = el.querySelector<HTMLElement>(".hero-motto")!;

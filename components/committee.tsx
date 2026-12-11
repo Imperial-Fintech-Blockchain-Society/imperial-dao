@@ -23,9 +23,9 @@ export function Committee() {
         ))}
       </div>
       {people.length ? (
-        <div className="people-grid">
+        <div className="people-grid reveal">
           {people.map((p) => (
-            <article className="person" key={`${p.name}-${p.year}`}>
+            <article className="person light-card" key={`${p.name}-${p.year}`}>
               <span className="person-initials">
                 {p.name
                   .split(" ")

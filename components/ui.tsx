@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MagneticLink } from "@/components/motion/magnetic";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
 import type { ReactNode } from "react";
@@ -21,13 +21,13 @@ export function Button({
   className?: string;
 }) {
   return (
-    <Link
+    <MagneticLink
       href={href}
       className={`button ${secondary ? "button-secondary" : ""} ${className}`}
     >
       {children}
       <Arrow />
-    </Link>
+    </MagneticLink>
   );
 }
 export function Label({
@@ -65,7 +65,7 @@ export function JoinSection() {
   return (
     <section className="join-section">
       <div className="container join-inner">
-        <div>
+        <div className="reveal">
           <Label>YOUR NEXT CHAPTER</Label>
           <h2>
             Curiosity is all

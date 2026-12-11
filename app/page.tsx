@@ -10,6 +10,7 @@ import {
 import { TradingArt, EngineeringArt } from "@/components/art";
 import { HeroCrest } from "@/components/crest/hero-crest";
 import { Button, JoinSection, Label } from "@/components/ui";
+import { MagneticSpan } from "@/components/motion/magnetic";
 import { links } from "@/lib/content";
 export default function Home() {
   return (
@@ -56,7 +57,7 @@ export default function Home() {
         </div>
       </div>
       <section className="section container" id="divisions">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>FIND YOUR DIRECTION</Label>
             <h2>
@@ -70,13 +71,16 @@ export default function Home() {
             <br className="desktop-break" /> there’s a place for you here.
           </p>
         </div>
-        <div className="division-grid">
-          <Link className="division-card trading-card" href="/research">
+        <div className="division-grid reveal">
+          <Link
+            className="division-card light-card trading-card"
+            href="/research"
+          >
             <div className="card-top">
               <span className="micro">01 / TRADING</span>
-              <span className="circle-arrow">
+              <MagneticSpan className="circle-arrow">
                 <ArrowUpRight size={21} />
-              </span>
+              </MagneticSpan>
             </div>
             <div className="card-art">
               <TradingArt />
@@ -91,12 +95,15 @@ export default function Home() {
               <ArrowRight size={18} />
             </div>
           </Link>
-          <Link className="division-card engineering-card" href="/software">
+          <Link
+            className="division-card light-card engineering-card"
+            href="/software"
+          >
             <div className="card-top">
               <span className="micro">02 / ENGINEERING</span>
-              <span className="circle-arrow">
+              <MagneticSpan className="circle-arrow">
                 <ArrowUpRight size={21} />
-              </span>
+              </MagneticSpan>
             </div>
             <div className="card-art">
               <EngineeringArt />
@@ -119,7 +126,7 @@ export default function Home() {
       </section>
       <section className="consensus-section">
         <div className="container consensus-layout">
-          <div>
+          <div className="reveal">
             <Label light>OUR IDEAS, IN CONSENSUS</Label>
             <h2>
               Good ideas deserve
@@ -187,7 +194,7 @@ export default function Home() {
         </div>
       </section>
       <section className="section container explore-section">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <div>
             <Label>BEYOND THE FEED</Label>
             <h2>Stay curious. Get involved.</h2>
@@ -196,7 +203,7 @@ export default function Home() {
             Explore our events <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="explore-rows">
+        <div className="explore-rows reveal">
           <Link href="/research">
             <span className="micro">01</span>
             <div>

@@ -1862,3 +1862,76 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   .hero h1 { font-size: 46px; }
   .hero-actions { gap: 14px; }
 }
+/* ---- Site-wide motion (components/motion) ----
+   Every hiding or moving rule is gated on html.js (set before paint by the
+   boot script in app/layout.tsx) and switched off under reduced motion, both
+   by the media query and by the reduce-motion class the provider maintains. */
+
+/* Grain: fixed noise tile painted behind page content (z-index -1 in the root
+   stacking context), so it textures the paper but can never sit on top of
+   text and reduce its contrast. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/textures/grain.svg") repeat;
+  background-size: 160px 160px;
+  opacity: 0.05;
+}
+html.reduce-motion body::after {
+  display: none;
+}
+
+/* Scroll reveals: fade and rise 16 px once. Uses `translate`, not
+   `transform`, so it never clashes with transform hover styles. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.reduce-motion) .reveal {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 0.7s ease-out,
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  html.js:not(.reduce-motion) .reveal.is-visible,
+  html.js:not(.reduce-motion) .reveal:focus-within {
+    opacity: 1;
+    translate: none;
+  }
+  /* Failsafe: if the motion provider never starts, show everything after 4 s.
+     Once it is ready (html.motion-ready) the observer takes over. */
+  html.js:not(.reduce-motion):not(.motion-ready) .reveal:not(.is-visible) {
+    animation: reveal-failsafe 0s 4s forwards;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Cursor light: a soft highlight that follows the pointer inside the card.
+   Only drawn in the "full" motion mode (fine pointer with hover). */
+.light-card {
+  position: relative;
+  isolation: isolate;
+}
+html[data-motion="full"] .light-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.55),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+html[data-motion="full"] .light-card:hover::before {
+  opacity: 1;
+}
