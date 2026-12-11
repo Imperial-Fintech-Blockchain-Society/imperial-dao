@@ -40,6 +40,7 @@ const depths = crestPieces.map((p) =>
 const PIECE_DURATION = 1.2;
 const STAGGER_SPREAD = 0.8;
 const PARALLAX_DURATION = 0.6;
+const MOTTO_FADE = 0.6;
 
 // Temporary inline reader for the motion mode. Task 5 replaces this with the
 // shared useMotionMode() hook (and moves the `js` class into a provider).
@@ -122,14 +123,24 @@ export function HeroCrest() {
         );
       });
 
-      // Short pin while the motto fades in. Taller-than-viewport heroes
-      // (single column on small screens) pin once their bottom is in view.
+      // The motto fades in as the crest finishes assembling, so it is readable
+      // without scrolling.
+      assemble.fromTo(
+        motto,
+        { opacity: 0 },
+        { opacity: 1, duration: MOTTO_FADE, ease: "power1.out" },
+        PIECE_DURATION + STAGGER_SPREAD - MOTTO_FADE / 2,
+      );
+
+      // Short pin with a subtle scrubbed rise of the motto. The scrub only
+      // touches y, never opacity, so it can't hide the motto. Taller-than-
+      // viewport heroes (single column on small screens) pin once their
+      // bottom is in view.
       if (hero) {
         gsap.fromTo(
           motto,
-          { opacity: 0, y: 8 },
+          { y: 6 },
           {
-            opacity: 1,
             y: 0,
             ease: "none",
             scrollTrigger: {
@@ -169,13 +180,24 @@ export function HeroCrest() {
         }),
       );
 
+      // Measure lazily and cache; scroll or resize invalidates the hero rect,
+      // and resize also invalidates the viewBox scale.
       let scale = k;
+      let rect: DOMRect | null = null;
       const onEnter = () => {
+        scale = unitsPerPx();
+        rect = hero.getBoundingClientRect();
+      };
+      const onScroll = () => {
+        rect = null;
+      };
+      const onResize = () => {
+        rect = null;
         scale = unitsPerPx();
       };
       const onMove = safe((e: PointerEvent) => {
         if (!movers || e.pointerType === "touch") return;
-        const rect = hero.getBoundingClientRect();
+        rect ??= hero.getBoundingClientRect();
         const px = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const py = ((e.clientY - rect.top) / rect.height) * 2 - 1;
         // Keep the pointer inside the unit circle so diagonal shifts stay
@@ -198,10 +220,14 @@ export function HeroCrest() {
       hero.addEventListener("pointerenter", onEnter);
       hero.addEventListener("pointermove", onMove);
       hero.addEventListener("pointerleave", onLeave);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onResize, { passive: true });
       return () => {
         hero.removeEventListener("pointerenter", onEnter);
         hero.removeEventListener("pointermove", onMove);
         hero.removeEventListener("pointerleave", onLeave);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onResize);
       };
     },
     { scope: root, dependencies: [mode], revertOnUpdate: true },
