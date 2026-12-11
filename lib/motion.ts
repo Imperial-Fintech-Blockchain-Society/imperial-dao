@@ -55,19 +55,6 @@ export function depthFor(
   return clean(clamp(d / maxDistance, 0, 1));
 }
 
-// pointer is normalised to -1..1 on each axis.
-export function parallaxOffset(
-  pointer: { x: number; y: number },
-  depth: number,
-  maxPx = 12,
-): { x: number; y: number } {
-  const k = clamp(depth, 0, 1) * maxPx;
-  return {
-    x: clean(clamp(pointer.x, -1, 1) * k),
-    y: clean(clamp(pointer.y, -1, 1) * k),
-  };
-}
-
 // Pulls an element towards the pointer while it is within `radius` px of the
 // element centre. Pull fades to zero at the radius and is capped at 10 px.
 export function magneticOffset(

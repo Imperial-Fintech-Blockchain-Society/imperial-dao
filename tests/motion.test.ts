@@ -4,7 +4,6 @@ import {
   motionMode,
   scatterFor,
   depthFor,
-  parallaxOffset,
   magneticOffset,
   repelOffset,
 } from "../lib/motion.ts";
@@ -34,12 +33,6 @@ test("depth is 0 at the centre, 1 at maxDistance, clamped beyond", () => {
   assert.equal(depthFor({ x: 0, y: 0 }, { x: 0, y: 0 }, 100), 0);
   assert.equal(depthFor({ x: 100, y: 0 }, { x: 0, y: 0 }, 100), 1);
   assert.equal(depthFor({ x: 500, y: 0 }, { x: 0, y: 0 }, 100), 1);
-});
-test("parallax never exceeds 12px and follows the pointer", () => {
-  const o = parallaxOffset({ x: 1, y: -1 }, 1);
-  assert.ok(o.x > 0 && o.y < 0);
-  assert.ok(Math.abs(o.x) <= 12 && Math.abs(o.y) <= 12);
-  assert.deepEqual(parallaxOffset({ x: 1, y: 1 }, 0), { x: 0, y: 0 });
 });
 test("magnetic pull is zero outside the radius and capped inside", () => {
   const rect = { left: 0, top: 0, width: 100, height: 40 };
