@@ -1869,7 +1869,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 
 /* Grain: fixed noise tile painted behind page content (z-index -1 in the root
    stacking context), so it textures the paper but can never sit on top of
-   text and reduce its contrast. */
+   text. Kept at 0.03 so the darkest specks barely shift the paper colour. */
 body::after {
   content: "";
   position: fixed;
@@ -1878,10 +1878,23 @@ body::after {
   pointer-events: none;
   background: url("/textures/grain.svg") repeat;
   background-size: 160px 160px;
-  opacity: 0.05;
+  opacity: 0.03;
 }
 html.reduce-motion body::after {
   display: none;
+}
+/* Also without JavaScript (no reduce-motion class). */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    display: none;
+  }
+}
+/* Print every section, revealed or not. */
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }
 
 /* Scroll reveals: fade and rise 16 px once. Uses `translate`, not
