@@ -28,17 +28,50 @@ function random(seed: number): () => number {
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
 
+export type NetRect = { x: number; y: number; w: number; h: number };
+export type Network = { nodes: NetNode[]; links: NetLink[]; reach?: number };
+
+/**
+ * Greedy linking: candidate pairs within `reach` that `allowed` accepts,
+ * shortest first, kept while both ends have fewer than 3 links. n ≤ 160, so
+ * the O(n²) pass is cheap (it runs on resize and re-measure only).
+ */
+function linkNodes(
+  nodes: NetNode[],
+  reach: number,
+  allowed: (a: NetNode, b: NetNode) => boolean = () => true,
+): NetLink[] {
+  const pairs: { a: number; b: number; d: number }[] = [];
+  for (let a = 0; a < nodes.length; a++) {
+    for (let b = a + 1; b < nodes.length; b++) {
+      const d = Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y);
+      if (d <= reach && allowed(nodes[a], nodes[b])) pairs.push({ a, b, d });
+    }
+  }
+  pairs.sort((p, q) => p.d - q.d || p.a - q.a || p.b - q.b);
+  const degree = new Array<number>(nodes.length).fill(0);
+  const links: NetLink[] = [];
+  for (const { a, b } of pairs) {
+    if (degree[a] >= MAX_DEGREE || degree[b] >= MAX_DEGREE) continue;
+    degree[a]++;
+    degree[b]++;
+    links.push({ a, b });
+  }
+  return links;
+}
+
 /**
  * Jittered grid over a width × height area. Spacing grows past `spacing`
  * on big areas so there are never more than MAX_NODES nodes. Each node links
  * to neighbours within 1.6 × spacing, shortest first, at most 3 links each.
+ * `reach` is that link distance, for re-linking after exclusion.
  */
 export function buildNetwork(
   width: number,
   height: number,
   seed = 1,
   spacing = 96,
-): { nodes: NetNode[]; links: NetLink[] } {
+): Network & { reach: number } {
   const w = Math.max(0, width);
   const h = Math.max(0, height);
   let s = Math.max(1, spacing);
@@ -65,27 +98,72 @@ export function buildNetwork(
       });
     }
   }
-
-  // Candidate pairs within reach, shortest first; keep a pair while both ends
-  // still have room. n ≤ 160, so the O(n²) pass is cheap (resize only).
   const reach = LINK_REACH * s;
-  const pairs: { a: number; b: number; d: number }[] = [];
-  for (let a = 0; a < nodes.length; a++) {
-    for (let b = a + 1; b < nodes.length; b++) {
-      const d = Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y);
-      if (d <= reach) pairs.push({ a, b, d });
+  return { nodes, links: linkNodes(nodes, reach), reach };
+}
+
+/**
+ * Whether segment a–b touches the rect (edges and corners count). Liang–
+ * Barsky clipping; a zero-length segment is a point-in-rect test.
+ */
+export function segmentIntersectsRect(
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+  rect: NetRect,
+): boolean {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  let t0 = 0;
+  let t1 = 1;
+  const edges: [number, number][] = [
+    [-dx, a.x - rect.x],
+    [dx, rect.x + rect.w - a.x],
+    [-dy, a.y - rect.y],
+    [dy, rect.y + rect.h - a.y],
+  ];
+  for (const [p, q] of edges) {
+    if (p === 0) {
+      if (q < 0) return false; // parallel to this edge and outside it
+    } else {
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t);
+      else t1 = Math.min(t1, t);
+      if (t0 > t1) return false;
     }
   }
-  pairs.sort((p, q) => p.d - q.d || p.a - q.a || p.b - q.b);
-  const degree = new Array<number>(nodes.length).fill(0);
-  const links: NetLink[] = [];
-  for (const { a, b } of pairs) {
-    if (degree[a] >= MAX_DEGREE || degree[b] >= MAX_DEGREE) continue;
-    degree[a]++;
-    degree[b]++;
-    links.push({ a, b });
-  }
-  return { nodes, links };
+  return true;
+}
+
+/**
+ * Routes the mesh around rects (text): drops every node whose square, grown
+ * by `margin` (the idle drift), touches a rect, and every node `keep`
+ * rejects; then re-links the rest so no link passes behind a rect (also
+ * grown by `margin`) and nodes beside the text link to their nearest valid
+ * neighbours, up to 3 each.
+ */
+export function excludeFromNetwork(
+  net: Network,
+  rects: NetRect[],
+  opts: { margin?: number; reach?: number; keep?: (n: NetNode) => boolean } = {},
+): Network {
+  const m = opts.margin ?? 0;
+  const reach = opts.reach ?? net.reach ?? LINK_REACH * 96;
+  const grown = rects.map((r) => ({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }));
+  const nodes = net.nodes.filter((n) => {
+    if (opts.keep && !opts.keep(n)) return false;
+    const half = n.size / 2;
+    return !grown.some(
+      (r) =>
+        n.x + half >= r.x &&
+        n.x - half <= r.x + r.w &&
+        n.y + half >= r.y &&
+        n.y - half <= r.y + r.h,
+    );
+  });
+  const links = linkNodes(nodes, reach, (a, b) =>
+    grown.every((r) => !segmentIntersectsRect(a, b, r)),
+  );
+  return { nodes, links, reach };
 }
 
 /**
@@ -123,8 +201,8 @@ export function driftOffset(
 
 /**
  * Navy alphas. `node`/`link` idle, rising to `nodeLit`/`linkLit` at the
- * cursor. Text never sits on any of it: the hero copy and captions sit in
- * soft clearings (rectMaskFactor) where nothing is drawn.
+ * cursor. Text never sits on any of it: the mesh is routed around the hero
+ * text (excludeFromNetwork), so nothing is drawn behind it.
  */
 export const NET_ALPHA = {
   node: 0.14,
@@ -157,27 +235,3 @@ export function maskFactor(
   return t * t * (3 - 2 * t);
 }
 
-/**
- * Soft clearing around a rounded rect: 0 inside it, easing (smoothstep) to 1
- * at `feather` px beyond its edge. Uses the exact distance to the rounded
- * rect, so the fade follows the corners. Zero-size rects act as a point.
- */
-export function rectMaskFactor(
-  point: { x: number; y: number },
-  rect: { x: number; y: number; w: number; h: number; r?: number },
-  feather = 120,
-): number {
-  const hw = Math.max(0, rect.w) / 2;
-  const hh = Math.max(0, rect.h) / 2;
-  const r = clamp(rect.r ?? 0, 0, Math.min(hw, hh));
-  const qx = Math.abs(point.x - (rect.x + hw)) - (hw - r);
-  const qy = Math.abs(point.y - (rect.y + hh)) - (hh - r);
-  const d =
-    Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) +
-    Math.min(Math.max(qx, qy), 0) -
-    r;
-  if (d <= 0) return 0;
-  if (feather <= 0) return 1;
-  const t = Math.min(1, d / feather);
-  return t * t * (3 - 2 * t);
-}

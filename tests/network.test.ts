@@ -6,7 +6,8 @@ import {
   driftOffset,
   maskFactor,
   nodeIntensity,
-  rectMaskFactor,
+  excludeFromNetwork,
+  segmentIntersectsRect,
 } from "../lib/network.ts";
 
 test("network is deterministic", () => {
@@ -61,7 +62,7 @@ test("idle drift never exceeds 3 px", () => {
 test("alphas stay at the brief's caps, and no quiet layer is drawn under text", () => {
   assert.ok(NET_ALPHA.node <= 0.14 && NET_ALPHA.link <= 0.08);
   assert.ok(NET_ALPHA.nodeLit <= 0.55 && NET_ALPHA.linkLit <= 0.3);
-  // Text sits inside soft clearings where the canvas draws nothing at all.
+  // Nothing is drawn behind text: the mesh is routed around it.
   assert.ok(!("nodeQuiet" in NET_ALPHA) && !("linkQuiet" in NET_ALPHA));
 });
 
@@ -91,45 +92,75 @@ test("mask is finite for a zero-radius ellipse", () => {
   assert.equal(maskFactor({ x: 500, y: 500 }, dot), 1);
 });
 
-// Soft clearing around the hero copy block (and small captions).
-const copy = { x: 100, y: 50, w: 600, h: 400, r: 24 };
-test("rect mask is 0 across the whole padded box, so text never has blocks under it", () => {
-  for (let x = copy.x; x <= copy.x + copy.w; x += 10)
-    for (let y = copy.y + copy.r; y <= copy.y + copy.h - copy.r; y += 10)
-      assert.equal(rectMaskFactor({ x, y }, copy), 0, `${x},${y}`);
-  for (let x = copy.x + copy.r; x <= copy.x + copy.w - copy.r; x += 10)
-    for (const y of [copy.y, copy.y + copy.h])
-      assert.equal(rectMaskFactor({ x, y }, copy), 0, `${x},${y}`);
-  // Inside the corner arc too.
-  assert.equal(rectMaskFactor({ x: copy.x + 8, y: copy.y + 8 }, copy), 0);
+// Routing the mesh around text.
+const box = { x: 100, y: 100, w: 200, h: 50 };
+test("segments fully outside a rect do not intersect it", () => {
+  assert.equal(segmentIntersectsRect({ x: 0, y: 0 }, { x: 90, y: 300 }, box), false);
+  assert.equal(segmentIntersectsRect({ x: 0, y: 90 }, { x: 400, y: 90 }, box), false); // above
+  assert.equal(segmentIntersectsRect({ x: 50, y: 50 }, { x: 140, y: 95 }, box), false); // ends short
+  assert.equal(segmentIntersectsRect({ x: 60, y: 130 }, { x: 130, y: 60 }, box), false); // passes the corner
 });
-test("rect mask is 1 at or beyond the feather distance", () => {
-  assert.equal(rectMaskFactor({ x: copy.x + copy.w + 120, y: 250 }, copy), 1);
-  assert.equal(rectMaskFactor({ x: 400, y: copy.y - 200 }, copy), 1);
-  assert.equal(rectMaskFactor({ x: 2000, y: 2000 }, copy), 1);
-  assert.equal(rectMaskFactor({ x: copy.x + copy.w + 60, y: 250 }, copy, 60), 1);
+test("segments crossing or inside a rect intersect it", () => {
+  assert.equal(segmentIntersectsRect({ x: 0, y: 125 }, { x: 400, y: 125 }, box), true); // straight through
+  assert.equal(segmentIntersectsRect({ x: 150, y: 0 }, { x: 160, y: 300 }, box), true);
+  assert.equal(segmentIntersectsRect({ x: 50, y: 50 }, { x: 150, y: 120 }, box), true); // ends inside
+  assert.equal(segmentIntersectsRect({ x: 120, y: 110 }, { x: 280, y: 140 }, box), true); // fully inside
 });
-test("rect mask rises smoothly and monotonically through the feather band", () => {
-  const at = (d: number) => rectMaskFactor({ x: copy.x + copy.w + d, y: 250 }, copy);
-  let prev = 0;
-  for (let d = 5; d < 120; d += 5) {
-    const m = at(d);
-    assert.ok(m > prev && m < 1, `at ${d}: ${m}`);
-    prev = m;
-  }
-  // Smooth: no jump between neighbouring samples.
-  for (let d = 0; d < 120; d++) assert.ok(at(d + 1) - at(d) < 0.03);
-  // The rounded corner is outside the shape, but only just.
-  const corner = rectMaskFactor({ x: copy.x, y: copy.y }, copy);
-  assert.ok(corner > 0 && corner < 0.05, `${corner}`);
+test("touching a corner or an edge counts as intersecting", () => {
+  assert.equal(segmentIntersectsRect({ x: 50, y: 150 }, { x: 150, y: 50 }, box), true); // through the corner (100,100)
+  assert.equal(segmentIntersectsRect({ x: 0, y: 100 }, { x: 100, y: 100 }, box), true); // ends on the corner
+  assert.equal(segmentIntersectsRect({ x: 0, y: 150 }, { x: 400, y: 150 }, box), true); // along the bottom edge
 });
-test("rect mask is finite for zero-size rects and odd radii", () => {
-  const dot = { x: 10, y: 10, w: 0, h: 0 };
-  for (const p of [{ x: 10, y: 10 }, { x: 70, y: 10 }, { x: 500, y: 500 }]) {
-    const m = rectMaskFactor(p, dot);
-    assert.ok(Number.isFinite(m) && m >= 0 && m <= 1, `${m}`);
-  }
-  assert.equal(rectMaskFactor({ x: 500, y: 500 }, dot), 1);
-  const m = rectMaskFactor({ x: 0, y: 0 }, { x: 10, y: 10, w: 0, h: 0, r: 50 });
-  assert.ok(Number.isFinite(m));
+test("zero-length segments intersect only when the point is in the rect", () => {
+  assert.equal(segmentIntersectsRect({ x: 150, y: 120 }, { x: 150, y: 120 }, box), true);
+  assert.equal(segmentIntersectsRect({ x: 50, y: 50 }, { x: 50, y: 50 }, box), false);
+  assert.equal(segmentIntersectsRect({ x: 300, y: 150 }, { x: 300, y: 150 }, box), true); // on the corner
+});
+
+// Text-like boxes: three headline lines and two buttons.
+const textBoxes = [
+  { x: 80, y: 120, w: 420, h: 110 },
+  { x: 80, y: 230, w: 230, h: 110 },
+  { x: 80, y: 340, w: 600, h: 110 },
+  { x: 80, y: 500, w: 200, h: 80 },
+  { x: 300, y: 510, w: 160, h: 60 },
+];
+const routed = excludeFromNetwork(buildNetwork(1200, 700, 1), textBoxes, { margin: 3 });
+const inflate = (r: { x: number; y: number; w: number; h: number }, m: number) => ({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });
+test("no node square lies inside any text box (with the drift margin)", () => {
+  assert.ok(routed.nodes.length > 40);
+  for (const n of routed.nodes)
+    for (const r of textBoxes) {
+      const g = inflate(r, 3 + n.size / 2);
+      assert.ok(!(n.x >= g.x && n.x <= g.x + g.w && n.y >= g.y && n.y <= g.y + g.h), `node ${n.x},${n.y}`);
+    }
+});
+test("no link passes behind a text box; links stay unique, ordered and at most 3 per node", () => {
+  const { nodes, links } = routed;
+  for (const l of links)
+    for (const r of textBoxes)
+      assert.equal(segmentIntersectsRect(nodes[l.a], nodes[l.b], inflate(r, 3)), false);
+  assert.equal(new Set(links.map((l) => `${l.a}-${l.b}`)).size, links.length);
+  assert.ok(links.every((l) => l.a < l.b && l.b < nodes.length));
+  const degree = new Array(nodes.length).fill(0);
+  for (const l of links) { degree[l.a]++; degree[l.b]++; }
+  assert.ok(degree.every((d) => d <= 3));
+});
+test("nodes next to the text keep links to their nearest valid neighbours", () => {
+  const { nodes, links } = routed;
+  const degree = new Array(nodes.length).fill(0);
+  for (const l of links) { degree[l.a]++; degree[l.b]++; }
+  const near = nodes
+    .map((n, i) => ({ n, i }))
+    .filter(({ n }) => textBoxes.some((r) => n.x > r.x - 60 && n.x < r.x + r.w + 60 && n.y > r.y - 60 && n.y < r.y + r.h + 60));
+  assert.ok(near.length > 5);
+  for (const { n, i } of near) assert.ok(degree[i] >= 1, `isolated node at ${n.x.toFixed(0)},${n.y.toFixed(0)}`);
+  // Re-linking keeps the mesh about as dense as before exclusion.
+  assert.ok(links.length >= nodes.length);
+});
+test("a keep predicate removes more nodes and the rest re-link", () => {
+  const net = buildNetwork(1200, 700, 1);
+  const kept = excludeFromNetwork(net, [], { keep: (n) => n.x > 600 });
+  assert.ok(kept.nodes.every((n) => n.x > 600) && kept.links.length > 0);
+  assert.deepEqual(excludeFromNetwork(buildNetwork(0, 0), textBoxes).links, []);
 });

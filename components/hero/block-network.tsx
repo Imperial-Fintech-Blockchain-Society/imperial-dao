@@ -6,74 +6,72 @@ import {
   NET_ALPHA,
   buildNetwork,
   driftOffset,
+  excludeFromNetwork,
   maskFactor,
   nodeIntensity,
-  rectMaskFactor,
+  segmentIntersectsRect,
   type NetLink,
   type NetNode,
+  type NetRect,
+  type Network,
 } from "@/lib/network";
 import { palette } from "@/lib/theme";
 
 const RADIUS = 200; // px of cursor influence
 const CURSOR_LINKS = 3; // nearest nodes that reach for the pointer
-const FEATHER = 120; // px over which every clearing fades back in
-// Clear zone behind the crest: an ellipse over the crest's box (scaled so it
-// reaches the shield's shoulders) plus a margin.
-const CREST_COVER = 1.1;
-const CREST_MARGIN = 40;
-// One soft clearing around the hero copy (label, headline, paragraph and
-// buttons together), so the text never sits on the network.
-const COPY_PAD = 32;
-const COPY_RADIUS = 24;
-// Small clearings for the captions outside the copy block (scroll cue, side
-// line, motto), which are muted text too.
-const CAPTION_PAD = 12;
-const CAPTION_RADIUS = 12;
-const CAPTION_FEATHER = 60;
-const CAPTIONS = ".scroll-cue, .hero-side, .hero-motto";
+// The mesh is routed around every line of hero text and every button: each
+// box is padded by TEXT_PAD, and nodes and links keep DRIFT_MARGIN more
+// (the idle drift is under 3 px), so nothing ever drifts behind text.
+const TEXT_PAD = 16;
+const DRIFT_MARGIN = 3;
+const TEXT_SCOPES = ".hero-copy, .scroll-cue, .hero-side, .hero-motto";
+// Clear zone behind the crest: an ellipse over the crest's box plus a small
+// margin, feathered out over CREST_FEATHER.
+const CREST_MARGIN = 12;
+const CREST_FEATHER = 40;
 const MAX_DPR = 2;
 const MAX_STEP = 50; // ms; the drift clock never jumps after a pause
-// Copy and crest boxes are re-read this often while animating, so late
-// layout shifts (a font swap, the crest assembling) are picked up. Cheap.
+// Text and crest boxes are re-read this often while animating, so late
+// layout shifts (a font swap, the crest assembling) are picked up. The mesh
+// is only re-routed when something moved by more than MOVE_TOLERANCE px.
 const MEASURE_EVERY = 500;
+const MOVE_TOLERANCE = 2;
 
-type Clearing = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  r: number;
-  feather: number;
-};
 type Ellipse = { cx: number; cy: number; rx: number; ry: number };
-type Box = { left: number; top: number; right: number; bottom: number };
 
-/** Union of the rendered content inside `el`: its text line boxes and links. */
-function contentBox(el: Element): Box | null {
-  const box = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+/** Padded boxes (canvas px) of the hero's text lines and buttons. */
+function textBoxes(hero: Element, origin: DOMRect): NetRect[] {
+  const boxes: NetRect[] = [];
   const add = (r: DOMRect) => {
     if (r.width === 0 || r.height === 0) return;
-    box.left = Math.min(box.left, r.left);
-    box.top = Math.min(box.top, r.top);
-    box.right = Math.max(box.right, r.right);
-    box.bottom = Math.max(box.bottom, r.bottom);
+    boxes.push({
+      x: r.left - origin.left - TEXT_PAD,
+      y: r.top - origin.top - TEXT_PAD,
+      w: r.width + TEXT_PAD * 2,
+      h: r.height + TEXT_PAD * 2,
+    });
   };
   const range = document.createRange();
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
-    if (!t.textContent?.trim()) continue;
-    range.selectNodeContents(t);
-    for (const r of range.getClientRects()) add(r);
-  }
-  el.querySelectorAll("a, button").forEach((a) => add(a.getBoundingClientRect()));
-  return box.left < box.right ? box : null;
+  hero.querySelectorAll(TEXT_SCOPES).forEach((scope) => {
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (!t.textContent?.trim()) continue;
+      range.selectNodeContents(t);
+      for (const r of range.getClientRects()) add(r);
+    }
+    scope.querySelectorAll("a, button").forEach((a) => add(a.getBoundingClientRect()));
+  });
+  return boxes;
 }
+
+const moved = (a: number[], b: number[]) =>
+  a.length !== b.length || a.some((v, i) => Math.abs(v - b[i]) > MOVE_TOLERANCE);
 
 /**
  * Faint navy block network behind the hero. It spans the full viewport width
  * across the hero's height, never takes pointer events, and only reads
- * pointer moves (passive). It clears softly behind the crest and around the
- * hero copy, and draws nothing at all where text sits.
+ * pointer moves (passive). The mesh flows around the hero text (no node or
+ * link behind any line or button) and clears softly behind the crest.
  * full: drift + cursor. assemble-only: drift. static: one still frame.
  */
 export function BlockNetwork() {
@@ -95,63 +93,68 @@ export function BlockNetwork() {
 
     let width = 0;
     let height = 0;
-    let nodes: NetNode[] = [];
+    let base: Network = { nodes: [], links: [] }; // the full grid
+    let nodes: NetNode[] = []; // routed around the text
     let links: NetLink[] = [];
     let px = new Float32Array(0); // drifted positions this frame
     let py = new Float32Array(0);
     let lit = new Float32Array(0); // cursor intensity this frame
-    // Per node: 0 inside a clearing (crest, copy, captions), 1 well clear.
+    let ids = new Int32Array(0); // index of each routed node in `base`
+    // Per node and per link (min of both ends and its midpoint): the crest
+    // clear zone, 0 behind the crest and 1 just clear of it.
     let mask = new Float32Array(0);
-    // Per link: min of both ends and its midpoint, so a link that cuts across
-    // a clearing corner fades out instead of being chopped at its edge.
     let linkMasks = new Float32Array(0);
     let crestZone: Ellipse | null = null;
-    let clearings: Clearing[] = [];
+    let boxes: NetRect[] = [];
+    let measured: number[] = []; // last box and crest geometry, for `moved`
 
-    /** Min of every clearing at a point, in canvas px. */
-    const clearAt = (p: { x: number; y: number }) => {
-      let m = crestZone ? maskFactor(p, crestZone, FEATHER) : 1;
-      for (const c of clearings) m = Math.min(m, rectMaskFactor(p, c, c.feather));
-      return m;
+    const crestAt = (p: { x: number; y: number }) =>
+      crestZone ? maskFactor(p, crestZone, CREST_FEATHER) : 1;
+
+    // Re-route the mesh around the current boxes and crest.
+    const route = () => {
+      ({ nodes, links } = excludeFromNetwork(base, boxes, {
+        margin: DRIFT_MARGIN,
+        keep: (n) => crestAt(n) > 0,
+      }));
+      px = new Float32Array(nodes.length);
+      py = new Float32Array(nodes.length);
+      lit = new Float32Array(nodes.length);
+      // Drift phase follows the node, not its place in the routed list.
+      ids = Int32Array.from(nodes, (n) => base.nodes.indexOf(n));
+      mask = Float32Array.from(nodes, crestAt);
+      linkMasks = Float32Array.from(links, (l) => {
+        const a = nodes[l.a];
+        const b = nodes[l.b];
+        const mid = crestAt({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+        return Math.min(mask[l.a], mask[l.b], mid);
+      });
     };
 
-    const measure = () => {
+    // Measure text and crest; re-route only if something really moved.
+    const measure = (force = false) => {
       const origin = canvas.getBoundingClientRect();
-      const toClearing = (b: Box, pad: number, r: number, feather: number) => ({
-        x: b.left - origin.left - pad,
-        y: b.top - origin.top - pad,
-        w: b.right - b.left + pad * 2,
-        h: b.bottom - b.top + pad * 2,
-        r,
-        feather,
-      });
-      const next: Clearing[] = [];
-      const copy = hero.querySelector(".hero-copy");
-      const copyBox = copy && contentBox(copy);
-      if (copyBox) next.push(toClearing(copyBox, COPY_PAD, COPY_RADIUS, FEATHER));
-      hero.querySelectorAll(CAPTIONS).forEach((el) => {
-        const b = contentBox(el);
-        if (b) next.push(toClearing(b, CAPTION_PAD, CAPTION_RADIUS, CAPTION_FEATHER));
-      });
-      clearings = next;
-
+      const nextBoxes = textBoxes(hero, origin);
       const art = hero.querySelector(".hero-crest-art")?.getBoundingClientRect();
-      crestZone =
+      const nextCrest =
         art && art.width > 0
           ? {
               cx: art.left + art.width / 2 - origin.left,
               cy: art.top + art.height / 2 - origin.top,
-              rx: (art.width / 2) * CREST_COVER + CREST_MARGIN,
-              ry: (art.height / 2) * CREST_COVER + CREST_MARGIN,
+              rx: art.width / 2 + CREST_MARGIN,
+              ry: art.height / 2 + CREST_MARGIN,
             }
           : null;
-      for (let i = 0; i < nodes.length; i++) mask[i] = clearAt(nodes[i]);
-      links.forEach((l, j) => {
-        const a = nodes[l.a];
-        const b = nodes[l.b];
-        const mid = clearAt({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-        linkMasks[j] = Math.min(mask[l.a], mask[l.b], mid);
-      });
+      const geometry = [
+        ...nextBoxes.flatMap((b) => [b.x, b.y, b.w, b.h]),
+        ...(nextCrest ? [nextCrest.cx, nextCrest.cy, nextCrest.rx, nextCrest.ry] : []),
+      ];
+      if (!force && !moved(geometry, measured)) return false;
+      measured = geometry;
+      boxes = nextBoxes;
+      crestZone = nextCrest;
+      route();
+      return true;
     };
 
     // Pointer, in client px; converted against the canvas rect each frame so
@@ -172,12 +175,11 @@ export function BlockNetwork() {
 
     const draw = (clock: number) => {
       const cursor = presence > 0.001 ? { x: cx, y: cy } : null;
-      // Nothing lights up while the pointer is over the crest (its own
-      // shatter is the interaction there) and the glow fades out as the
-      // pointer moves into the copy.
-      const reach = cursor ? presence * clearAt(cursor) : 0;
+      // Nothing lights up while the pointer is over the crest: its own
+      // shatter is the interaction there.
+      const reach = cursor ? presence * crestAt(cursor) : 0;
       for (let i = 0; i < nodes.length; i++) {
-        const d = animated ? driftOffset(i, clock) : { x: 0, y: 0 };
+        const d = animated ? driftOffset(ids[i], clock) : { x: 0, y: 0 };
         px[i] = nodes[i].x + d.x;
         py[i] = nodes[i].y + d.y;
         lit[i] = cursor
@@ -209,11 +211,13 @@ export function BlockNetwork() {
         ctx.lineWidth = 1 + 0.5 * k;
         drawLine(px[l.a], py[l.a], px[l.b], py[l.b]);
       });
-      // The nearest few visible lit nodes reach for the pointer.
+      // The nearest few lit nodes reach for the pointer, never across text.
       if (cursor) {
         const near: number[] = [];
         for (let i = 0; i < nodes.length; i++) {
           if (lit[i] === 0 || mask[i] === 0) continue;
+          const p = { x: px[i], y: py[i] };
+          if (boxes.some((b) => segmentIntersectsRect(p, cursor, b))) continue;
           near.push(i);
           near.sort((a, b) => lit[b] - lit[a]);
           if (near.length > CURSOR_LINKS) near.pop();
@@ -232,17 +236,15 @@ export function BlockNetwork() {
         ctx.fillRect(px[i] - s / 2, py[i] - s / 2, s, s);
       }
 
-      // Guarantee: nothing at all inside the padded clearings (a backstop for
-      // drift and the pointer links; strokes have already faded out there).
-      if (clearings.length) {
+      // Backstop: 0 alpha inside every padded text box, whatever happens.
+      // The routing already keeps everything clear of them, so this never
+      // cuts anything visible.
+      if (boxes.length) {
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
-        for (const c of clearings) {
-          if (ctx.roundRect) ctx.roundRect(c.x, c.y, c.w, c.h, c.r);
-          else ctx.rect(c.x, c.y, c.w, c.h);
-        }
-        ctx.fill(); // non-zero: the union, overlaps included
+        for (const b of boxes) ctx.rect(b.x, b.y, b.w, b.h);
+        ctx.fill();
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.globalAlpha = 1;
@@ -305,13 +307,8 @@ export function BlockNetwork() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ({ nodes, links } = buildNetwork(width, height));
-      px = new Float32Array(nodes.length);
-      py = new Float32Array(nodes.length);
-      lit = new Float32Array(nodes.length);
-      mask = new Float32Array(nodes.length);
-      linkMasks = new Float32Array(links.length);
-      measure();
+      base = buildNetwork(width, height);
+      measure(true);
       // Static mode, or paused off screen: keep a correct still frame.
       if (!raf) draw(clock);
     };
@@ -330,8 +327,7 @@ export function BlockNetwork() {
     // this; the loop also re-measures every MEASURE_EVERY ms).
     let alive = true;
     const remeasure = () => {
-      measure();
-      if (!raf) draw(clock);
+      if (measure() && !raf) draw(clock);
     };
     document.fonts?.addEventListener("loadingdone", remeasure);
     document.fonts?.ready.then(() => alive && remeasure());
