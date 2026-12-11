@@ -142,7 +142,18 @@ export function HeroCrest() {
       // assembly. Wrapped in contextSafe so tweens made later are still
       // reverted on cleanup (e.g. reduced motion switched on mid-visit).
       const safe = contextSafe!;
-      let assembled = false;
+      // Per-piece quickTos for the hover (parallax + shatter), made once the
+      // crest has assembled. On leave they are paused so the rebuild tween
+      // owns the pieces; when the cursor returns they resume from wherever
+      // the rebuild left each piece.
+      type Mover = {
+        x: gsap.QuickToFunc;
+        y: gsap.QuickToFunc;
+        rotation: gsap.QuickToFunc;
+      };
+      const PROPS = ["x", "y", "rotation"] as const;
+      let movers: Mover[] | null = null;
+      let rebuild: gsap.core.Tween | null = null;
       assemble.eventCallback(
         "onComplete",
         safe(() => {
@@ -150,40 +161,14 @@ export function HeroCrest() {
           // as an SVG origin from the piece's bbox, so rotation never shifts
           // the piece). All transforms are at identity here.
           gsap.set(pieces, { transformOrigin: "50% 50%" });
-          assembled = true;
+          const quick = { duration: BREAK_DURATION, ease: "power2.out" };
+          movers = pieces.map((piece) => ({
+            x: gsap.quickTo(piece, "x", quick),
+            y: gsap.quickTo(piece, "y", quick),
+            rotation: gsap.quickTo(piece, "rotation", quick),
+          }));
         }),
       );
-
-      // Per-piece quickTos for the hover (parallax + shatter). Created lazily
-      // from the pieces' current values, and dropped on leave so the rebuild
-      // tween owns the pieces until the cursor returns.
-      type Mover = {
-        x: gsap.QuickToFunc;
-        y: gsap.QuickToFunc;
-        rotation: gsap.QuickToFunc;
-      };
-      let movers: Mover[] | null = null;
-      let rebuild: gsap.core.Tween | null = null;
-      const quick = { duration: BREAK_DURATION, ease: "power2.out" };
-      const ensureMovers = () => {
-        if (movers) return movers;
-        rebuild?.kill();
-        rebuild = null;
-        movers = pieces.map((piece) => ({
-          x: gsap.quickTo(piece, "x", quick),
-          y: gsap.quickTo(piece, "y", quick),
-          rotation: gsap.quickTo(piece, "rotation", quick),
-        }));
-        return movers;
-      };
-      const dropMovers = () => {
-        movers?.forEach((m) => {
-          m.x.tween.kill();
-          m.y.tween.kill();
-          m.rotation.tween.kill();
-        });
-        movers = null;
-      };
 
       // Measure lazily and cache; scroll or resize invalidates the hero rect
       // and the screen-to-viewBox matrix, and resize also the px scale.
@@ -217,7 +202,12 @@ export function HeroCrest() {
       let lastY = 0;
       const update = safe(() => {
         frame = 0;
-        if (!assembled) return;
+        if (!movers) return;
+        // Taking over from a rebuild: stop it and restart each quickTo from
+        // the piece's current value (a paused quickTo remembers its own).
+        const resuming = rebuild !== null;
+        rebuild?.kill();
+        rebuild = null;
         rect ??= hero.getBoundingClientRect();
         const px = ((lastX - rect.left) / rect.width) * 2 - 1;
         const py = ((lastY - rect.top) / rect.height) * 2 - 1;
@@ -227,15 +217,23 @@ export function HeroCrest() {
         const pointer = { x: px / len, y: py / len };
         // The shatter uses the real cursor position in viewBox units.
         const cursor = viewPoint(lastX, lastY);
-        const m = ensureMovers();
+        const m = movers;
         crestPieces.forEach((piece, i) => {
           const o = parallaxOffset(pointer, depths[i]);
           const r = cursor
             ? repelOffset(piece.centre, cursor, piece.id)
             : { x: 0, y: 0, rotate: 0 };
-          m[i].x(o.x * scale + r.x);
-          m[i].y(o.y * scale + r.y);
-          m[i].rotation(r.rotate);
+          const target = {
+            x: o.x * scale + r.x,
+            y: o.y * scale + r.y,
+            rotation: r.rotate,
+          };
+          for (const prop of PROPS) {
+            if (resuming) {
+              const from = Number(gsap.getProperty(pieces[i], prop));
+              m[i][prop](target[prop], from);
+            } else m[i][prop](target[prop]);
+          }
         });
       });
       const onMove = (e: PointerEvent) => {
@@ -248,8 +246,8 @@ export function HeroCrest() {
         if (e.pointerType === "touch") return;
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
-        if (!assembled) return;
-        dropMovers();
+        if (!movers) return;
+        movers.forEach((m) => PROPS.forEach((prop) => m[prop].tween.pause()));
         // Rebuild to rest, nearest pieces to the exit point first.
         const exit = viewPoint(e.clientX, e.clientY) ?? crestOrigin;
         const dist = crestPieces.map((p) =>
@@ -264,7 +262,8 @@ export function HeroCrest() {
           duration: REBUILD_DURATION,
           ease: "power3.out",
           stagger: (i: number) => ((dist[i] - min) / span) * REBUILD_STAGGER,
-          overwrite: "auto",
+          // The quickTos are paused, so nothing else is tweening these props.
+          overwrite: false,
         });
       });
 
