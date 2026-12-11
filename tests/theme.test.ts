@@ -1,0 +1,19 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { palette, contrastRatio } from "../lib/theme.ts";
+test("contrastRatio matches known values", () => {
+  assert.equal(Math.round(contrastRatio("#000000", "#ffffff") * 10) / 10, 21);
+  assert.equal(contrastRatio("#0B1240", "#0B1240"), 1);
+});
+test("palette keeps the crest navy and paper exactly", () => {
+  assert.equal(palette.navy.toLowerCase(), "#0b1240");
+  assert.equal(palette.paper.toLowerCase(), "#f8f6f0");
+});
+test("text pairs meet WCAG AA (4.5:1)", () => {
+  for (const [fg, bg] of [
+    [palette.ink, palette.paper],
+    [palette.muted, palette.paper],
+    [palette.navy, palette.paper],
+    [palette.paper, palette.navy],
+  ]) assert.ok(contrastRatio(fg, bg) >= 4.5, `${fg} on ${bg}`);
+});
