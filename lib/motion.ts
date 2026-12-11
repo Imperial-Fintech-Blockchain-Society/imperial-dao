@@ -94,3 +94,34 @@ export function magneticOffset(
   }
   return { x: clean(x), y: clean(y) };
 }
+
+const MAX_REPEL_ROTATE = 18;
+
+// Pushes a piece directly away from the cursor while the cursor is within
+// `radius` of the piece centre (both in crest viewBox units). Push and
+// rotation share the falloff (1 - d / radius)^2, so pieces at the edge of the
+// radius barely move. Rotation sign comes from the id (even +, odd -). At
+// d === 0 the push direction is a deterministic angle from the id.
+export function repelOffset(
+  piece: { x: number; y: number },
+  cursor: { x: number; y: number },
+  id: number,
+  radius = 260,
+  maxPush = 140,
+): { x: number; y: number; rotate: number } {
+  const dx = piece.x - cursor.x;
+  const dy = piece.y - cursor.y;
+  const d = Math.hypot(dx, dy);
+  if (!(d < radius) || radius <= 0) return { x: 0, y: 0, rotate: 0 };
+
+  const falloff = (1 - d / radius) ** 2;
+  // Golden-angle spread so neighbouring ids scatter in different directions.
+  const angle = d > 0 ? Math.atan2(dy, dx) : id * 2.399963229728653;
+  const push = maxPush * falloff;
+  const sign = Math.abs(id) % 2 === 0 ? 1 : -1;
+  return {
+    x: clean(Math.cos(angle) * push),
+    y: clean(Math.sin(angle) * push),
+    rotate: clean(sign * MAX_REPEL_ROTATE * falloff),
+  };
+}

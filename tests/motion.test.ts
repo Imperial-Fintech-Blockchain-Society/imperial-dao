@@ -6,6 +6,7 @@ import {
   depthFor,
   parallaxOffset,
   magneticOffset,
+  repelOffset,
 } from "../lib/motion.ts";
 
 test("reduced motion always wins", () => {
@@ -45,4 +46,23 @@ test("magnetic pull is zero outside the radius and capped inside", () => {
   assert.deepEqual(magneticOffset({ x: 500, y: 500 }, rect), { x: 0, y: 0 });
   const o = magneticOffset({ x: 90, y: 20 }, rect);
   assert.ok(o.x > 0 && o.x <= 10);
+});
+test("repel is zero outside the radius", () => {
+  assert.deepEqual(repelOffset({ x: 0, y: 0 }, { x: 1000, y: 0 }, 1), { x: 0, y: 0, rotate: 0 });
+});
+test("repel pushes away from the cursor, stronger when closer", () => {
+  const near = repelOffset({ x: 50, y: 0 }, { x: 0, y: 0 }, 2);
+  const far = repelOffset({ x: 200, y: 0 }, { x: 0, y: 0 }, 2);
+  assert.ok(near.x > far.x && far.x > 0 && Math.abs(near.y) < 1e-9);
+  assert.ok(near.x <= 140);
+});
+test("repel rotation is capped and its sign follows the id", () => {
+  const a = repelOffset({ x: 10, y: 0 }, { x: 0, y: 0 }, 4);
+  const b = repelOffset({ x: 10, y: 0 }, { x: 0, y: 0 }, 5);
+  assert.ok(a.rotate > 0 && b.rotate < 0 && Math.abs(a.rotate) <= 18);
+});
+test("repel at the exact cursor point is finite and deterministic", () => {
+  const r = repelOffset({ x: 0, y: 0 }, { x: 0, y: 0 }, 7);
+  assert.ok(Number.isFinite(r.x) && Number.isFinite(r.y) && Math.hypot(r.x, r.y) > 0);
+  assert.deepEqual(r, repelOffset({ x: 0, y: 0 }, { x: 0, y: 0 }, 7));
 });
