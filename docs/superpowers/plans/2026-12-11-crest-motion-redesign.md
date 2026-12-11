@@ -15,14 +15,15 @@
 - Node.js 22.18+ (`package.json` engines). Not currently installed on this machine: Task 0.
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code (`AGENTS.md`). This Next.js version differs from older ones.
 - No Tailwind, no WebGL, no new third-party services. Only new runtime dependencies: `gsap`, `@gsap/react`.
-- Colours: `--navy: #0B1240` primary; `--paper: #f8f6f0` background; `--orange: #e96437` accent only (never large areas); `--green` removed.
+- Colours: `--navy: #0B1240` primary; `--paper: #f8f6f0` background; `--orange: #e96437` accent only (never large areas); `--green` removed. *From Task 6 on, orange is retired entirely (user change).*
 - Body text DM Sans, labels IBM Plex Mono, large headings a display serif (Cormorant Garamond), loaded through the existing `@import` in `globals.css`.
 - WCAG 2.1 AA contrast for all text/background token pairs.
 - `prefers-reduced-motion: reduce` → no movement anywhere; crest shown assembled.
 - Touch-only devices (`(hover: none)` or `(pointer: coarse)`) → hero assembles once, no cursor effects.
 - With JavaScript off, every page renders fully, crest assembled, all content visible.
 - Animation library plus hero crest data add under 100 KB compressed.
-- Cursor parallax moves crest pieces a few pixels at most (max 12 px); the crest must always read as whole.
+- Cursor parallax moves crest pieces a few pixels at most (max 12 px); the crest must always read as whole. *Changed after approval (Task 9): pieces near the cursor shatter away and rebuild when it leaves; elsewhere the 12 px rule holds.*
+- *Changed after approval (Task 6): orange retired; navy accents; sticky header.*
 - No content changes to `lib/content.ts` beyond the new `partners` list and statement copy.
 - Reference sites inspire techniques only; copy none of their artwork, copy or visual identity.
 
@@ -288,8 +289,11 @@ test("generated data stays small", async () => {
 - [ ] **Step 1:** Replace the `Mark` contents; check legibility at 32 px in the header. If the shield is mush at that size, simplify it in `prepare-crest.mjs` (drop the smallest pieces by bbox area, below a threshold) and regenerate.
 - [ ] **Step 2:** `app/icon.svg` becomes the shield.
 - [ ] **Step 3:** Rebuild the footer on `--navy` with paper text: full crest with wordmark at left, existing Explore/social links in columns, copyright line. Keep every existing link.
-- [ ] **Step 4:** `npm run build && npm run typecheck`. Expected: PASS. Browser: header shield crisp, footer crest crisp, favicon shows the shield, every footer link still present (compare against the old footer link list).
-- [ ] **Step 5:** Commit: `feat: crest in header, footer and favicon`.
+- [ ] **Step 4 (change requested after approval): navy instead of orange.** Retire orange as the accent: remove `orange` from `lib/theme.ts` and `--orange` from `globals.css`, and repoint every use. "Build it together." in the hero `h1` becomes navy, set in the serif italic (`font-style: italic`) to stay distinct. Small accents (labels, ✳ stars, focus outlines, event-category default) use `--navy` or a new lighter `--navy-soft` tint (add it to `palette` and to the AA test if used for text). Update `tests/theme.test.ts` to match. `grep -n "orange\|#e96437" app components lib` returns nothing.
+- [ ] **Step 5 (change requested after approval): sticky header.** The header stays visible at every scroll position (`position: sticky; top: 0`, paper background, a subtle bottom border or shadow once scrolled, z-index above page content). Keep `scroll-padding-top` equal to the header height. The hero ScrollTrigger pin must sit below the header, not under it: start the pin at `top top+=<header height>`, measured at runtime and refreshed on resize. Check that the mobile menu still opens over content.
+- [ ] **Step 6:** `npm test && npm run build && npm run typecheck`. Expected: PASS. Browser: the header shield is crisp at 32 px; the header stays put while scrolling the whole homepage and other pages; the hero pin is not hidden under the header; the footer crest is crisp; the favicon shows the shield; every footer link is still present (compare against the old footer link list); no orange anywhere.
+- [ ] **Step 7:** Amend the spec (`docs/superpowers/specs/2026-12-11-crest-motion-redesign-design.md`) under a new "Changes after approval" heading: orange retired in favour of navy; sticky header.
+- [ ] **Step 8:** Commit: `feat: crest in header, footer and favicon; navy accents; sticky header`.
 
 ---
 
@@ -323,6 +327,112 @@ test("statement is a short single line", () => {
 - [ ] **Step 4:** `npm test && npm run build`. Expected: PASS. Browser: band appears after divisions; no empty partners section is rendered.
 - [ ] **Step 5:** Temporarily add one fake partner locally to check the grid layout, then remove it before committing.
 - [ ] **Step 6:** Commit: `feat: statement band and partners grid`.
+
+---
+
+> **Order note:** Tasks 9 and 10 were added after approval at the user's request. Run them after Task 7 and before Task 8.
+
+### Task 9: Crest shatters around the cursor (change requested after approval)
+
+The user wants the crest to break apart locally where the cursor is and rebuild itself when the cursor moves away. This replaces the "max 12 px, always reads as whole" rule for pieces near the cursor only. Away from the cursor, and whenever the cursor isn't over the crest, the crest is whole.
+
+**Files:**
+- Modify: `lib/motion.ts`, `tests/motion.test.ts`, `components/crest/hero-crest.tsx`
+
+**Interfaces:**
+- Produces: `repelOffset(piece: { x: number; y: number }, cursor: { x: number; y: number }, id: number, radius?: number, maxPush?: number): { x: number; y: number; rotate: number }`. Coordinates are crest viewBox units. Defaults: `radius = 260`, `maxPush = 140`. Push points directly away from the cursor with smooth falloff `(1 - d / radius) ** 2`. Rotation is up to ±18°, its sign deterministic from `id` (even +, odd −) and scaled by the same falloff. Zero outside the radius. At `d === 0`, push along a deterministic angle from `id`. Finite output for all finite input.
+- Consumes: `crestPieces` (`centre`, `id`), existing parallax.
+
+- [ ] **Step 1: Write the failing tests** in `tests/motion.test.ts`:
+
+```ts
+test("repel is zero outside the radius", () => {
+  assert.deepEqual(repelOffset({ x: 0, y: 0 }, { x: 1000, y: 0 }, 1), { x: 0, y: 0, rotate: 0 });
+});
+test("repel pushes away from the cursor, stronger when closer", () => {
+  const near = repelOffset({ x: 50, y: 0 }, { x: 0, y: 0 }, 2);
+  const far = repelOffset({ x: 200, y: 0 }, { x: 0, y: 0 }, 2);
+  assert.ok(near.x > far.x && far.x > 0 && Math.abs(near.y) < 1e-9);
+  assert.ok(near.x <= 140);
+});
+test("repel rotation is capped and its sign follows the id", () => {
+  const a = repelOffset({ x: 10, y: 0 }, { x: 0, y: 0 }, 4);
+  const b = repelOffset({ x: 10, y: 0 }, { x: 0, y: 0 }, 5);
+  assert.ok(a.rotate > 0 && b.rotate < 0 && Math.abs(a.rotate) <= 18);
+});
+test("repel at the exact cursor point is finite and deterministic", () => {
+  const r = repelOffset({ x: 0, y: 0 }, { x: 0, y: 0 }, 7);
+  assert.ok(Number.isFinite(r.x) && Number.isFinite(r.y) && Math.hypot(r.x, r.y) > 0);
+  assert.deepEqual(r, repelOffset({ x: 0, y: 0 }, { x: 0, y: 0 }, 7));
+});
+```
+
+- [ ] **Step 2:** `npm test`. Expected: FAIL, `repelOffset` not exported.
+- [ ] **Step 3:** Implement `repelOffset` in `lib/motion.ts`.
+- [ ] **Step 4:** `npm test`. Expected: PASS.
+- [ ] **Step 5:** Wire it in `hero-crest.tsx`, `full` mode only, after assembly. Convert the pointer to crest viewBox coordinates (reuse the cached rect and scale). Each piece's target is its parallax offset plus `repelOffset`, applied through the existing per-piece `quickTo`s (x, y, plus a new rotation `quickTo` with `transformOrigin` at the piece centre, `svgOrigin` or `transform-box: fill-box`). Breaking apart is quick (about 0.35 s, `power2.out`). On `pointerleave`, every piece rebuilds to rest over about 0.9 s with `power3.out`, staggered by distance from where the cursor left (up to 0.25 s). Clipped banner pieces carry their lettering. No change in `assemble-only` and `static` modes.
+- [ ] **Step 6:** `npm run typecheck && npm test && npm run build`. Browser (headless CDP): with the cursor over the crest's centre, pieces within the radius are displaced up to about 140 units and pieces outside it by at most 12 px. After leaving, all transforms return to identity within about 1.2 s. Reduced motion: nothing moves.
+- [ ] **Step 7:** Amend the spec's "Changes after approval": the crest shatters locally on hover and rebuilds on leave. Commit: `feat: crest shatters around the cursor and rebuilds`.
+
+---
+
+### Task 10: Block-network backdrop (change requested after approval)
+
+The user picked a "block network" backdrop behind the hero: a faint navy mesh of small square blocks joined by thin lines. Near the cursor, blocks brighten and links thicken and reach towards the pointer, like transactions confirming. It's calm when idle. Hero only, not site-wide.
+
+**Files:**
+- Create: `lib/network.ts`, `tests/network.test.ts`, `components/hero/block-network.tsx` (client)
+- Modify: `app/page.tsx` (render inside `.hero`, behind content), `app/globals.css`
+
+**Interfaces:**
+- Produces:
+  - `type NetNode = { x: number; y: number; size: number }`, `type NetLink = { a: number; b: number }`
+  - `buildNetwork(width: number, height: number, seed?: number, spacing?: number): { nodes: NetNode[]; links: NetLink[] }`: jittered grid (seeded PRNG, deterministic), `spacing` default 96 px, `size` 3–6 px. Links join each node to neighbours within `1.6 * spacing`, at most 3 links per node, no duplicates (`a < b`). Node count capped at 160, so spacing grows for big screens.
+  - `nodeIntensity(node: { x: number; y: number }, cursor: { x: number; y: number } | null, radius?: number): number`: 0 when the cursor is null or beyond the radius (default 200 px), rising smoothly to 1 at the cursor.
+  - `BlockNetwork()` component.
+
+- [ ] **Step 1: Write the failing tests** `tests/network.test.ts`:
+
+```ts
+test("network is deterministic", () => {
+  assert.deepEqual(buildNetwork(1200, 700, 3), buildNetwork(1200, 700, 3));
+});
+test("nodes stay inside the area and are capped", () => {
+  const { nodes } = buildNetwork(4000, 3000);
+  assert.ok(nodes.length > 0 && nodes.length <= 160);
+  assert.ok(nodes.every((n) => n.x >= 0 && n.x <= 4000 && n.y >= 0 && n.y <= 3000 && n.size >= 3 && n.size <= 6));
+});
+test("links are unique, ordered and at most 3 per node", () => {
+  const { nodes, links } = buildNetwork(1200, 700);
+  const seen = new Set(links.map((l) => `${l.a}-${l.b}`));
+  assert.equal(seen.size, links.length);
+  assert.ok(links.every((l) => l.a < l.b && l.b < nodes.length));
+  const degree = new Map<number, number>();
+  for (const l of links) for (const i of [l.a, l.b]) degree.set(i, (degree.get(i) ?? 0) + 1);
+  assert.ok([...degree.values()].every((d) => d <= 3));
+});
+test("intensity is 1 at the cursor, 0 beyond radius or with no cursor", () => {
+  assert.equal(nodeIntensity({ x: 5, y: 5 }, { x: 5, y: 5 }), 1);
+  assert.equal(nodeIntensity({ x: 0, y: 0 }, { x: 500, y: 0 }), 0);
+  assert.equal(nodeIntensity({ x: 0, y: 0 }, null), 0);
+});
+test("tiny or zero-size areas do not crash", () => {
+  assert.doesNotThrow(() => buildNetwork(0, 0));
+});
+```
+
+- [ ] **Step 2:** `npm test`. Expected: FAIL, module not found.
+- [ ] **Step 3:** Implement `lib/network.ts`.
+- [ ] **Step 4:** `npm test`. Expected: PASS.
+- [ ] **Step 5:** Implement `BlockNetwork`: a `<canvas aria-hidden>` absolutely filling `.hero` behind all hero content (`pointer-events: none`). Size it to the hero with `ResizeObserver` and rebuild the network on resize. Device pixel ratio is capped at 2. Draw with 2D canvas (no WebGL):
+  - nodes as navy squares at alpha 0.14
+  - links at alpha 0.08, 1 px
+  - near the cursor (pointer listener on `.hero`), alpha rises with `nodeIntensity` to 0.55 for nodes and 0.3 for links (1.5 px)
+  - the 3 nearest nodes within the radius draw a link to the cursor
+  - idle: a very slow drift of at most 3 px per node (sine, seeded phase)
+  Run the rAF loop only while the hero is on screen (`IntersectionObserver`) and the tab is visible. Modes via `useMotionMode()`: `full` interactive; `assemble-only` idle drift, no cursor; `static` a single still frame, redrawn on resize. JS off: no canvas (acceptable). Text and buttons stay AA: the backdrop never sits on top of text, and its alphas stay at or below the values above.
+- [ ] **Step 6:** `npm run typecheck && npm test && npm run build`. Browser (headless CDP): canvas present behind the hero, no console errors, nodes brighten near the cursor, nothing animates under reduced motion, the loop stops when scrolled away (check `requestAnimationFrame` isn't called while the hero is off screen). Record compressed JS added for `/`.
+- [ ] **Step 7:** Amend the spec's "Changes after approval": block-network backdrop in the hero (and remove "No WebGL" ambiguity: 2D canvas). Commit: `feat: interactive block-network hero backdrop`.
 
 ---
 
