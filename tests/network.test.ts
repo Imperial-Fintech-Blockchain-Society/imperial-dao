@@ -164,3 +164,46 @@ test("a keep predicate removes more nodes and the rest re-link", () => {
   assert.ok(kept.nodes.every((n) => n.x > 600) && kept.links.length > 0);
   assert.deepEqual(excludeFromNetwork(buildNetwork(0, 0), textBoxes).links, []);
 });
+test("nodes stranded by text are pruned; links are remapped and ids keep the grid index", () => {
+  // A at the far left can only reach B, C or D across the bar, so routing strands it.
+  const net = {
+    nodes: [
+      { x: 0, y: 0, size: 4 }, // A: stranded
+      { x: 100, y: 0, size: 4 },
+      { x: 200, y: 0, size: 4 },
+      { x: 100, y: 80, size: 4 },
+    ],
+    links: [],
+    reach: 300,
+  };
+  const bar = [{ x: 20, y: -50, w: 40, h: 100 }];
+  const out = excludeFromNetwork(net, bar);
+  assert.deepEqual(out.ids, [1, 2, 3]);
+  assert.deepEqual(out.nodes, net.nodes.slice(1));
+  const degree = new Array(out.nodes.length).fill(0);
+  for (const l of out.links) {
+    assert.ok(l.a < l.b && l.b < out.nodes.length);
+    assert.equal(segmentIntersectsRect(out.nodes[l.a], out.nodes[l.b], bar[0]), false);
+    degree[l.a]++;
+    degree[l.b]++;
+  }
+  assert.ok(degree.every((d) => d > 0), "no degree-0 nodes after pruning");
+});
+test("routing a real grid around text leaves no isolated nodes", () => {
+  const out = excludeFromNetwork(buildNetwork(1200, 700, 1), textBoxes, { margin: 3 });
+  const degree = new Array(out.nodes.length).fill(0);
+  for (const l of out.links) {
+    assert.ok(l.a < l.b && l.b < out.nodes.length);
+    degree[l.a]++;
+    degree[l.b]++;
+  }
+  assert.ok(degree.every((d) => d > 0));
+  assert.equal(out.ids?.length, out.nodes.length);
+});
+test("an allowLink filter blocks links, and nodes it strands are pruned too", () => {
+  const net = buildNetwork(1200, 700, 1);
+  const left = excludeFromNetwork(net, [], { allowLink: (a, b) => a.x < 600 && b.x < 600 });
+  assert.ok(left.nodes.length > 0 && left.nodes.every((n) => n.x < 600));
+  assert.ok(left.links.every((l) => left.nodes[l.a].x < 600 && left.nodes[l.b].x < 600));
+  assert.deepEqual(excludeFromNetwork(net, [], { allowLink: () => false }).nodes, []);
+});

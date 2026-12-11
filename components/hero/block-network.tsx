@@ -29,6 +29,9 @@ const TEXT_SCOPES = ".hero-copy, .scroll-cue, .hero-side, .hero-motto";
 // margin, feathered out over CREST_FEATHER.
 const CREST_MARGIN = 12;
 const CREST_FEATHER = 40;
+// Nodes and link midpoints fainter than this in the crest feather are left
+// out of the mesh, so no visible block hangs on links that fade to nothing.
+const CREST_KEEP = 0.5;
 const MAX_DPR = 2;
 const MAX_STEP = 50; // ms; the drift clock never jumps after a pause
 // Text and crest boxes are re-read this often while animating, so late
@@ -113,15 +116,19 @@ export function BlockNetwork() {
 
     // Re-route the mesh around the current boxes and crest.
     const route = () => {
-      ({ nodes, links } = excludeFromNetwork(base, boxes, {
+      const routed = excludeFromNetwork(base, boxes, {
         margin: DRIFT_MARGIN,
-        keep: (n) => crestAt(n) > 0,
-      }));
+        keep: (n) => crestAt(n) >= CREST_KEEP,
+        allowLink: (a, b) =>
+          crestAt({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) >= CREST_KEEP,
+      });
+      ({ nodes, links } = routed);
       px = new Float32Array(nodes.length);
       py = new Float32Array(nodes.length);
       lit = new Float32Array(nodes.length);
-      // Drift phase follows the node, not its place in the routed list.
-      ids = Int32Array.from(nodes, (n) => base.nodes.indexOf(n));
+      // Drift phase follows the node's grid index, not its place in the
+      // routed list, so re-routing never makes nodes jump.
+      ids = Int32Array.from(routed.ids);
       mask = Float32Array.from(nodes, crestAt);
       linkMasks = Float32Array.from(links, (l) => {
         const a = nodes[l.a];

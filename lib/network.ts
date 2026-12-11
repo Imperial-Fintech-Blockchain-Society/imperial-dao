@@ -135,35 +135,78 @@ export function segmentIntersectsRect(
 }
 
 /**
+ * Drops nodes with no links and remaps link indices. Removing a degree-0
+ * node removes no links, so this never strands another node. `ids` maps
+ * each kept node to its index in the input.
+ */
+function pruneIsolated(
+  nodes: NetNode[],
+  links: NetLink[],
+): { nodes: NetNode[]; links: NetLink[]; ids: number[] } {
+  const degree = new Array<number>(nodes.length).fill(0);
+  for (const l of links) {
+    degree[l.a]++;
+    degree[l.b]++;
+  }
+  const remap = new Array<number>(nodes.length).fill(-1);
+  const ids: number[] = [];
+  nodes.forEach((_, i) => {
+    if (degree[i] === 0) return;
+    remap[i] = ids.length;
+    ids.push(i);
+  });
+  return {
+    nodes: ids.map((i) => nodes[i]),
+    links: links.map((l) => ({ a: remap[l.a], b: remap[l.b] })),
+    ids,
+  };
+}
+
+/**
  * Routes the mesh around rects (text): drops every node whose square, grown
  * by `margin` (the idle drift), touches a rect, and every node `keep`
  * rejects; then re-links the rest so no link passes behind a rect (also
  * grown by `margin`) and nodes beside the text link to their nearest valid
- * neighbours, up to 3 each.
+ * neighbours, up to 3 each. `allowLink` can veto more links. Nodes left with
+ * no links (every neighbour was across text) are dropped too, so no block sits alone. `ids` gives each
+ * kept node's index in `net.nodes` (to key per-node state such as drift).
  */
 export function excludeFromNetwork(
   net: Network,
   rects: NetRect[],
-  opts: { margin?: number; reach?: number; keep?: (n: NetNode) => boolean } = {},
-): Network {
+  opts: {
+    margin?: number;
+    reach?: number;
+    keep?: (n: NetNode) => boolean;
+    allowLink?: (a: NetNode, b: NetNode) => boolean;
+  } = {},
+): Network & { ids: number[] } {
   const m = opts.margin ?? 0;
   const reach = opts.reach ?? net.reach ?? LINK_REACH * 96;
   const grown = rects.map((r) => ({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }));
-  const nodes = net.nodes.filter((n) => {
-    if (opts.keep && !opts.keep(n)) return false;
+  const keptIds: number[] = [];
+  net.nodes.forEach((n, i) => {
+    if (opts.keep && !opts.keep(n)) return;
     const half = n.size / 2;
-    return !grown.some(
+    const blocked = grown.some(
       (r) =>
         n.x + half >= r.x &&
         n.x - half <= r.x + r.w &&
         n.y + half >= r.y &&
         n.y - half <= r.y + r.h,
     );
+    if (!blocked) keptIds.push(i);
   });
-  const links = linkNodes(nodes, reach, (a, b) =>
-    grown.every((r) => !segmentIntersectsRect(a, b, r)),
+  const kept = keptIds.map((i) => net.nodes[i]);
+  const linked = linkNodes(
+    kept,
+    reach,
+    (a, b) =>
+      (!opts.allowLink || opts.allowLink(a, b)) &&
+      grown.every((r) => !segmentIntersectsRect(a, b, r)),
   );
-  return { nodes, links, reach };
+  const { nodes, links, ids } = pruneIsolated(kept, linked);
+  return { nodes, links, reach, ids: ids.map((i) => keptIds[i]) };
 }
 
 /**
