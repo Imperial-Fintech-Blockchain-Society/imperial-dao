@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NET_ALPHA, buildNetwork, driftOffset, maskFactor, nodeIntensity } from "../lib/network.ts";
-import { palette, contrastRatio } from "../lib/theme.ts";
+import {
+  NET_ALPHA,
+  buildNetwork,
+  driftOffset,
+  maskFactor,
+  nodeIntensity,
+  rectMaskFactor,
+} from "../lib/network.ts";
 
 test("network is deterministic", () => {
   assert.deepEqual(buildNetwork(1200, 700, 3), buildNetwork(1200, 700, 3));
@@ -52,21 +58,11 @@ test("idle drift never exceeds 3 px", () => {
       assert.ok(Math.hypot(o.x, o.y) <= 3);
     }
 });
-test("alphas stay at the brief's caps, and text zones keep every text colour AA", () => {
+test("alphas stay at the brief's caps, and no quiet layer is drawn under text", () => {
   assert.ok(NET_ALPHA.node <= 0.14 && NET_ALPHA.link <= 0.08);
   assert.ok(NET_ALPHA.nodeLit <= 0.55 && NET_ALPHA.linkLit <= 0.3);
-  // Under text only quiet nodes draw (no links: overlapping strokes add up),
-  // and nodes never overlap, so one quiet node is the worst case.
-  assert.ok(!("linkQuiet" in NET_ALPHA));
-  const worst = NET_ALPHA.nodeQuiet;
-  const hex = (n: number) => n.toString(16).padStart(2, "0");
-  const mix = (a: number) => {
-    const p = [0xf8, 0xf6, 0xf0];
-    const n = [0x0b, 0x12, 0x40];
-    return "#" + p.map((v, i) => hex(Math.round(v * (1 - a) + n[i] * a))).join("");
-  };
-  for (const fg of [palette.muted, palette.ink, palette.navy])
-    assert.ok(contrastRatio(fg, mix(worst)) >= 4.5, `${fg} over the quiet layer`);
+  // Text sits inside soft clearings where the canvas draws nothing at all.
+  assert.ok(!("nodeQuiet" in NET_ALPHA) && !("linkQuiet" in NET_ALPHA));
 });
 
 // Soft clear zone around the crest.
@@ -93,4 +89,47 @@ test("mask is finite for a zero-radius ellipse", () => {
     assert.ok(Number.isFinite(m) && m >= 0 && m <= 1, `${m}`);
   }
   assert.equal(maskFactor({ x: 500, y: 500 }, dot), 1);
+});
+
+// Soft clearing around the hero copy block (and small captions).
+const copy = { x: 100, y: 50, w: 600, h: 400, r: 24 };
+test("rect mask is 0 across the whole padded box, so text never has blocks under it", () => {
+  for (let x = copy.x; x <= copy.x + copy.w; x += 10)
+    for (let y = copy.y + copy.r; y <= copy.y + copy.h - copy.r; y += 10)
+      assert.equal(rectMaskFactor({ x, y }, copy), 0, `${x},${y}`);
+  for (let x = copy.x + copy.r; x <= copy.x + copy.w - copy.r; x += 10)
+    for (const y of [copy.y, copy.y + copy.h])
+      assert.equal(rectMaskFactor({ x, y }, copy), 0, `${x},${y}`);
+  // Inside the corner arc too.
+  assert.equal(rectMaskFactor({ x: copy.x + 8, y: copy.y + 8 }, copy), 0);
+});
+test("rect mask is 1 at or beyond the feather distance", () => {
+  assert.equal(rectMaskFactor({ x: copy.x + copy.w + 120, y: 250 }, copy), 1);
+  assert.equal(rectMaskFactor({ x: 400, y: copy.y - 200 }, copy), 1);
+  assert.equal(rectMaskFactor({ x: 2000, y: 2000 }, copy), 1);
+  assert.equal(rectMaskFactor({ x: copy.x + copy.w + 60, y: 250 }, copy, 60), 1);
+});
+test("rect mask rises smoothly and monotonically through the feather band", () => {
+  const at = (d: number) => rectMaskFactor({ x: copy.x + copy.w + d, y: 250 }, copy);
+  let prev = 0;
+  for (let d = 5; d < 120; d += 5) {
+    const m = at(d);
+    assert.ok(m > prev && m < 1, `at ${d}: ${m}`);
+    prev = m;
+  }
+  // Smooth: no jump between neighbouring samples.
+  for (let d = 0; d < 120; d++) assert.ok(at(d + 1) - at(d) < 0.03);
+  // The rounded corner is outside the shape, but only just.
+  const corner = rectMaskFactor({ x: copy.x, y: copy.y }, copy);
+  assert.ok(corner > 0 && corner < 0.05, `${corner}`);
+});
+test("rect mask is finite for zero-size rects and odd radii", () => {
+  const dot = { x: 10, y: 10, w: 0, h: 0 };
+  for (const p of [{ x: 10, y: 10 }, { x: 70, y: 10 }, { x: 500, y: 500 }]) {
+    const m = rectMaskFactor(p, dot);
+    assert.ok(Number.isFinite(m) && m >= 0 && m <= 1, `${m}`);
+  }
+  assert.equal(rectMaskFactor({ x: 500, y: 500 }, dot), 1);
+  const m = rectMaskFactor({ x: 0, y: 0 }, { x: 10, y: 10, w: 0, h: 0, r: 50 });
+  assert.ok(Number.isFinite(m));
 });

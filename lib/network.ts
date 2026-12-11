@@ -123,16 +123,14 @@ export function driftOffset(
 
 /**
  * Navy alphas. `node`/`link` idle, rising to `nodeLit`/`linkLit` at the
- * cursor. Under text only quiet nodes draw: never links (strokes that meet
- * at a node add up) and never lit. Nodes don't overlap, so one node at 0.1
- * is the most text ever sits on, which keeps muted text at 4.5:1 on paper.
+ * cursor. Text never sits on any of it: the hero copy and captions sit in
+ * soft clearings (rectMaskFactor) where nothing is drawn.
  */
 export const NET_ALPHA = {
   node: 0.14,
   link: 0.08,
   nodeLit: 0.55,
   linkLit: 0.3,
-  nodeQuiet: 0.1,
 } as const;
 
 /**
@@ -156,5 +154,30 @@ export function maskFactor(
   if (r <= 1) return 0;
   if (feather <= 0) return 1;
   const t = Math.min(1, (d * (1 - 1 / r)) / feather);
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Soft clearing around a rounded rect: 0 inside it, easing (smoothstep) to 1
+ * at `feather` px beyond its edge. Uses the exact distance to the rounded
+ * rect, so the fade follows the corners. Zero-size rects act as a point.
+ */
+export function rectMaskFactor(
+  point: { x: number; y: number },
+  rect: { x: number; y: number; w: number; h: number; r?: number },
+  feather = 120,
+): number {
+  const hw = Math.max(0, rect.w) / 2;
+  const hh = Math.max(0, rect.h) / 2;
+  const r = clamp(rect.r ?? 0, 0, Math.min(hw, hh));
+  const qx = Math.abs(point.x - (rect.x + hw)) - (hw - r);
+  const qy = Math.abs(point.y - (rect.y + hh)) - (hh - r);
+  const d =
+    Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) +
+    Math.min(Math.max(qx, qy), 0) -
+    r;
+  if (d <= 0) return 0;
+  if (feather <= 0) return 1;
+  const t = Math.min(1, d / feather);
   return t * t * (3 - 2 * t);
 }
