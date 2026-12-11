@@ -97,3 +97,17 @@ export const events: SocietyEvent[] = [
     type: "Engineering",
   },
 ];
+
+// TODO(society): confirm wording
+export const statement = "Research. Trade. Build.";
+
+export type Partner = { name: string; logo: string; url: string };
+// Logos live in public/partners/. Add entries here once partners are confirmed.
+export const partners: Partner[] = [];
+export function isValidPartner(p: Partner): boolean {
+  return (
+    p.name.trim().length > 0 &&
+    p.url.startsWith("https://") &&
+    /^\/partners\/.+\.(svg|png|webp)$/.test(p.logo)
+  );
+}

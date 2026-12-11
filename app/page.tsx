@@ -11,6 +11,8 @@ import { TradingArt, EngineeringArt } from "@/components/art";
 import { HeroCrest } from "@/components/crest/hero-crest";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { MagneticSpan } from "@/components/motion/magnetic";
+import { StatementBand } from "@/components/statement-band";
+import { Partners } from "@/components/partners";
 import { links } from "@/lib/content";
 export default function Home() {
   return (
@@ -124,6 +126,7 @@ export default function Home() {
           paper fund never uses real money.
         </p>
       </section>
+      <StatementBand />
       <section className="consensus-section">
         <div className="container consensus-layout">
           <div className="reveal">
@@ -243,6 +246,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <Partners />
       <JoinSection />
     </>
   );
