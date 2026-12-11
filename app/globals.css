@@ -215,7 +215,7 @@ h3 {
 }
 .desktop-nav a {
   font-size: 13px;
-  color: #5d6058;
+  color: var(--muted);
   position: relative;
   padding: 6px 0;
 }
@@ -237,13 +237,13 @@ h3 {
   display: flex;
   align-items: center;
   gap: 23px;
-  border: 1px solid #b9bdb1;
+  border: 1px solid #b8bcd0;
   padding: 10px 16px;
   font-size: 12px;
   transition: background 0.2s;
 }
 .header-join:hover {
-  background: #eeeee5;
+  background: #ecedf3;
 }
 .menu-button {
   display: none;
@@ -315,14 +315,14 @@ h3 {
   align-items: center;
   gap: 10px;
   font-size: 9px;
-  color: #64695e;
+  color: var(--muted);
 }
 .hero-side {
   position: absolute;
   right: 0;
   bottom: 33px;
   font-size: 8px;
-  color: #85897e;
+  color: var(--muted);
 }
 .globe-art {
   position: relative;
@@ -343,7 +343,7 @@ h3 {
   font-family: var(--mono);
   font-size: 7px;
   letter-spacing: 1px;
-  color: #8d8b7b;
+  color: var(--muted);
 }
 .art-note-top {
   top: 0;
@@ -425,17 +425,17 @@ h3 {
   display: block;
   padding: 28px 32px 0;
   overflow: hidden;
-  border: 1px solid #dcded2;
+  border: 1px solid #d9dbe4;
   transition:
     transform 0.25s,
     border-color 0.25s;
 }
 .division-card:hover {
   transform: translateY(-5px);
-  border-color: #a2a792;
+  border-color: #a3a8c2;
 }
 .trading-card {
-  background: #eaece1;
+  background: #e9ebf2;
 }
 .engineering-card {
   background: #efeae1;
@@ -446,7 +446,7 @@ h3 {
   align-items: center;
 }
 .circle-arrow {
-  border: 1px solid #bdc3b4;
+  border: 1px solid #bcc1d4;
   border-radius: 50%;
   height: 37px;
   width: 37px;
@@ -466,7 +466,7 @@ h3 {
   margin-top: 20px;
   margin-bottom: 23px;
   overflow: hidden;
-  color: #6e8062;
+  color: var(--muted);
 }
 .engineering-card .card-art {
   color: #a67c58;
@@ -487,14 +487,14 @@ h3 {
   min-height: 70px;
 }
 .card-bottom {
-  border-top: 1px solid #cdd1c2;
+  border-top: 1px solid #cdd0de;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 18px 0;
   font-size: 10px;
-  color: #686e60;
+  color: var(--muted);
 }
 .section-footnote {
   display: flex;
@@ -669,7 +669,7 @@ h3 {
 .explore-rows > a > .micro {
   align-self: flex-start;
   padding-top: 5px;
-  color: #949887;
+  color: var(--muted);
 }
 .explore-rows h3 {
   font-size: 25px;
@@ -685,11 +685,11 @@ h3 {
   align-items: center;
   gap: 9px;
   font-size: 8px;
-  color: #747c69;
+  color: var(--muted);
 }
 .explore-rows > a > svg {
   width: 21px;
-  color: #5f6856;
+  color: var(--muted);
 }
 .join-section {
   background: #eee9de;
@@ -706,12 +706,7 @@ h3 {
 .join-inner .eyebrow {
   margin-bottom: 20px;
 }
-.join-inner h1,
-h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-}
-h2 {
+.join-inner h2 {
   font-size: 48px;
   line-height: 1.09;
 }
@@ -733,7 +728,7 @@ h2 {
   font-size: 12px;
 }
 .join-actions > .micro {
-  color: #8c8f81;
+  color: var(--muted);
   font-size: 8px;
   margin-top: 6px;
 }
@@ -757,7 +752,7 @@ h2 {
 }
 .footer-about > .micro {
   font-size: 8px;
-  color: #8b9180;
+  color: var(--muted);
 }
 .footer-links {
   display: flex;
@@ -768,7 +763,7 @@ h2 {
 }
 .footer-links > .micro {
   font-size: 8px;
-  color: #929785;
+  color: var(--muted);
   margin-bottom: 10px;
 }
 .footer-links > a {
@@ -786,7 +781,7 @@ h2 {
   justify-content: space-between;
   gap: 20px;
   font-size: 9px;
-  color: #858b7b;
+  color: var(--muted);
 }
 .footer-bottom a {
   display: flex;
@@ -848,7 +843,7 @@ h2 {
   padding-top: 30px;
 }
 .about-divisions article > svg {
-  color: #74816b;
+  color: var(--muted);
   margin-bottom: 24px;
 }
 .about-divisions article > .micro {
@@ -889,7 +884,7 @@ h2 {
     color 0.2s;
 }
 .tabs button:hover {
-  background: #ebece3;
+  background: #eaebf2;
 }
 .tabs button.active {
   background: var(--ink);
@@ -902,7 +897,7 @@ h2 {
   margin-top: 24px;
 }
 .empty-icon {
-  color: #8f9a80;
+  color: var(--muted);
   margin-bottom: 22px;
 }
 .empty-state h3 {
@@ -934,8 +929,8 @@ h2 {
   justify-content: center;
   width: 70px;
   height: 70px;
-  background: #e6e9dc;
-  color: #6e7c60;
+  background: #e5e7f0;
+  color: var(--muted);
   font-size: 25px;
   letter-spacing: -1px;
   margin-bottom: 25px;
@@ -969,7 +964,7 @@ h2 {
   gap: 22px;
 }
 .research-context > div > svg {
-  color: #828c73;
+  color: var(--muted);
 }
 .research-context h3 {
   font-size: 19px;
@@ -999,7 +994,7 @@ h2 {
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  color: #909785;
+  color: var(--muted);
 }
 .search-field input {
   border: 0;
@@ -1026,7 +1021,7 @@ h2 {
   border-top: 1px solid var(--line);
 }
 .research-cover {
-  background: #e7e9de;
+  background: #e6e8f0;
   display: flex;
   min-height: 145px;
   min-width: 155px;
@@ -1034,7 +1029,7 @@ h2 {
   align-items: center;
   flex-direction: column;
   gap: 20px;
-  color: #7a886c;
+  color: var(--muted);
 }
 .research-cover > .micro {
   font-size: 8px;
@@ -1100,7 +1095,7 @@ h2 {
   background: transparent;
 }
 .calendar-header button:hover {
-  background: #e8eadd;
+  background: #e7e9f1;
 }
 .calendar-header .today-button {
   width: auto;
@@ -1123,8 +1118,8 @@ h2 {
   min-height: 69px;
   background: transparent;
   border: 0;
-  border-top: 1px solid #e5e5dc;
-  border-right: 1px solid #e5e5dc;
+  border-top: 1px solid #e3e5ed;
+  border-right: 1px solid #e3e5ed;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1138,7 +1133,7 @@ h2 {
   border-right: 0;
 }
 .calendar-day:not(.blank):hover {
-  background: #ebece2;
+  background: #eaebf1;
 }
 .calendar-day > span:first-child {
   height: 25px;
@@ -1153,7 +1148,7 @@ h2 {
   color: #fff;
 }
 .calendar-day.selected {
-  background: #e1e7d8;
+  background: #dde1ee;
 }
 .event-dots {
   display: flex;
@@ -1170,7 +1165,7 @@ h2 {
   background: var(--orange);
 }
 .event-dot.engineering {
-  background: #81956a;
+  background: #4a6fa5;
 }
 .event-dot.community {
   background: #b19a69;
@@ -1188,7 +1183,7 @@ h2 {
 .event-agenda .empty-state {
   padding: 37px 22px;
   margin-top: 16px;
-  background: #f0f0e8;
+  background: #eff0f5;
   min-height: 366px;
 }
 .event-agenda .empty-state h3 {
@@ -1208,7 +1203,7 @@ h2 {
 }
 .event-card > .micro {
   font-size: 8px;
-  color: #7b866c;
+  color: var(--muted);
 }
 .event-card h3 {
   font-size: 23px;
@@ -1300,7 +1295,7 @@ h2 {
   gap: 35px;
 }
 .roadmap article {
-  border-top: 1px solid #bac2ac;
+  border-top: 1px solid #bcc1d4;
   padding-top: 25px;
 }
 .roadmap article > div {
@@ -1312,11 +1307,11 @@ h2 {
 .roadmap-number {
   font-family: var(--mono);
   font-size: 32px;
-  color: #adb59f;
+  color: var(--muted);
 }
 .roadmap .micro {
   font-size: 8px;
-  color: #728162;
+  color: var(--muted);
 }
 .roadmap h3 {
   font-size: 25px;
@@ -1330,12 +1325,12 @@ h2 {
   display: flex;
   align-items: center;
   gap: 20px;
-  background: #eceee3;
+  background: #ebecf3;
   padding: 24px;
   margin-top: 35px;
 }
 .opensource-note > svg {
-  color: #7c8e67;
+  color: var(--muted);
 }
 .opensource-note > p {
   font-size: 12px;
