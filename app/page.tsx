@@ -49,17 +49,6 @@ export default function Home() {
           INDEPENDENT THINKING. COLLECTIVE PROGRESS.
         </span>
       </section>
-      <div className="manifesto-strip">
-        <div className="container">
-          <span>STUDENT LED</span>
-          <span className="strip-star">✳</span>
-          <span>RESEARCH DRIVEN</span>
-          <span className="strip-star">✳</span>
-          <span>OPEN BY DESIGN</span>
-          <span className="strip-star">✳</span>
-          <span>BUILT TOGETHER</span>
-        </div>
-      </div>
       <section className="section container" id="divisions">
         <div className="section-heading reveal">
           <div>

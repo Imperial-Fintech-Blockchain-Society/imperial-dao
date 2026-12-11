@@ -422,24 +422,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
     animation: none;
   }
 }
-.manifesto-strip {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 20px 0;
-}
-.manifesto-strip > .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-family: var(--mono);
-  letter-spacing: 1.1px;
-}
-.strip-star {
-  color: #c9cde0;
-  font-size: 20px;
-  line-height: 1;
-}
 .section {
   padding-top: 88px;
   padding-bottom: 86px;
@@ -787,8 +769,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 /* Navy/ink surfaces: the global navy outline would be invisible. */
 .site-footer :is(a, button, input):focus-visible,
 .consensus-section :is(a, button, input):focus-visible,
-.software-feature :is(a, button, input):focus-visible,
-.manifesto-strip :is(a, button, input):focus-visible {
+.software-feature :is(a, button, input):focus-visible {
   outline-color: var(--paper);
 }
 .footer-top {
@@ -1574,17 +1555,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
     bottom: 24px;
     font-size: 8px;
   }
-  .manifesto-strip {
-    padding: 16px 0;
-  }
-  .manifesto-strip > .container {
-    font-size: 7px;
-    letter-spacing: 0.5px;
-    gap: 10px;
-  }
-  .strip-star {
-    font-size: 13px;
-  }
   .section {
     padding-block: 56px;
   }
@@ -2022,15 +1992,23 @@ html[data-motion="full"] .light-card:hover::before {
   opacity: 1;
 }
 
-/* Statement band: full-width navy, no focusable content. */
+/* Statement band: full-width navy, no focusable content. The bottom margin
+   leaves a paper gap (same as the .section top padding) before the navy
+   Consensus section so the two never read as one block. */
 .statement-band {
   background: var(--navy);
   color: var(--paper);
   padding: 110px 24px;
-  border-bottom: 1px solid var(--navy-soft);
+  margin-bottom: 88px;
   text-align: center;
 }
+@media (max-width: 760px) {
+  .statement-band {
+    margin-bottom: 56px;
+  }
+}
 .statement-text {
+  color: var(--paper);
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
