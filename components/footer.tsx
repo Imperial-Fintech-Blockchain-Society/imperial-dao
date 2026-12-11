@@ -8,11 +8,14 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-about">
-            <Link href="/" className="brand">
-              <Mark />
-              <span>
-                Imperial<span className="brand-light">DAO</span>
-              </span>
+            <Link href="/" className="footer-crest" aria-label="ImperialDAO home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/crest-full-paper.svg"
+                alt="ImperialDAO crest. Act as one, prosper as many."
+                width={150}
+                height={230}
+              />
             </Link>
             <p>
               Imperial Fintech &amp; Blockchain Society.

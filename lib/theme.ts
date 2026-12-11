@@ -5,7 +5,7 @@ export const palette = {
   ink: "#141a3a",
   muted: "#585c73",
   line: "#d9dbe4",
-  orange: "#e96437",
+  navySoft: "#2f3f8f",
 } as const;
 
 function channel(v: number): number {

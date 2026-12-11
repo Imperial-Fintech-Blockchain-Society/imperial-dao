@@ -101,6 +101,10 @@ export function HeroCrest() {
       // touches y, never opacity, so it can't hide the motto. Taller-than-
       // viewport heroes (single column on small screens) pin once their
       // bottom is in view.
+      // The header is sticky, so the pin starts below it. Measured on every
+      // refresh (invalidateOnRefresh) so a resize or the mobile menu is picked up.
+      const headerHeight = () =>
+        document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
       if (hero) {
         gsap.fromTo(
           motto,
@@ -113,7 +117,7 @@ export function HeroCrest() {
               start: () =>
                 hero.offsetHeight > window.innerHeight
                   ? "bottom bottom"
-                  : "top top",
+                  : `top top+=${headerHeight()}`,
               end: "+=40%",
               pin: true,
               scrub: 0.5,

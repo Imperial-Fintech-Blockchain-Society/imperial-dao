@@ -15,5 +15,13 @@ test("text pairs meet WCAG AA (4.5:1)", () => {
     [palette.muted, palette.paper],
     [palette.navy, palette.paper],
     [palette.paper, palette.navy],
+    [palette.navySoft, palette.paper],
   ]) assert.ok(contrastRatio(fg, bg) >= 4.5, `${fg} on ${bg}`);
+});
+test("orange is retired from the palette", () => {
+  assert.ok(!("orange" in palette));
+});
+test("focus outline colours meet 3:1 against their backgrounds", () => {
+  assert.ok(contrastRatio(palette.navy, palette.paper) >= 3);
+  assert.ok(contrastRatio(palette.paper, palette.navy) >= 3);
 });

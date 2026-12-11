@@ -5,41 +5,29 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
 export function Mark() {
-  return (
-    <svg
-      width="29"
-      height="32"
-      viewBox="0 0 29 32"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M14.5 1 28 8.5v15L14.5 31 1 23.5v-15L14.5 1Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <path
-        d="m1 8.5 13.5 8L28 8.5M14.5 16.5V31M7.5 5 21 12.5v15M21.5 5 8 12.5v15"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
+  // Full shield at 46 px tall; the width follows the 1240:1672 aspect ratio.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/shield-navy.svg" alt="" width={34} height={46} />;
 }
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 4);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled || undefined}>
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="ImperialDAO home">
           <Mark />
-          <span>
-            Imperial<span className="brand-light">DAO</span>
-          </span>
+          <span className="brand-word">ImperialDAO</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {["About", "Research", "Events", "Software"].map((item) => (

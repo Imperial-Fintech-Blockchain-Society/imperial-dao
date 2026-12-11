@@ -152,3 +152,8 @@ Replaces the current `Globe` graphic and keeps the existing headline, intro copy
 
 - Wording of the statement band.
 - Partner/sponsor logos and links, when available.
+
+## Changes after approval
+
+- Orange is retired as the accent colour. Navy (`--navy`) and a lighter `--navy-soft` (#2f3f8f, 8.7:1 on paper) replace it for labels, stars, focus outlines and hover states; the hero line "Build it together." is navy italic serif.
+- The header is sticky (always visible, border and shadow once scrolled). The hero ScrollTrigger pin starts below it, at `top top+=<header height>`, measured at runtime and re-measured on refresh.

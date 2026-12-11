@@ -6,7 +6,8 @@
   --ink: #141a3a;
   --muted: #585c73;
   --line: #d9dbe4;
-  --orange: #e96437;
+  --navy-soft: #2f3f8f;
+  --header-h: 98px;
   --serif: "Cormorant Garamond", Georgia, serif;
   --mono: "IBM Plex Mono", monospace;
   --sans: "DM Sans", Arial, sans-serif;
@@ -16,7 +17,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: var(--header-h);
 }
 body {
   margin: 0;
@@ -28,7 +29,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: #f4bda4;
+  background: #c9cde0;
   color: var(--ink);
 }
 a {
@@ -56,7 +57,7 @@ svg {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--navy);
   outline-offset: 5px;
 }
 p,
@@ -109,13 +110,13 @@ h3 {
 .eyebrow > span {
   width: 6px;
   height: 6px;
-  background: var(--orange);
+  background: var(--navy-soft);
 }
 .eyebrow.light {
   color: #c9cde0;
 }
 .eyebrow.light > span {
-  background: #f18b65;
+  background: #c9cde0;
 }
 .status-dot {
   display: inline-block;
@@ -123,7 +124,7 @@ h3 {
   height: 6px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--navy-soft);
 }
 .text-link {
   display: inline-flex;
@@ -134,7 +135,7 @@ h3 {
   transition: color 0.2s;
 }
 .text-link:hover {
-  color: var(--orange);
+  color: var(--navy-soft);
 }
 .button {
   display: inline-flex;
@@ -152,7 +153,7 @@ h3 {
     transform 0.2s;
 }
 .button:hover {
-  background: var(--orange);
+  background: var(--navy-soft);
   transform: translateY(-2px);
 }
 .button-secondary {
@@ -184,29 +185,55 @@ h3 {
   border: 0;
 }
 .site-header {
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
+  transition: box-shadow 0.25s;
+}
+.site-header[data-scrolled] {
+  box-shadow: 0 1px 0 var(--line), 0 6px 18px rgba(11, 18, 64, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+.brand img {
+  display: block;
+  width: 34px;
+  height: 46px;
+}
+.brand-word {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 31px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--navy);
+}
+.footer-crest {
+  display: inline-block;
+}
+.footer-crest img {
+  display: block;
+  width: 150px;
+  height: auto;
 }
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 94px;
+  height: var(--header-h);
   gap: 30px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 23px;
-  letter-spacing: -1.2px;
-  font-weight: 650;
+  gap: 14px;
   white-space: nowrap;
-}
-.brand-light {
-  font-weight: 400;
 }
 .desktop-nav {
   display: flex;
@@ -228,7 +255,7 @@ h3 {
   content: "";
   height: 3px;
   width: 3px;
-  background: var(--orange);
+  background: var(--navy);
   border-radius: 50%;
   bottom: -8px;
   left: calc(50% - 1px);
@@ -252,6 +279,8 @@ h3 {
   padding: 8px;
 }
 .mobile-nav {
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
   padding-block: 15px 25px;
 }
 .mobile-nav a {
@@ -283,7 +312,11 @@ h3 {
   white-space: nowrap;
 }
 .hero h1 > span {
-  color: var(--orange);
+  color: var(--navy);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 .hero .eyebrow {
   font-size: 9px;
@@ -384,7 +417,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   letter-spacing: 1.1px;
 }
 .strip-star {
-  color: #d98358;
+  color: #c9cde0;
   font-size: 20px;
   line-height: 1;
 }
@@ -537,7 +570,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   gap: 15px;
 }
 .consensus-actions .button:hover {
-  background: #ef9a70;
+  background: #c9cde0;
 }
 .consensus-actions .text-link {
   font-size: 11px;
@@ -726,15 +759,20 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 }
 .site-footer {
   padding: 61px 0 20px;
+  background: var(--navy);
+  color: var(--paper);
+}
+.site-footer p {
+  color: #c9cde0;
+}
+.site-footer a:focus-visible {
+  outline-color: var(--paper);
 }
 .footer-top {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 60px;
   padding-bottom: 54px;
-}
-.footer-about .brand {
-  font-size: 24px;
 }
 .footer-about > p {
   font-size: 12px;
@@ -744,7 +782,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 }
 .footer-about > .micro {
   font-size: 8px;
-  color: var(--muted);
+  color: #c9cde0;
 }
 .footer-links {
   display: flex;
@@ -755,7 +793,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 }
 .footer-links > .micro {
   font-size: 8px;
-  color: var(--muted);
+  color: #c9cde0;
   margin-bottom: 10px;
 }
 .footer-links > a {
@@ -764,16 +802,17 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   gap: 8px;
 }
 .footer-links > a:hover {
-  color: var(--orange);
+  color: var(--paper);
+  text-decoration: underline;
 }
 .footer-bottom {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #2e3768;
   padding-top: 20px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
   font-size: 9px;
-  color: var(--muted);
+  color: #c9cde0;
 }
 .footer-bottom a {
   display: flex;
@@ -794,7 +833,11 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   letter-spacing: -0.06em;
 }
 .page-intro h1 span {
-  color: var(--orange);
+  color: var(--navy);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 .intro-description {
   max-width: 635px;
@@ -1136,7 +1179,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 }
 .calendar-day.is-today > span:first-child {
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--navy);
   color: #fff;
 }
 .calendar-day.selected {
@@ -1154,7 +1197,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--navy);
 }
 .event-dot.engineering {
   background: #4a6fa5;
@@ -1228,7 +1271,9 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   margin-bottom: 25px;
 }
 .software-feature h2 > span {
-  color: #eaae87;
+  color: #c9cde0;
+  font-family: var(--serif);
+  font-style: italic;
 }
 .software-feature > div > p:not(.eyebrow) {
   font-size: 14px;
@@ -1241,7 +1286,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   color: var(--ink);
 }
 .software-feature .button:hover {
-  background: #edb28b;
+  background: #c9cde0;
 }
 .software-workflow {
   display: flex;
@@ -1423,17 +1468,22 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   .container {
     width: calc(100% - 40px);
   }
+  :root {
+    --header-h: 76px;
+  }
   .header-inner {
-    height: 76px;
+    height: var(--header-h);
     gap: 15px;
   }
   .brand {
-    font-size: 21px;
-    gap: 8px;
+    gap: 10px;
   }
-  .brand svg {
-    width: 25px;
-    height: 28px;
+  .brand-word {
+    font-size: 26px;
+  }
+  .brand img {
+    width: 28px;
+    height: 38px;
   }
   .desktop-nav {
     display: none;
