@@ -1,4 +1,4 @@
-import { MagneticLink } from "@/components/motion/magnetic";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { links, type EventPhoto } from "@/lib/content";
@@ -22,13 +22,13 @@ export function Button({
   className?: string;
 }) {
   return (
-    <MagneticLink
+    <Link
       href={href}
       className={`button ${secondary ? "button-secondary" : ""} ${className}`}
     >
       {children}
       <Arrow />
-    </MagneticLink>
+    </Link>
   );
 }
 export function Label({

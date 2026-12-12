@@ -1,6 +1,5 @@
 export type MotionMode = "full" | "assemble-only" | "static";
 
-const MAX_MAGNETIC_PX = 10;
 
 // Avoid -0 leaking out of the maths (assert.deepEqual distinguishes -0 from 0).
 const clean = (v: number) => (v === 0 ? 0 : v);
@@ -53,33 +52,6 @@ export function depthFor(
 ): number {
   const d = Math.hypot(centre.x - origin.x, centre.y - origin.y);
   return clean(clamp(d / maxDistance, 0, 1));
-}
-
-// Pulls an element towards the pointer while it is within `radius` px of the
-// element centre. Pull fades to zero at the radius and is capped at 10 px.
-export function magneticOffset(
-  pointer: { x: number; y: number },
-  rect: { left: number; top: number; width: number; height: number },
-  strength = 0.25,
-  radius = 80,
-): { x: number; y: number } {
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const dx = pointer.x - cx;
-  const dy = pointer.y - cy;
-  const distance = Math.hypot(dx, dy);
-  if (distance === 0 || distance >= radius) return { x: 0, y: 0 };
-
-  const falloff = 1 - distance / radius;
-  let x = dx * strength * falloff;
-  let y = dy * strength * falloff;
-  const magnitude = Math.hypot(x, y);
-  if (magnitude > MAX_MAGNETIC_PX) {
-    const scale = MAX_MAGNETIC_PX / magnitude;
-    x *= scale;
-    y *= scale;
-  }
-  return { x: clean(x), y: clean(y) };
 }
 
 const MAX_REPEL_ROTATE = 18;

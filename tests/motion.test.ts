@@ -4,7 +4,6 @@ import {
   motionMode,
   scatterFor,
   depthFor,
-  magneticOffset,
   repelOffset,
 } from "../lib/motion.ts";
 
@@ -33,12 +32,6 @@ test("depth is 0 at the centre, 1 at maxDistance, clamped beyond", () => {
   assert.equal(depthFor({ x: 0, y: 0 }, { x: 0, y: 0 }, 100), 0);
   assert.equal(depthFor({ x: 100, y: 0 }, { x: 0, y: 0 }, 100), 1);
   assert.equal(depthFor({ x: 500, y: 0 }, { x: 0, y: 0 }, 100), 1);
-});
-test("magnetic pull is zero outside the radius and capped inside", () => {
-  const rect = { left: 0, top: 0, width: 100, height: 40 };
-  assert.deepEqual(magneticOffset({ x: 500, y: 500 }, rect), { x: 0, y: 0 });
-  const o = magneticOffset({ x: 90, y: 20 }, rect);
-  assert.ok(o.x > 0 && o.x <= 10);
 });
 test("repel is zero outside the radius", () => {
   assert.deepEqual(repelOffset({ x: 0, y: 0 }, { x: 1000, y: 0 }, 1), { x: 0, y: 0, rotate: 0 });
