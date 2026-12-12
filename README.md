@@ -29,7 +29,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 - `/about` — Society structure and the committee; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
 - `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event (`initialMonth` in `lib/calendar.ts`); with nothing upcoming it stays on the current month and shows "Nothing scheduled this month". "Today" always returns to the current month.
-- `/software` — IFBS Consensus, off-chain and on-chain teams, Solana plans, and open-source ambition.
+- `/software` — the engineering division, IFBS Consensus, the roadmap (Solana planned) and open-source aim.
 
 ## Project layout
 

@@ -1853,7 +1853,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   }
 }
 /* Phones: the header CTA would wrap beside the wordmark; "Become a member"
-   stays in the menu and the hero offers "Find your place". */
+   stays in the menu and the hero offers "Become a member". */
 @media (max-width: 440px) {
   .header-join { display: none; }
   .menu-button { margin-left: auto; }
@@ -2069,6 +2069,9 @@ html[data-motion="full"] .light-card:hover::before {
   }
   .past-photo {
     grid-column: 1;
+  }
+  .past-lead {
+    aspect-ratio: 4 / 3;
   }
 }
 /* Homepage join band with a community photo: copy and actions on the left,

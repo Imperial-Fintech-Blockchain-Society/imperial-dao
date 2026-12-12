@@ -188,7 +188,7 @@ export function EventsCalendar({ today }: { today: string }) {
             >
               {selected
                 ? "No events are listed for this day. Select another date or join our community for the latest updates."
-                : "New events are announced on WhatsApp first."}
+                : "New events are announced on WhatsApp."}
             </EmptyState>
           )}
           {selected && (
