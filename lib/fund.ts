@@ -21,7 +21,7 @@ export function returnPct(total: number, initialCapital: number): number {
 export function parseFund(json: unknown): FundSummary | null {
   if (!isRecord(json)) return null;
   const { total, initialCapital, fetchedAt, holdings } = json;
-  if (typeof total !== "number" || !Number.isFinite(total)) return null;
+  if (typeof total !== "number" || !Number.isFinite(total) || total < 0) return null;
   if (
     typeof initialCapital !== "number" ||
     !Number.isFinite(initialCapital) ||
@@ -33,10 +33,12 @@ export function parseFund(json: unknown): FundSummary | null {
   const cryptoHoldings = Array.isArray(holdings)
     ? holdings.filter((h) => isRecord(h) && typeof h.id === "string" && h.id !== CASH_ID).length
     : 0;
+  const ret = returnPct(total, initialCapital);
+  if (!Number.isFinite(ret)) return null;
   return {
     total,
     initialCapital,
-    returnPct: returnPct(total, initialCapital),
+    returnPct: ret,
     fetchedAt,
     cryptoHoldings,
   };

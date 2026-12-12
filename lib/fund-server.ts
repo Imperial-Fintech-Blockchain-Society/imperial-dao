@@ -1,3 +1,4 @@
+import "server-only";
 import { parseFund, type FundSummary } from "./fund.ts";
 
 const FUND_URL = "https://www.ifbsconsensus.com/api/fund";

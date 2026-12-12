@@ -671,6 +671,9 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   line-height: var(--lh-small);
   color: #c3c8dc;
 }
+.fund-meta time {
+  white-space: nowrap;
+}
 .fund-meta a {
   white-space: nowrap;
   color: var(--paper);
@@ -2147,7 +2150,6 @@ html[data-motion="full"] .light-card:hover::before {
     min-height: 44px;
   }
   .desktop-nav a {
-    font-size: 15px;
     display: inline-flex;
     align-items: center;
     min-height: 44px;

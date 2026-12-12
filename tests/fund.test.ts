@@ -43,6 +43,13 @@ test("parseFund rejects a bad initialCapital or timestamp", () => {
   assert.equal(parseFund({ ...valid, fetchedAt: "not a date" }), null);
   assert.equal(parseFund({ ...valid, fetchedAt: 5 }), null);
 });
+test("parseFund rejects a negative total", () => {
+  assert.equal(parseFund({ ...valid, total: -1 }), null);
+  assert.ok(parseFund({ ...valid, total: 0 }));
+});
+test("parseFund rejects a non-finite computed return", () => {
+  assert.equal(parseFund({ ...valid, total: 1e308, initialCapital: 1e-308 }), null);
+});
 test("parseFund survives missing or malformed holdings", () => {
   assert.equal(parseFund({ ...valid, holdings: undefined })?.cryptoHoldings, 0);
   assert.equal(parseFund({ ...valid, holdings: [null, 3, {}] })?.cryptoHoldings, 0);

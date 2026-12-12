@@ -24,7 +24,7 @@ export async function FundPanel() {
         Simulated {formatUsd(fund.initialCapital).replace(/\.00$/, "")} fund.
         No real money. Updated{" "}
         <time dateTime={fund.fetchedAt}>{formatUpdated(fund.fetchedAt)}</time>.{" "}
-        <a href={links.consensusFund}>See the fund</a>
+        <a href={links.consensusFund}>See the fund on IFBS Consensus</a>
       </p>
     </section>
   );
