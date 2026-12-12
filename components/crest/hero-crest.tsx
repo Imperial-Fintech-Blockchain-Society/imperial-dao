@@ -11,11 +11,7 @@ import {
   crestViewBox,
   letteringClipPath,
 } from "@/components/crest/crest-data";
-import {
-  depthFor,
-  repelOffset,
-  scatterFor,
-} from "@/lib/motion";
+import { depthFor, repelOffset, scatterFor } from "@/lib/motion";
 import { useMotionMode } from "@/components/motion/motion-provider";
 
 if (typeof window !== "undefined") {
@@ -50,7 +46,7 @@ export function HeroCrest() {
   const mode = useMotionMode(); // null until hydrated: render assembled
 
   useGSAP(
-    (_context, contextSafe) => {
+    (context, contextSafe) => {
       const el = root.current;
       if (!el || mode === null) return;
 
@@ -112,9 +108,21 @@ export function HeroCrest() {
       // bottom is in view.
       // The header is sticky, so the pin starts below it. Measured on every
       // refresh (invalidateOnRefresh) so a resize or the mobile menu is picked up.
+      // --header-h is the closed header's full height (border included), so
+      // an open mobile menu never inflates it.
       const headerHeight = () =>
-        document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--header-h",
+          ),
+        ) || 0;
       if (hero) {
+        // The mobile menu changes the page height above the hero.
+        const relayout = () => ScrollTrigger.refresh();
+        window.addEventListener("site:layout", relayout);
+        context.add(
+          () => () => window.removeEventListener("site:layout", relayout),
+        );
         gsap.fromTo(
           motto,
           { y: 6 },

@@ -263,6 +263,7 @@ h3 {
 }
 .header-join {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 23px;
   border: 1px solid #b8bcd0;
@@ -277,18 +278,33 @@ h3 {
   display: none;
   border: 0;
   background: none;
-  padding: 8px;
+  padding: 10px;
 }
 .mobile-nav {
   max-height: calc(100vh - var(--header-h));
+  max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-block: 15px 25px;
 }
 .mobile-nav a {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 13px 0;
+  min-height: 48px;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
+}
+/* The page behind the open mobile menu stays put. Only on <html> (the
+   viewport): hidden overflow on <body> would make it the sticky header's
+   scroll container and the header would scroll away. */
+html.menu-open {
+  overflow: hidden;
+}
+@media (min-width: 761px) {
+  .mobile-nav {
+    display: none;
+  }
 }
 .hero {
   position: relative;
@@ -815,6 +831,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   padding-top: 20px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
   font-size: 9px;
   color: #c9cde0;
@@ -1477,7 +1494,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
     --header-h: 77px;
   }
   .header-inner {
-    height: var(--header-h);
     gap: 15px;
   }
   .brand {
@@ -1504,7 +1520,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   }
   .menu-button {
     display: flex;
-    margin-right: -8px;
+    margin-right: -10px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1897,9 +1913,27 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   margin: 0 0 14px;
   max-width: 330px;
 }
-@media (max-width: 380px) {
+/* Small tablets: brand, nav and CTA share one line. */
+@media (min-width: 761px) and (max-width: 940px) {
+  .desktop-nav {
+    margin-left: 0;
+    gap: 18px;
+  }
+  .header-join {
+    gap: 0;
+    padding-inline: 12px;
+  }
+  .header-join svg {
+    display: none;
+  }
+}
+/* Phones: the header CTA would wrap beside the wordmark; "Become a member"
+   stays in the menu and the hero offers "Find your place". */
+@media (max-width: 440px) {
   .header-join { display: none; }
   .menu-button { margin-left: auto; }
+}
+@media (max-width: 380px) {
   .hero h1 { font-size: 46px; }
   .hero-actions { gap: 14px; }
 }
@@ -2045,4 +2079,33 @@ html[data-motion="full"] .light-card:hover::before {
 .partner-card:focus-visible img {
   filter: none;
   opacity: 1;
+}
+
+/* Touch: every link and control is at least 44 px tall (WCAG 2.5.5). */
+@media (pointer: coarse) {
+  .brand,
+  .text-link,
+  .scroll-cue,
+  .footer-links > a,
+  .footer-bottom a,
+  .header-join,
+  .tabs button,
+  .search-field {
+    min-height: 44px;
+  }
+  .desktop-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-links {
+    gap: 0;
+  }
+  .calendar-header button {
+    width: 44px;
+    height: 44px;
+  }
+  .calendar-header .today-button {
+    min-width: 44px;
+  }
 }

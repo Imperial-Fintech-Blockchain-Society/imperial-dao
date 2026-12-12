@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
 export function Mark() {
@@ -13,9 +13,38 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+  // While the menu is open: lock page scroll, close on Escape (focus returns
+  // to the toggle) and close if the viewport grows past the mobile layout.
+  // Opening or closing changes the page height, so the hero pin re-measures
+  // (hero-crest listens for "site:layout").
+  useEffect(() => {
+    const announce = () => window.dispatchEvent(new Event("site:layout"));
+    if (!open) {
+      announce();
+      return;
+    }
+    const html = document.documentElement;
+    html.classList.add("menu-open");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    const wide = window.matchMedia("(min-width: 761px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    announce();
+    return () => {
+      html.classList.remove("menu-open");
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 4);
     update();
@@ -46,13 +75,14 @@ export function Header() {
           Become a member <ArrowUpRight size={16} aria-hidden="true" />
         </a>
         <button
+          ref={button}
           className="menu-button"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
       {open && (
@@ -60,9 +90,6 @@ export function Header() {
           id="mobile-nav"
           className="mobile-nav container"
           aria-label="Mobile navigation"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
-          }}
         >
           {["Home", "About", "Research", "Events", "Software"].map((item) => (
             <Link
@@ -75,12 +102,12 @@ export function Header() {
               }
             >
               {item}
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           ))}
           <a href={links.membership}>
             Become a member
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </nav>
       )}
