@@ -22,7 +22,7 @@
 - Touch-only devices (`(hover: none)` or `(pointer: coarse)`) → hero assembles once, no cursor effects.
 - With JavaScript off, every page renders fully, crest assembled, all content visible.
 - Animation library plus hero crest data add under 100 KB compressed.
-- Cursor parallax moves crest pieces a few pixels at most (max 12 px); the crest must always read as whole. *Changed after approval (Task 9): pieces near the cursor shatter away and rebuild when it leaves; elsewhere the 12 px rule holds.*
+- Cursor parallax moves crest pieces a few pixels at most (max 12 px); the crest must always read as whole. *Changed after approval (Task 9): pieces near the cursor shatter away and rebuild when it leaves; the parallax was removed, so pieces outside the repel radius stay exactly at rest.*
 - *Changed after approval (Task 6): orange retired; navy accents; sticky header.*
 - No content changes to `lib/content.ts` beyond the new `partners` list and statement copy.
 - Reference sites inspire techniques only; copy none of their artwork, copy or visual identity.
