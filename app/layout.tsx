@@ -1,9 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MotionBootScript } from "@/components/motion/boot-script";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
+// Self-hosted by next/font (no request to Google at runtime). The CSS
+// variables feed --serif, --sans and --mono in globals.css.
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
+export const viewport: Viewport = {
+  themeColor: "#f8f6f0", // --paper, behind the sticky header
+};
 export const metadata: Metadata = {
   title: {
     default: "ImperialDAO — Research. Build. Together.",
@@ -25,7 +43,11 @@ export default function RootLayout({
   // suppressHydrationWarning: the boot script adds classes to <html> before
   // React hydrates, so its className differs from the server markup.
   return (
-    <html lang="en-GB" suppressHydrationWarning>
+    <html
+      lang="en-GB"
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <MotionBootScript />
       </head>

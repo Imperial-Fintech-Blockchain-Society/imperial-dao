@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap");
 :root {
   /* keep in sync with lib/theme.ts */
   --navy: #0b1240;
@@ -7,17 +6,19 @@
   --muted: #585c73;
   --line: #d9dbe4;
   --navy-soft: #2f3f8f;
-  --header-h: 98px;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --mono: "IBM Plex Mono", monospace;
-  --sans: "DM Sans", Arial, sans-serif;
+  --header-h: 99px; /* the whole sticky header, 1px bottom border included */
+  /* Families come from next/font in app/layout.tsx. */
+  --serif: var(--font-serif), Georgia, serif;
+  --mono: var(--font-mono), monospace;
+  --sans: var(--font-sans), Arial, sans-serif;
 }
 * {
   box-sizing: border-box;
 }
+/* No CSS smooth scrolling: it also animated route changes and the browser's
+   back/forward scroll restoration, which the hero pin then cut short. */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1px); /* header border */
+  scroll-padding-top: var(--header-h);
 }
 body {
   margin: 0;
@@ -226,7 +227,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-h);
+  height: calc(var(--header-h) - 1px);
   gap: 30px;
 }
 .brand {
@@ -1473,7 +1474,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
     width: calc(100% - 40px);
   }
   :root {
-    --header-h: 76px;
+    --header-h: 77px;
   }
   .header-inner {
     height: var(--header-h);
@@ -1883,9 +1884,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
