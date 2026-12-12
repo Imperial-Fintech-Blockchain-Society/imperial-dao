@@ -70,7 +70,7 @@ export default function Software() {
           ].map(({ icon: Icon, title, text }, i) => (
             <div key={title}>
               <span className="workflow-icon">
-                <Icon size={24} />
+                <Icon size={24} aria-hidden="true" />
               </span>
               <div>
                 <span className="micro">0{i + 1}</span>
@@ -94,7 +94,7 @@ export default function Software() {
         </div>
         <div className="about-divisions reveal">
           <article>
-            <Code2 size={29} />
+            <Code2 size={29} aria-hidden="true" />
             <span className="micro">OFF-CHAIN / CURRENT PLATFORM</span>
             <h3>The app behind the ideas.</h3>
             <p>
@@ -104,7 +104,7 @@ export default function Software() {
             </p>
           </article>
           <article>
-            <Blocks size={29} />
+            <Blocks size={29} aria-hidden="true" />
             <span className="micro">ON-CHAIN / PLANNED</span>
             <h3>A future on Solana.</h3>
             <p>
@@ -154,13 +154,13 @@ export default function Software() {
           ))}
         </div>
         <div className="opensource-note">
-          <GitBranch size={23} />
+          <GitBranch size={23} aria-hidden="true" />
           <p>
             Interested in contributing? Join the engineering community to follow
             our work and help shape what comes next.
           </p>
           <a href={links.whatsapp} className="text-link">
-            Meet the builders <ArrowUpRight size={17} />
+            Meet the builders <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </section>

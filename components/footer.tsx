@@ -7,7 +7,11 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-about">
-            <Link href="/" className="footer-crest" aria-label="ImperialDAO home">
+            <Link
+              href="/"
+              className="footer-crest"
+              aria-label="ImperialDAO home"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/crest-full-paper.svg"
@@ -46,7 +50,7 @@ export function Footer() {
                     whatsapp: "WhatsApp",
                   }[item]
                 }
-                <ArrowUpRight size={13} />
+                <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -55,7 +59,7 @@ export function Footer() {
           <span>© {new Date().getFullYear()} ImperialDAO</span>
           <span>Student led. Community driven.</span>
           <a href={links.linktree}>
-            All our links <ArrowUpRight size={12} />
+            All our links <ArrowUpRight size={12} aria-hidden="true" />
           </a>
         </div>
       </div>

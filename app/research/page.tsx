@@ -25,9 +25,9 @@ export default function Research() {
       </PageIntro>
       <section className="container research-context">
         <div>
-          <FlaskConical size={25} />
+          <FlaskConical size={25} aria-hidden="true" />
           <div>
-            <h3>Real thinking. Paper capital.</h3>
+            <h2>Real thinking. Paper capital.</h2>
             <p>
               Our paper fund lets members test crypto investment theses with
               simulated capital. No real money is invested.
@@ -35,7 +35,7 @@ export default function Research() {
           </div>
         </div>
         <a className="text-link" href={links.consensus}>
-          Pitch on Consensus <ArrowUpRight size={17} />
+          Pitch on Consensus <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </section>
       <section className="section container">

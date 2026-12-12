@@ -64,7 +64,7 @@ export function EventsCalendar({ today }: { today: string }) {
         </div>
         <span className="micro">ALL TIMES / EUROPE, LONDON</span>
       </div>
-      <div className="calendar-layout">
+      <div className="calendar-layout reveal">
         <div className="calendar">
           <div className="calendar-header">
             <h3 aria-live="polite">{monthName}</h3>
@@ -79,10 +79,10 @@ export function EventsCalendar({ today }: { today: string }) {
                 Today
               </button>
               <button aria-label="Previous month" onClick={() => move(-1)}>
-                <ChevronLeft size={18} />
+                <ChevronLeft size={18} aria-hidden="true" />
               </button>
               <button aria-label="Next month" onClick={() => move(1)}>
-                <ChevronRight size={18} />
+                <ChevronRight size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -156,27 +156,27 @@ export function EventsCalendar({ today }: { today: string }) {
                   <p className="event-description">{e.description}</p>
                 )}
                 <p>
-                  <Clock size={14} />
+                  <Clock size={14} aria-hidden="true" />
                   {e.time === "To be announced"
                     ? "Time to be announced"
                     : e.time}
                 </p>
                 <p>
-                  <MapPin size={14} />
+                  <MapPin size={14} aria-hidden="true" />
                   {e.location === "To be announced"
                     ? "Venue to be announced"
                     : e.location}
                 </p>
                 {e.url && (
                   <a className="text-link" href={e.url}>
-                    Event details <ArrowUpRight size={16} />
+                    Event details <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </article>
             ))
           ) : (
             <EmptyState
-              icon={<CalendarDays size={25} />}
+              icon={<CalendarDays size={25} aria-hidden="true" />}
               title={
                 selected
                   ? "A little space for curiosity."
@@ -193,7 +193,7 @@ export function EventsCalendar({ today }: { today: string }) {
               className="text-link agenda-reset"
               onClick={() => setSelected(null)}
             >
-              Show the full month <ArrowUpRight size={16} />
+              Show the full month <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           )}
         </aside>

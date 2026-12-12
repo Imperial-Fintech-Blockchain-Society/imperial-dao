@@ -37,13 +37,13 @@ export default function Home() {
           <div className="hero-actions">
             <Button href={links.membership}>Find your place</Button>
             <Link className="text-link" href="/about">
-              Meet ImperialDAO <ArrowUpRight size={17} />
+              Meet ImperialDAO <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
         <HeroCrest />
         <a className="scroll-cue micro" href="#divisions">
-          <ArrowDown size={14} /> SCROLL TO EXPLORE
+          <ArrowDown size={14} aria-hidden="true" /> SCROLL TO EXPLORE
         </a>
         <span className="hero-side micro">
           INDEPENDENT THINKING. COLLECTIVE PROGRESS.
@@ -85,7 +85,7 @@ export default function Home() {
             </p>
             <div className="card-bottom">
               <span>Research · Investment pitches · Paper trading</span>
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </div>
           </Link>
           <Link
@@ -108,7 +108,7 @@ export default function Home() {
             </p>
             <div className="card-bottom">
               <span>Off-chain · On-chain · Open-source ambition</span>
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </div>
           </Link>
         </div>
@@ -134,7 +134,8 @@ export default function Home() {
             <div className="consensus-actions">
               <Button href={links.consensus}>Explore IFBS Consensus</Button>
               <Link href="/software" className="text-link">
-                The engineering roadmap <ArrowUpRight size={17} />
+                The engineering roadmap{" "}
+                <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
             <div className="consensus-labels">
@@ -142,7 +143,7 @@ export default function Home() {
                 <i className="status-dot" /> OFF-CHAIN TODAY
               </span>
               <span>
-                <GitBranch size={13} /> SOLANA ON THE HORIZON
+                <GitBranch size={13} aria-hidden="true" /> SOLANA ON THE HORIZON
               </span>
             </div>
           </div>
@@ -151,7 +152,7 @@ export default function Home() {
             aria-label="IFBS Consensus workflow: research, pitch, discuss, and vote"
           >
             <div className="diagram-heading">
-              <Code2 size={17} />
+              <Code2 size={17} aria-hidden="true" />
               <span>IFBS / CONSENSUS</span>
               <span className="diagram-live">MEMBER LED</span>
             </div>
@@ -178,7 +179,7 @@ export default function Home() {
                   <h3>{step.title}</h3>
                   <p>{step.desc}</p>
                 </div>
-                <ArrowDown size={16} />
+                <ArrowDown size={16} aria-hidden="true" />
               </div>
             ))}
             <div className="diagram-footer">
@@ -194,7 +195,7 @@ export default function Home() {
             <h2>Stay curious. Get involved.</h2>
           </div>
           <Link className="text-link" href="/events">
-            Explore our events <ArrowUpRight size={18} />
+            Explore our events <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <div className="explore-rows reveal">
@@ -208,7 +209,7 @@ export default function Home() {
               </p>
             </div>
             <span className="row-label micro">THE RESEARCH ARCHIVE</span>
-            <ArrowUpRight />
+            <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/events">
             <span className="micro">02</span>
@@ -220,9 +221,9 @@ export default function Home() {
               </p>
             </div>
             <span className="row-label micro">
-              <CalendarDays size={14} /> THE SOCIETY CALENDAR
+              <CalendarDays size={14} aria-hidden="true" /> THE SOCIETY CALENDAR
             </span>
-            <ArrowUpRight />
+            <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/about">
             <span className="micro">03</span>
@@ -233,7 +234,7 @@ export default function Home() {
               </p>
             </div>
             <span className="row-label micro">MEET IMPERIALDAO</span>
-            <ArrowUpRight />
+            <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
       </section>

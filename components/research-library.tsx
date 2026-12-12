@@ -39,11 +39,13 @@ export function ResearchLibrary() {
           )}
         </div>
         <label className="search-field">
-          <Search size={17} />
+          <Search size={17} aria-hidden="true" />
           <span className="sr-only">Search research</span>
           <input
             type="search"
-            placeholder="Search the archive"
+            name="q"
+            autoComplete="off"
+            placeholder="Search the archive…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -54,11 +56,11 @@ export function ResearchLibrary() {
         {filter !== "All research" ? ` / ${filter.toUpperCase()}` : ""}
       </p>
       {results.length ? (
-        <div className="research-list">
+        <div className="research-list reveal">
           {results.map((r) => (
             <a href={r.url} key={r.url} className="research-item">
               <div className="research-cover">
-                <FileText size={35} />
+                <FileText size={35} aria-hidden="true" />
                 <span className="micro">{r.type}</span>
               </div>
               <div>
@@ -75,13 +77,13 @@ export function ResearchLibrary() {
                 <p>{r.description}</p>
                 <span className="micro">BY {r.author}</span>
               </div>
-              <ArrowUpRight />
+              <ArrowUpRight aria-hidden="true" />
             </a>
           ))}
         </div>
       ) : (
         <EmptyState
-          icon={<FileText size={26} />}
+          icon={<FileText size={26} aria-hidden="true" />}
           title={
             query
               ? "No matching research."

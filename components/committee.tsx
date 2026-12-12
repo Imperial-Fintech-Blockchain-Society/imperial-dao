@@ -37,7 +37,7 @@ export function Committee() {
               <p>{p.role}</p>
               {p.linkedin && (
                 <a className="text-link" href={p.linkedin}>
-                  LinkedIn <ArrowUpRight size={16} />
+                  LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}
             </article>
@@ -50,7 +50,7 @@ export function Committee() {
               ? "Meet the committee, soon."
               : "Our story is still being collected."
           }
-          icon={<Users size={26} />}
+          icon={<Users size={26} aria-hidden="true" />}
         >
           {tab === "Current committee"
             ? "The current committee directory will be published here once confirmed. In the meantime, meet the society through our community."

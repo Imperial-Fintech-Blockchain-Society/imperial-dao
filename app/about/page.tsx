@@ -46,7 +46,7 @@ export default function About() {
         </div>
         <div className="about-divisions reveal">
           <article>
-            <TrendingUp size={28} />
+            <TrendingUp size={28} aria-hidden="true" />
             <span className="micro">01 / TRADING</span>
             <h3>Research. Pitch. Reflect.</h3>
             <p>
@@ -55,11 +55,11 @@ export default function About() {
               simulated capital, with no real money at risk.
             </p>
             <Link className="text-link" href="/research">
-              Explore research <ArrowUpRight size={17} />
+              Explore research <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </article>
           <article>
-            <Code2 size={28} />
+            <Code2 size={28} aria-hidden="true" />
             <span className="micro">02 / ENGINEERING</span>
             <h3>Think. Build. Iterate.</h3>
             <p>
@@ -69,7 +69,7 @@ export default function About() {
               our software.
             </p>
             <Link className="text-link" href="/software">
-              Explore software <ArrowUpRight size={17} />
+              Explore software <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </article>
         </div>
