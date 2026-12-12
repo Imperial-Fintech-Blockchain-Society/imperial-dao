@@ -97,7 +97,10 @@ const icon = () => {
   const side = vh;
   const tx = (side - vw) / 2 - vx;
   const ty = -vy;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}"><g transform="translate(${tx} ${ty})">${shieldSmallBody(NAVY)}</g></svg>\n`;
+  // Navy vanishes on dark browser chrome, so the crest turns paper there (Chrome, Edge and
+  // Firefox honour prefers-color-scheme inside an SVG favicon).
+  const dark = `<style>@media (prefers-color-scheme: dark) { .crest { fill: ${PAPER}; } }</style>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}">${dark}<g class="crest" fill="${NAVY}" transform="translate(${tx} ${ty})">${shieldSmallBody(NAVY).replace(` fill="${NAVY}"`, "")}</g></svg>\n`;
 };
 
 mkdirSync("public/brand", { recursive: true });
