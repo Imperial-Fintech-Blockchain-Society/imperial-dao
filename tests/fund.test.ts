@@ -214,13 +214,76 @@ test("formatDay renders a short London date", () => {
 test("historyLabel describes start, now, low and high", () => {
   const label = historyLabel(
     [
-      { t: iso("2026-10-03T12:00:00Z"), v: 100000 },
+      { t: iso("2026-10-03T12:00:00Z"), v: 99500 },
       { t: iso("2026-11-01T12:00:00Z"), v: 98000 },
       { t: iso("2026-12-12T12:00:00Z"), v: 99198.84 },
     ],
+    100000,
   );
   assert.equal(
     label,
-    "Paper fund value from 3 Oct to 12 Dec: started at $100,000, now $99,198.84; low $98,000.00, high $100,000.00.",
+    "Paper fund value from 3 Oct to 12 Dec: started at $100,000, now $99,198.84; lowest daily close $98,000.00, highest daily close $99,500.00.",
   );
+});
+
+test("sparkline include keeps a reference value inside the plotted area", () => {
+  const s = sparkline(
+    [
+      { t: 0, v: 10 },
+      { t: 10, v: 20 },
+    ],
+    100,
+    60,
+    5,
+    100,
+  );
+  assert.ok(s);
+  const y = s.baselineY(100);
+  assert.ok(y >= 5 && y <= 55);
+  assert.equal(s.max, 100);
+  assert.equal(s.min, 10);
+});
+test("sparkline ignores a non-finite include", () => {
+  const pts = [
+    { t: 0, v: 10 },
+    { t: 10, v: 20 },
+  ];
+  const base = sparkline(pts, 100, 60, 5);
+  for (const bad of [NaN, Infinity, -Infinity]) {
+    assert.deepEqual(sparkline(pts, 100, 60, 5, bad)?.line, base?.line);
+  }
+});
+test("sparkline minRange stops a small move filling the height", () => {
+  const s = sparkline(
+    [
+      { t: 0, v: 100000 },
+      { t: 10, v: 99000 },
+      { t: 20, v: 100000 },
+    ],
+    100,
+    100,
+    10,
+    100000,
+    [95000, 105000],
+  );
+  assert.ok(s);
+  assert.equal(s.min, 95000);
+  assert.equal(s.max, 105000);
+  const inner = 80;
+  assert.ok((s.baselineY(99000) - s.baselineY(100000)) / inner < 0.25);
+});
+test("sparkline minRange widens when data exceeds it", () => {
+  const s = sparkline(
+    [
+      { t: 0, v: 90000 },
+      { t: 10, v: 100000 },
+    ],
+    100,
+    100,
+    0,
+    undefined,
+    [95000, 105000],
+  );
+  assert.equal(s?.min, 90000);
+  assert.equal(s?.max, 105000);
 });

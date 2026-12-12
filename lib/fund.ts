@@ -66,7 +66,10 @@ export function parseHistory(raw: unknown): HistoryPoint[] {
     .map(([t, v]) => ({ t, v }));
 }
 
-/** Last point of each calendar day in timeZone, plus the very latest point. */
+/**
+ * Last point of each calendar day in timeZone, plus the very latest point.
+ * Expects points sorted by time and valid (as parseHistory returns).
+ */
 export function dailyCloses(
   points: HistoryPoint[],
   timeZone = "Europe/London",
@@ -86,9 +89,11 @@ export function dailyCloses(
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /**
- * SVG path strings for a value-over-time line and its area. x is linear in
- * time, y linear in value. include widens the value range (e.g. to keep a
- * reference line in view). A flat series is drawn mid-height.
+ * SVG path strings for a value-over-time line and its area. Points must be
+ * sorted by time and finite. x is linear in time, y linear in value. The
+ * plotted value range is the data range widened to include `include` (ignored
+ * if not finite) and `minRange` [lo, hi] (so small moves stay small); the
+ * returned min and max are that plotted range. A flat range is drawn mid-height.
  */
 export function sparkline(
   points: HistoryPoint[],
@@ -96,6 +101,7 @@ export function sparkline(
   height: number,
   pad: number,
   include?: number,
+  minRange?: [number, number],
 ): {
   line: string;
   area: string;
@@ -111,6 +117,10 @@ export function sparkline(
   if (include !== undefined && Number.isFinite(include)) {
     min = Math.min(min, include);
     max = Math.max(max, include);
+  }
+  if (minRange && Number.isFinite(minRange[0]) && Number.isFinite(minRange[1])) {
+    min = Math.min(min, minRange[0]);
+    max = Math.max(max, minRange[1]);
   }
   const innerW = width - 2 * pad;
   const innerH = height - 2 * pad;
@@ -165,11 +175,11 @@ export function formatDay(ms: number): string {
   return `${get("day")} ${get("month")}`;
 }
 
-/** Accessible description of the value-over-time chart. Needs 2+ points. */
-export function historyLabel(points: HistoryPoint[]): string {
+/** Accessible description of the chart. Needs 2+ daily-close points. */
+export function historyLabel(points: HistoryPoint[], initialCapital: number): string {
   const first = points[0];
   const last = points[points.length - 1];
   const low = Math.min(...points.map((p) => p.v));
   const high = Math.max(...points.map((p) => p.v));
-  return `Paper fund value from ${formatDay(first.t)} to ${formatDay(last.t)}: started at ${formatUsd(first.v).replace(/\.00$/, "")}, now ${formatUsd(last.v)}; low ${formatUsd(low)}, high ${formatUsd(high)}.`;
+  return `Paper fund value from ${formatDay(first.t)} to ${formatDay(last.t)}: started at ${formatUsd(initialCapital).replace(/\.00$/, "")}, now ${formatUsd(last.v)}; lowest daily close ${formatUsd(low)}, highest daily close ${formatUsd(high)}.`;
 }

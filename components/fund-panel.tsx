@@ -15,7 +15,10 @@ export async function FundPanel() {
   const ret = formatReturn(fund.returnPct);
   const W = 400;
   const H = 72;
-  const chart = sparkline(fund.history, W, H, 4, fund.initialCapital);
+  const chart = sparkline(fund.history, W, H, 4, fund.initialCapital, [
+    fund.initialCapital * 0.95,
+    fund.initialCapital * 1.05,
+  ]);
   const first = fund.history[0];
   const glyph = ret.startsWith("+") ? "▲ " : ret.startsWith("\u2212") ? "▼ " : "";
   return (
@@ -37,7 +40,7 @@ export async function FundPanel() {
             viewBox={`0 0 ${W} ${H}`}
             preserveAspectRatio="none"
             role="img"
-            aria-label={historyLabel(fund.history)}
+            aria-label={historyLabel(fund.history, fund.initialCapital)}
           >
             <line
               className="fund-chart-base"
