@@ -74,7 +74,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} ImperialDAO</span>
+          <span>© {new Date().getFullYear()} Imperial Fintech &amp; Blockchain Society</span>
           <a href={links.linktree}>
             All our links <ArrowUpRight size={12} aria-hidden="true" />
           </a>
