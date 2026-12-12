@@ -9,6 +9,7 @@ export const links = {
   youtube: "https://www.youtube.com/@ImperialBlockchainFintech",
   linktree: "https://linktr.ee/blockchain_ic",
   consensus: "https://ifbsconsensus.com",
+  consensusFund: "https://www.ifbsconsensus.com/fund",
 };
 export type CommitteeMember = {
   name: string;

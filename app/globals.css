@@ -629,6 +629,62 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   width: 5px;
   height: 5px;
 }
+.fund-panel {
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid #3a4378;
+  max-width: 450px;
+}
+.fund-panel .fund-label {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: var(--track-label);
+  line-height: 1.4;
+  color: #b3b9d3;
+}
+.fund-panel p {
+  margin: 0;
+}
+.fund-value {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--paper);
+}
+.fund-return {
+  margin-top: 6px;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--paper);
+}
+.fund-return .fund-note {
+  color: #c3c8dc;
+}
+.fund-panel .fund-meta {
+  margin-top: 10px;
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+  color: #c3c8dc;
+}
+.fund-meta a {
+  white-space: nowrap;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .fund-panel {
+    margin-top: 30px;
+    max-width: none;
+  }
+  .fund-value {
+    font-size: 40px;
+  }
+}
 .consensus-diagram {
   border: 1px solid #3a4378;
   background: #ffffff03;

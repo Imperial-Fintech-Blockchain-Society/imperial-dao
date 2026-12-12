@@ -8,6 +8,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import { TradingArt, EngineeringArt } from "@/components/art";
+import { FundPanel } from "@/components/fund-panel";
 import { HeroCrest } from "@/components/crest/hero-crest";
 import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
@@ -134,6 +135,7 @@ export default function Home() {
                 <GitBranch size={13} aria-hidden="true" /> SOLANA ON THE HORIZON
               </span>
             </div>
+            <FundPanel />
           </div>
           <div
             className="consensus-diagram"

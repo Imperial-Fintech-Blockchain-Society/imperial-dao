@@ -81,6 +81,10 @@ The site is deployed on Vercel through its GitHub integration. Every push to `ma
 
 It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
 
+### Paper fund panel
+
+The Consensus section on the homepage shows the live value of the society paper fund (simulated USD, no real money). It reads the public `https://www.ifbsconsensus.com/api/fund` endpoint on the server (`lib/fund-server.ts`) with `fetch` `next.revalidate: 60` and a 4 s timeout, so the page stays prerendered and refreshes about once a minute. Parsing, formatting and the return-% maths are in `lib/fund.ts`, with tests. If the endpoint is down, slow or returns something unexpected, the panel renders nothing and the rest of the page is unaffected. No environment variables or keys are needed.
+
 ### Upgrading Next.js
 
 Upgrades are a deliberate decision, not automatic. `next.config.ts` sets `experimental.agentUpgrade: false` so `next dev` does not write upgrade reminders into `AGENTS.md`. To upgrade, bump `next` in `package.json`, run `npm install`, then `npm run typecheck`, `npm test` and `npm run build`. Restart a running `next dev` afterwards: an old dev server serves errors once its files are replaced.
