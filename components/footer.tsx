@@ -20,11 +20,7 @@ export function Footer() {
                 height={230}
               />
             </Link>
-            <p>
-              Imperial Fintech &amp; Blockchain Society.
-              <br />
-              Imperial College London.
-            </p>
+            <p>Imperial Fintech &amp; Blockchain Society.</p>
             {/* Imperial's own artwork, reversed to paper for the navy footer
                 (sources: assets/brand/imperial/). Not a link: no endorsement implied. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
