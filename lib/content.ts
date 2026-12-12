@@ -8,6 +8,7 @@ export const links = {
   x: "https://x.com/iclblockchain",
   youtube: "https://www.youtube.com/@ImperialBlockchainFintech",
   linktree: "https://linktr.ee/blockchain_ic",
+  github: "https://github.com/Imperial-Fintech-Blockchain-Society",
   consensus: "https://ifbsconsensus.com",
   consensusFund: "https://www.ifbsconsensus.com/fund",
 };

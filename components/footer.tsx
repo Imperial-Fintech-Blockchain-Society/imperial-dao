@@ -47,7 +47,7 @@ export function Footer() {
           <div className="footer-links">
             <span className="micro">FIND US ELSEWHERE</span>
             {(
-              ["instagram", "linkedin", "x", "youtube", "whatsapp"] as const
+              ["instagram", "linkedin", "x", "youtube", "whatsapp", "github"] as const
             ).map((item) => (
               <a key={item} href={links[item]}>
                 {
@@ -57,6 +57,7 @@ export function Footer() {
                     x: "X / Twitter",
                     youtube: "YouTube",
                     whatsapp: "WhatsApp",
+                    github: "GitHub",
                   }[item]
                 }
                 <ArrowUpRight size={13} aria-hidden="true" />
