@@ -5,6 +5,7 @@ import { useMotionMode } from "@/components/motion/motion-provider";
 import {
   NET_ALPHA,
   buildNetwork,
+  driftFactor,
   driftOffset,
   excludeFromNetwork,
   maskFactor,
@@ -76,6 +77,9 @@ const moved = (a: number[], b: number[]) =>
  * pointer moves (passive). The mesh flows around the hero text (no node or
  * link behind any line or button) and clears softly behind the crest.
  * full: drift + cursor. assemble-only: drift. static: one still frame.
+ * The idle drift runs for 5 s, eases to rest over the next second and the
+ * loop then stops (WCAG 2.2.2). In full mode a pointer move over the hero
+ * wakes it again for the cursor response, and it stops when that fades out.
  */
 export function BlockNetwork() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -185,10 +189,11 @@ export function BlockNetwork() {
       // Nothing lights up while the pointer is over the crest: its own
       // shatter is the interaction there.
       const reach = cursor ? presence * crestAt(cursor) : 0;
+      const drift = animated ? driftFactor(clock) : 0;
       for (let i = 0; i < nodes.length; i++) {
-        const d = animated ? driftOffset(ids[i], clock) : { x: 0, y: 0 };
-        px[i] = nodes[i].x + d.x;
-        py[i] = nodes[i].y + d.y;
+        const d = drift > 0 ? driftOffset(ids[i], clock) : { x: 0, y: 0 };
+        px[i] = nodes[i].x + d.x * drift;
+        py[i] = nodes[i].y + d.y * drift;
         lit[i] = cursor
           ? reach * nodeIntensity({ x: px[i], y: py[i] }, cursor, RADIUS)
           : 0;
@@ -257,15 +262,17 @@ export function BlockNetwork() {
       ctx.globalAlpha = 1;
     };
 
-    // Animation loop: runs only while animated, on screen and the tab is visible.
+    // Animation loop: runs only while animated, on screen, the tab is visible
+    // and not settled (drift at rest and no cursor glow left to fade).
     let raf = 0;
+    let settled = false;
     let onScreen = false;
     let clock = 0;
     let last = 0;
     let measuredAt = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const dt = Math.min(MAX_STEP, now - last);
+      const dt = Math.max(0, Math.min(MAX_STEP, now - last));
       last = now;
       clock += dt;
       const ease = (ms: number) => 1 - Math.exp(-dt / ms);
@@ -292,9 +299,13 @@ export function BlockNetwork() {
         measure();
       }
       draw(clock);
+      if (driftFactor(clock) === 0 && presence < 0.001 && !inside) {
+        settled = true;
+        sync();
+      }
     };
     const sync = () => {
-      const run = animated && onScreen && !document.hidden;
+      const run = animated && onScreen && !document.hidden && !settled;
       if (run && !raf) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
@@ -347,6 +358,19 @@ export function BlockNetwork() {
       clientX = e.clientX;
       clientY = e.clientY;
       pointer = true;
+      if (settled) {
+        // Wake the loop only for a move over the canvas band.
+        const o = canvas.getBoundingClientRect();
+        if (
+          clientX >= o.left &&
+          clientX <= o.right &&
+          clientY >= o.top &&
+          clientY <= o.bottom
+        ) {
+          settled = false;
+          sync();
+        }
+      }
     };
     const onLeave = () => {
       pointer = false;

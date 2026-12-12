@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   NET_ALPHA,
   buildNetwork,
+  driftFactor,
   driftOffset,
   maskFactor,
   nodeIntensity,
@@ -58,6 +59,20 @@ test("idle drift never exceeds 3 px", () => {
       const o = driftOffset(i, t);
       assert.ok(Math.hypot(o.x, o.y) <= 3);
     }
+});
+test("drift holds for 5 s, then eases to rest by 6 s and stays there", () => {
+  assert.equal(driftFactor(0), 1);
+  assert.equal(driftFactor(5000), 1);
+  assert.ok(Math.abs(driftFactor(5500) - 0.5) < 1e-9);
+  assert.equal(driftFactor(6000), 0);
+  assert.equal(driftFactor(60000), 0);
+  // Never rises again, never leaves 0..1.
+  let prev = 1;
+  for (let t = 0; t <= 8000; t += 100) {
+    const f = driftFactor(t);
+    assert.ok(f >= 0 && f <= 1 && f <= prev);
+    prev = f;
+  }
 });
 test("alphas stay at the brief's caps, and no quiet layer is drawn under text", () => {
   assert.ok(NET_ALPHA.node <= 0.14 && NET_ALPHA.link <= 0.08);

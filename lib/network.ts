@@ -168,8 +168,9 @@ function pruneIsolated(
  * rejects; then re-links the rest so no link passes behind a rect (also
  * grown by `margin`) and nodes beside the text link to their nearest valid
  * neighbours, up to 3 each. `allowLink` can veto more links. Nodes left with
- * no links (every neighbour was across text) are dropped too, so no block sits alone. `ids` gives each
- * kept node's index in `net.nodes` (to key per-node state such as drift).
+ * no links (every neighbour was across text) are dropped too, so no block sits
+ * alone. `ids` gives each kept node's index in `net.nodes` (to key per-node
+ * state such as drift).
  */
 export function excludeFromNetwork(
   net: Network,
@@ -223,6 +224,14 @@ export function nodeIntensity(
   if (d >= radius) return 0;
   const t = 1 - d / radius;
   return t * t * (3 - 2 * t);
+}
+
+const DRIFT_HOLD = 5000; // ms the drift runs at full strength
+const DRIFT_EASE = 1000; // ms it then takes to come to rest
+
+/** Strength of the idle drift `clockMs` after it starts: 1 for 5 s, then eased to 0 over 1 s. */
+export function driftFactor(clockMs: number): number {
+  return Math.min(1, Math.max(0, 1 - (clockMs - DRIFT_HOLD) / DRIFT_EASE));
 }
 
 /** Idle drift for node `index` at `timeMs`: slow sines with a seeded phase, ≤ 3 px. */
