@@ -1,6 +1,6 @@
 # ImperialDAO
 
-The public website for Imperial Fintech & Blockchain Society, built with Next.js App Router, React, and TypeScript.
+The public website for Imperial Fintech & Blockchain Society, built with Next.js 16 (App Router), React 19 and TypeScript, with GSAP for the hero animation.
 
 ## Develop
 
@@ -17,16 +17,28 @@ Open http://localhost:3000.
 npm run build      # Production build, including TypeScript validation
 npm run start      # Serve the production build
 npm run typecheck # Standalone type check after Next.js types are generated
-npm test           # Calendar and multi-day event tests
+npm test           # Unit tests: calendar, palette contrast, motion and network maths, crest data, content
+npm run crest      # Regenerate the crest assets (only when the crest artwork changes)
 ```
+
+Tests use Node's built-in runner (`node:test`); there is no browser test suite. Visual and interaction behaviour (motion modes, mobile layout, keyboard use) is checked by hand in a browser.
 
 ## Pages
 
-- `/` — Society introduction, trading and engineering divisions, IFBS Consensus, and membership.
+- `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, the statement band, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
 - `/about` — Society structure and current/past committee directory.
 - `/research` — Searchable archive with article, investment pitch, and slide filters.
-- `/events` — Interactive Monday-first calendar, event categories, date selection, and monthly agenda.
+- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery.
 - `/software` — IFBS Consensus, off-chain and on-chain teams, Solana plans, and open-source ambition.
+
+## Project layout
+
+- `app/` — routes, `layout.tsx` (fonts, motion provider) and `globals.css` (all styling).
+- `components/` — page sections; `crest/` (hero crest), `hero/` (block network), `motion/` (motion provider, magnetic buttons, boot script).
+- `lib/` — content (`content.ts`), palette (`theme.ts`), calendar, and the tested motion and network maths.
+- `public/` — crest SVGs (`brand/`), grain texture, event photos (`images/events/`), partner logos (`partners/`).
+- `docs/superpowers/` — the approved redesign spec and its implementation plan.
+- `PRODUCT.md` — who the site is for and what it must do; read by the Impeccable design skill.
 
 ## Update society content
 
@@ -46,6 +58,14 @@ Use `YYYY-MM-DD` for `date`. Add `endDate` for a multi-day event; the calendar i
 
 The supplied October programme is entered as **October 2026**, based on the date of the brief. Times and venues are marked to be announced. The calendar opens on the current month in the Europe/London timezone. Event dates are calendar dates, not UTC-shifted timestamps.
 
+### Statement band and partners
+
+The navy band on the homepage reads from `statement` in `lib/content.ts`. To show sponsors, add the logo file to `public/partners/` and an entry to `partners` with `name`, `logo` (for example `/partners/acme.svg`) and an `https://` `url`. The partners section stays hidden while the list is empty, and `tests/content.test.ts` rejects invalid entries.
+
+### Event photos
+
+Photos live in `public/images/events/` and are listed in `eventPhotos` in `lib/content.ts` with their `src`, descriptive `alt` text and pixel size. They are shown without captions as a "Past events" gallery on `/events`, and served resized through `next/image`, so originals around 2000 px wide are fine. Only add photos the people pictured are happy to see published. `tests/content.test.ts` checks every photo has alt text and that the file exists.
+
 ### Links and design
 
 The membership and social links come from https://linktr.ee/blockchain_ic. The specific membership product is for 2026–27; update it for future academic years. Design uses plain CSS in `app/globals.css`, Lucide icons and original SVG diagrams. Fonts (Cormorant Garamond for headings, DM Sans for text, IBM Plex Mono for small labels) are self-hosted with `next/font` in `app/layout.tsx`; do not go back to a CSS `@import`, which the production build drops.
@@ -57,6 +77,12 @@ The membership and social links come from https://linktr.ee/blockchain_ic. The s
 
 ## Production
 
-Deploy to any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+The site is deployed on Vercel through its GitHub integration. Every push to `main` deploys to production. Other branches and pull requests get their own preview URL, which is the place to check a change on a real phone before merging. A failed build leaves the live site unchanged.
+
+It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+
+### Upgrading Next.js
+
+Upgrades are a deliberate decision, not automatic. `next.config.ts` sets `experimental.agentUpgrade: false` so `next dev` does not write upgrade reminders into `AGENTS.md`. To upgrade, bump `next` in `package.json`, run `npm install`, then `npm run typecheck`, `npm test` and `npm run build`. Restart a running `next dev` afterwards: an old dev server serves errors once its files are replaced.
 
 IFBS Consensus remains an external app. The public site describes the current off-chain platform and future Solana/open-source plans; it does not collect votes or simulate fund performance itself.
