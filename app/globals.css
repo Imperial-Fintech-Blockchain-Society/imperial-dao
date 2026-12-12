@@ -773,6 +773,12 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   font-size: 11px;
   color: #c9cde0;
 }
+/* Imperial wordmark: shown at its own proportions (1548:170), never stretched. */
+.footer-imperial {
+  display: block;
+  width: 146px;
+  height: auto;
+}
 .footer-links {
   display: flex;
   align-items: flex-start;

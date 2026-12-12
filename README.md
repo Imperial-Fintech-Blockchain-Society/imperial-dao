@@ -36,7 +36,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 - `app/` — routes, `layout.tsx` (fonts, motion provider) and `globals.css` (all styling).
 - `components/` — page sections; `crest/` (hero crest), `hero/` (block network), `motion/` (motion provider, magnetic buttons, boot script).
 - `lib/` — content (`content.ts`), palette (`theme.ts`), calendar, and the tested motion and network maths.
-- `public/` — crest SVGs (`brand/`), grain texture, event photos (`images/events/`), partner logos (`partners/`).
+- `public/` — crest SVGs and the Imperial logo (`brand/`; Imperial source files in `assets/brand/imperial/`), grain texture, event photos (`images/events/`), partner logos (`partners/`).
 - `docs/superpowers/` — the approved redesign spec and its implementation plan.
 - `PRODUCT.md` — who the site is for and what it must do; read by the Impeccable design skill.
 

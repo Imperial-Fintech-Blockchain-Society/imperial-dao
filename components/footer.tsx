@@ -25,7 +25,16 @@ export function Footer() {
               <br />
               Research with conviction. Build with purpose.
             </p>
-            <span className="micro">IMPERIAL COLLEGE LONDON</span>
+            {/* Imperial's own artwork, reversed to paper for the navy footer
+                (sources: assets/brand/imperial/). Not a link: no endorsement implied. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="footer-imperial"
+              src="/brand/imperial-logo-paper.svg"
+              alt="Imperial College London"
+              width={146}
+              height={16}
+            />
           </div>
           <div className="footer-links">
             <span className="micro">EXPLORE</span>
