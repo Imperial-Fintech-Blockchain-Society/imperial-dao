@@ -51,7 +51,7 @@ export default function Events() {
               sizes={
                 i === 0
                   ? "(min-width: 1352px) 1240px, calc(100vw - 72px)"
-                  : "(min-width: 1352px) 608px, (min-width: 640px) calc(50vw - 48px), calc(100vw - 72px)"
+                  : "(min-width: 1352px) 608px, (min-width: 640px) calc(50vw - 48px), calc(100vw - 40px)"
               }
             />
           ))}

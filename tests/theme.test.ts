@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { palette, contrastRatio, focusRing } from "../lib/theme.ts";
 test("contrastRatio matches known values", () => {
@@ -29,4 +30,21 @@ test("focus ring colour is at least 3:1 on every background it sits on", () => {
   assert.ok(contrastRatio(focusRing.onLight, palette.paper) >= 3);
   assert.ok(contrastRatio(focusRing.onDark, palette.navy) >= 3);
   assert.ok(contrastRatio(focusRing.onDark, palette.ink) >= 3);
+});
+test("globals.css :root colours match the palette in lib/theme.ts", () => {
+  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  const root = css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  const tokens: Record<string, string> = {
+    navy: "--navy",
+    paper: "--paper",
+    ink: "--ink",
+    muted: "--muted",
+    line: "--line",
+    navySoft: "--navy-soft",
+  };
+  for (const [key, prop] of Object.entries(tokens)) {
+    const hex = root.match(new RegExp(prop + "\\s*:\\s*(#[0-9a-fA-F]{6})\\b"))?.[1];
+    assert.ok(hex, prop + " is missing from :root");
+    assert.equal(hex.toLowerCase(), palette[key as keyof typeof palette].toLowerCase(), prop);
+  }
 });

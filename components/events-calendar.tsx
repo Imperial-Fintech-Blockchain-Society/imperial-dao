@@ -102,7 +102,7 @@ export function EventsCalendar({ today }: { today: string }) {
                   key={i}
                   className={`calendar-day ${key === today ? "is-today" : ""} ${key === selected ? "selected" : ""}`}
                   aria-label={`${day} ${monthName}${key === today ? ", today" : ""}, ${dayEvents.length} ${dayEvents.length === 1 ? "event" : "events"}`}
-                  aria-pressed={key === selected}
+                  aria-current={key === selected ? "date" : undefined}
                   // Clicking the selected day again keeps it selected; "Show the
                   // full month" is the one way back, so the agenda never flips
                   // between the day and month views on a repeat click.

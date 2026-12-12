@@ -46,7 +46,7 @@ export default function About() {
         <div className="about-divisions reveal">
           <article>
             <TrendingUp size={28} aria-hidden="true" />
-            <span className="micro">01 / TRADING</span>
+            <span className="micro">TRADING</span>
             <h3>Research. Pitch. Reflect.</h3>
             <p>
               Explore finance and crypto, write research articles, and develop
@@ -59,7 +59,7 @@ export default function About() {
           </article>
           <article>
             <Code2 size={28} aria-hidden="true" />
-            <span className="micro">02 / ENGINEERING</span>
+            <span className="micro">ENGINEERING</span>
             <h3>Think. Build. Iterate.</h3>
             <p>
               Develop IFBS Consensus and the software behind our community. Our

@@ -14,6 +14,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const brand = useRef<HTMLAnchorElement>(null);
+  const mobileNav = useRef<HTMLElement>(null);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -35,7 +37,14 @@ export function Header() {
       button.current?.focus();
     };
     const wide = window.matchMedia("(min-width: 761px)");
-    const onWide = () => wide.matches && setOpen(false);
+    const onWide = () => {
+      if (!wide.matches) return;
+      // Focus was inside the menu that is about to go away: keep it on the page.
+      if (mobileNav.current?.contains(document.activeElement)) {
+        brand.current?.focus();
+      }
+      setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
     announce();
@@ -54,7 +63,7 @@ export function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled || undefined}>
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="ImperialDAO home">
+        <Link ref={brand} href="/" className="brand" aria-label="ImperialDAO home">
           <Mark />
           <span className="brand-word">ImperialDAO</span>
         </Link>
@@ -85,32 +94,33 @@ export function Header() {
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
-      {open && (
-        <nav
-          id="mobile-nav"
-          className="mobile-nav container"
-          aria-label="Mobile navigation"
-        >
-          {["Home", "About", "Research", "Events", "Software"].map((item) => (
-            <Link
-              key={item}
-              href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-              aria-current={
-                pathname === (item === "Home" ? "/" : `/${item.toLowerCase()}`)
-                  ? "page"
-                  : undefined
-              }
-            >
-              {item}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          ))}
-          <a href={links.membership}>
-            Become a member
+      {/* Always rendered so aria-controls resolves; hidden while closed. */}
+      <nav
+        ref={mobileNav}
+        id="mobile-nav"
+        className="mobile-nav container"
+        aria-label="Mobile navigation"
+        hidden={!open}
+      >
+        {["Home", "About", "Research", "Events", "Software"].map((item) => (
+          <Link
+            key={item}
+            href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+            aria-current={
+              pathname === (item === "Home" ? "/" : `/${item.toLowerCase()}`)
+                ? "page"
+                : undefined
+            }
+          >
+            {item}
             <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        </nav>
-      )}
+          </Link>
+        ))}
+        <a href={links.membership}>
+          Become a member
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </nav>
     </header>
   );
 }

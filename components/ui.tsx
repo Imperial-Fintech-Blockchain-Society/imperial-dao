@@ -91,7 +91,7 @@ export function JoinSection({ photo }: { photo?: EventPhoto }) {
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
-            sizes="(min-width: 1000px) 520px, calc(100vw - 72px)"
+            sizes="(min-width: 1001px) 520px, (min-width: 761px) min(560px, calc(100vw - 72px)), calc(100vw - 40px)"
           />
         )}
       </div>
