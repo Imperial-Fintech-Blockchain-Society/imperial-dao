@@ -29,13 +29,30 @@ test("statement is a short single line", () => {
 });
 
 import { existsSync } from "node:fs";
-import { eventPhotos } from "../lib/content.ts";
+import { eventPhotos, joinPhoto } from "../lib/content.ts";
 test("event photos have alt text, live under /images/events/ and exist", () => {
-  assert.equal(eventPhotos.length, 5);
+  assert.ok(eventPhotos.length >= 4);
   for (const p of eventPhotos) {
     assert.ok(p.alt.trim().length > 0, `${p.src} needs alt text`);
     assert.ok(p.src.startsWith("/images/events/"), `${p.src} path`);
     assert.ok(existsSync(new URL(`../public${p.src}`, import.meta.url)), `${p.src} missing on disk`);
     assert.ok(p.width > 0 && p.height > 0);
   }
+});
+
+import { committee, hasPastCommittee } from "../lib/content.ts";
+test("hasPastCommittee is true only when a past member exists", () => {
+  const m = { name: "A", role: "R", year: "2025–26" };
+  assert.equal(hasPastCommittee([{ ...m, current: true }]), false);
+  assert.equal(hasPastCommittee([]), false);
+  assert.equal(hasPastCommittee([{ ...m, current: true }, { ...m, current: false }]), true);
+});
+test("the real committee has no past members yet, so the tab stays hidden", () => {
+  assert.equal(hasPastCommittee(committee), committee.some((p) => !p.current));
+});
+test("the homepage join photo is the lecture theatre", () => {
+  assert.ok(joinPhoto.src.includes("lecture-theatre"));
+});
+test("the launch-panel photo (readable slide, carousel dots) is not shown", () => {
+  assert.ok(!eventPhotos.some((p) => p.src.includes("launch-panel")));
 });

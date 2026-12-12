@@ -89,12 +89,12 @@ export function ResearchLibrary() {
               ? "No matching research."
               : research.length
                 ? "Nothing in this category yet."
-                : "The next thesis starts here."
+                : "Nothing published yet"
           }
         >
           {query
             ? "Try a different search or explore another category."
-            : "Our archive will bring together member research, past investment pitches, and presentation slides. Publications will appear here as they are released."}
+            : "Member research, investment pitches and slides will appear here. Until then, pitches live on IFBS Consensus."}
         </EmptyState>
       )}
     </>

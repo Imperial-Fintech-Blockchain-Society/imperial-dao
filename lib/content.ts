@@ -119,33 +119,42 @@ export type EventPhoto = {
   alt: string;
   width: number;
   height: number;
+  /** CSS object-position, to keep readable third-party slides out of frame. */
+  position?: string;
+  /** CSS aspect-ratio for the gallery slot, e.g. "3 / 1". */
+  aspect?: string;
 };
-// Real society photos in public/images/events/. Index 0 is the wide lead;
-// index 1 doubles as the homepage community photo. No captions by design.
+// Real society photos in public/images/events/. Index 0 is the wide lead.
+// No captions by design. Each frame is cropped (position / aspect) so that
+// projected third-party branding, claims and Instagram carousel dots stay out
+// of shot. The launch-panel photo (agent-hack-launch-panel.webp) cannot be
+// cropped clean without losing its point (people in front of the slide), so it
+// is not listed.
 export const eventPhotos: EventPhoto[] = [
-  {
-    src: "/images/events/agent-hack-lecture-theatre.jpg",
-    alt: "A full modern lecture theatre with blue seats, students working on laptops.",
-    width: 2000,
-    height: 1125,
-  },
   {
     src: "/images/events/agent-hack-group.jpg",
     alt: "A large group of students posing in a lecture room, with stacks of pizza boxes in front.",
     width: 2000,
     height: 1333,
+    // Bottom half only: the projected slides sit in the top half.
+    position: "50% 100%",
+    aspect: "3 / 1",
   },
   {
-    src: "/images/events/agent-hack-launch-panel.webp",
-    alt: "A group of people posing in front of a projected presentation slide.",
-    width: 810,
-    height: 558,
+    src: "/images/events/agent-hack-lecture-theatre.jpg",
+    alt: "A full modern lecture theatre with blue seats, students working on laptops.",
+    width: 2000,
+    height: 1125,
+    // Left side: the screen on the far right is out of frame.
+    position: "0% 50%",
   },
   {
     src: "/images/events/hack-session-workspace.webp",
     alt: "Students coding on laptops at wooden tables in a workspace decorated with garlands.",
     width: 782,
     height: 844,
+    // Upper part: the carousel dots at the bottom edge are out of frame.
+    position: "50% 30%",
   },
   {
     src: "/images/events/talk-remote-speaker.jpg",
@@ -154,3 +163,10 @@ export const eventPhotos: EventPhoto[] = [
     height: 663,
   },
 ];
+// Homepage join-section photo: the lecture theatre, not the branded group shot.
+export const joinPhoto: EventPhoto = eventPhotos[1];
+
+/** True once at least one past committee member exists (shows the tab). */
+export function hasPastCommittee(list: { current: boolean }[]): boolean {
+  return list.some((p) => !p.current);
+}
