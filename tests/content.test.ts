@@ -27,3 +27,15 @@ test("statement is a short single line", () => {
     statement.length > 0 && statement.length <= 40 && !statement.includes("\n"),
   );
 });
+
+import { existsSync } from "node:fs";
+import { eventPhotos } from "../lib/content.ts";
+test("event photos have alt text, live under /images/events/ and exist", () => {
+  assert.equal(eventPhotos.length, 5);
+  for (const p of eventPhotos) {
+    assert.ok(p.alt.trim().length > 0, `${p.src} needs alt text`);
+    assert.ok(p.src.startsWith("/images/events/"), `${p.src} path`);
+    assert.ok(existsSync(new URL(`../public${p.src}`, import.meta.url)), `${p.src} missing on disk`);
+    assert.ok(p.width > 0 && p.height > 0);
+  }
+});

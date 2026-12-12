@@ -13,7 +13,7 @@ import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { StatementBand } from "@/components/statement-band";
 import { Partners } from "@/components/partners";
-import { links } from "@/lib/content";
+import { eventPhotos, links } from "@/lib/content";
 export default function Home() {
   return (
     <>
@@ -222,7 +222,7 @@ export default function Home() {
         </div>
       </section>
       <Partners />
-      <JoinSection />
+      <JoinSection photo={eventPhotos[1]} />
     </>
   );
 }

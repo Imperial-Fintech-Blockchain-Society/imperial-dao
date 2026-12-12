@@ -1,6 +1,7 @@
 import { MagneticLink } from "@/components/motion/magnetic";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { links } from "@/lib/content";
+import Image from "next/image";
+import { links, type EventPhoto } from "@/lib/content";
 import type { ReactNode } from "react";
 export function Arrow({ down = false }: { down?: boolean }) {
   return down ? (
@@ -61,10 +62,12 @@ export function PageIntro({
     </section>
   );
 }
-export function JoinSection() {
+export function JoinSection({ photo }: { photo?: EventPhoto }) {
   return (
     <section className="join-section">
-      <div className="container join-inner">
+      <div
+        className={photo ? "container join-inner has-photo" : "container join-inner"}
+      >
         <div className="reveal">
           <h2>
             Curiosity is all
@@ -81,6 +84,16 @@ export function JoinSection() {
             Join our WhatsApp community <Arrow />
           </a>
         </div>
+        {photo && (
+          <Image
+            className="join-photo reveal"
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="(min-width: 1000px) 520px, calc(100vw - 72px)"
+          />
+        )}
       </div>
     </section>
   );

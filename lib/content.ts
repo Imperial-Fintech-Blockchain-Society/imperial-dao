@@ -111,3 +111,44 @@ export function isValidPartner(p: Partner): boolean {
     /^\/partners\/.+\.(svg|png|webp)$/.test(p.logo)
   );
 }
+
+export type EventPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+// Real society photos in public/images/events/. Index 0 is the wide lead;
+// index 1 doubles as the homepage community photo. No captions by design.
+export const eventPhotos: EventPhoto[] = [
+  {
+    src: "/images/events/agent-hack-lecture-theatre.jpg",
+    alt: "A full modern lecture theatre with blue seats, students working on laptops.",
+    width: 2000,
+    height: 1125,
+  },
+  {
+    src: "/images/events/agent-hack-group.jpg",
+    alt: "A large group of students posing in a lecture room, with stacks of pizza boxes in front.",
+    width: 2000,
+    height: 1333,
+  },
+  {
+    src: "/images/events/agent-hack-launch-panel.webp",
+    alt: "A group of people posing in front of a projected presentation slide.",
+    width: 810,
+    height: 558,
+  },
+  {
+    src: "/images/events/hack-session-workspace.webp",
+    alt: "Students coding on laptops at wooden tables in a workspace decorated with garlands.",
+    width: 782,
+    height: 844,
+  },
+  {
+    src: "/images/events/talk-remote-speaker.jpg",
+    alt: "Students watching a remote speaker on two screens in a wood-panelled lecture theatre.",
+    width: 1178,
+    height: 663,
+  },
+];

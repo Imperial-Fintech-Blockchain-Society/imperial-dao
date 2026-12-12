@@ -2074,3 +2074,71 @@ html[data-motion="full"] .light-card:hover::before {
     min-width: 44px;
   }
 }
+
+/* Past events gallery: wide lead, then a 2x2 grid. Photos are shown as
+   shot: cropped by object-fit only, with the same hairline as the cards. */
+.past-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.past-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #e9ebf2;
+}
+.past-lead {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 7;
+}
+@media (max-width: 640px) {
+  .past-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .past-lead {
+    aspect-ratio: 4 / 3;
+  }
+}
+/* Homepage join band with a community photo: copy and actions on the left,
+   photo on the right; stacked (photo last) on narrow screens. */
+.join-inner.has-photo {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 520px);
+  grid-template-areas: "copy photo" "actions photo";
+  column-gap: 56px;
+  row-gap: 30px;
+  align-items: center;
+  align-content: center;
+}
+.has-photo > .reveal:first-child {
+  grid-area: copy;
+  align-self: end;
+}
+.has-photo > .join-actions {
+  grid-area: actions;
+  align-self: start;
+  margin-right: 0;
+}
+.join-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid #d3cdbf;
+}
+@media (max-width: 1000px) {
+  .join-inner.has-photo {
+    grid-template-columns: 1fr;
+    grid-template-areas: "copy" "actions" "photo";
+  }
+  .join-photo {
+    max-width: 560px;
+  }
+}
