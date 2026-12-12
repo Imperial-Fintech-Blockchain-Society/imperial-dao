@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
 export function Mark() {
   // Full shield at 46 px tall; the width follows the 1240:1672 aspect ratio.
@@ -80,8 +80,18 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a className="header-join" href={links.membership}>
-          Become a member <ArrowUpRight size={16} aria-hidden="true" />
+        {/* On phones the label shortens to "Join" so the main action stays in
+            the header instead of hiding in the menu. */}
+        <a
+          className="header-join"
+          href={links.membership}
+          aria-label="Become a member"
+        >
+          <span className="join-long">Become a member</span>
+          <span className="join-short" aria-hidden="true">
+            Join
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
         </a>
         <button
           ref={button}
@@ -113,7 +123,7 @@ export function Header() {
             }
           >
             {item}
-            <ArrowUpRight size={18} aria-hidden="true" />
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         ))}
         <a href={links.membership}>

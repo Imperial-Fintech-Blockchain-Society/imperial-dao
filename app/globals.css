@@ -1325,10 +1325,28 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   line-height: var(--lh-body);
   font-size: var(--text-body);
 }
-.agenda-reset {
+.agenda-reset,
+.agenda-jump {
   background: transparent;
   border: 0;
   padding: 12px 0;
+  color: inherit;
+  cursor: pointer;
+}
+/* Empty month: the in-page jump sits above the WhatsApp link. */
+.agenda-jump {
+  display: flex;
+  min-height: 44px;
+  margin: 4px auto 0;
+  gap: 10px;
+}
+/* Finished events read as a record, not as something to plan for. */
+.event-card.is-past h3,
+.event-card.is-past p {
+  color: var(--muted);
+}
+.event-past {
+  color: var(--muted);
 }
 .event-card {
   border-bottom: 1px solid var(--line);
@@ -1905,11 +1923,13 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
     display: none;
   }
 }
-/* Phones: the header CTA would wrap beside the wordmark; "Become a member"
-   stays in the menu and the hero offers "Become a member". */
+/* Phones: "Become a member" would wrap beside the wordmark, so the header
+   CTA shortens to "Join" (the menu still lists the full label). */
+.join-short { display: none; }
 @media (max-width: 440px) {
-  .header-join { display: none; }
-  .menu-button { margin-left: auto; }
+  .join-long { display: none; }
+  .join-short { display: inline; }
+  .header-join { padding-inline: 12px; }
 }
 @media (max-width: 380px) {
   .hero h1 { font-size: 46px; }
@@ -2123,8 +2143,10 @@ html[data-motion="full"] .light-card:hover::before {
   .past-photo {
     grid-column: 1;
   }
+  /* The lead keeps its own wide crop on phones: a taller frame would bring
+     the projected third-party slides (top half of the photo) into view. */
   .past-lead {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--photo-aspect, 16 / 9);
   }
 }
 /* Homepage join band with a community photo: copy and actions on the left,
@@ -2163,5 +2185,58 @@ html[data-motion="full"] .light-card:hover::before {
   }
   .join-photo {
     max-width: 560px;
+  }
+}
+
+/* Homepage events strip: sits in the paper gap after the statement band (the
+   band's bottom margin is its top spacing) and before the navy Consensus
+   section. A plain dated list, not cards. */
+.events-strip {
+  padding-bottom: 88px;
+}
+.events-strip .section-heading {
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+.events-strip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.events-strip-list li {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.events-strip-date,
+.events-strip-type {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.events-strip-title {
+  font-size: 20px;
+  line-height: 1.3;
+}
+@media (max-width: 760px) {
+  .events-strip {
+    padding-bottom: 56px;
+  }
+  .events-strip-list li {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 16px 0;
+  }
+  .events-strip-title {
+    grid-column: 1 / -1;
+    order: 3;
+    font-size: 18px;
   }
 }

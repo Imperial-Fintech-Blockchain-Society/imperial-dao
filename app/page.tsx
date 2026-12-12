@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowDown, ArrowRight, Code2 } from "lucide-react";
 import { TradingArt, EngineeringArt } from "@/components/art";
 import { FundPanel } from "@/components/fund-panel";
 import { HeroCrest } from "@/components/crest/hero-crest";
@@ -7,6 +7,7 @@ import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { StatementBand } from "@/components/statement-band";
 import { Partners } from "@/components/partners";
+import { EventsStrip } from "@/components/events-strip";
 import { joinPhoto, links } from "@/lib/content";
 export default function Home() {
   return (
@@ -30,7 +31,7 @@ export default function Home() {
           <div className="hero-actions">
             <Button href={links.membership}>Become a member</Button>
             <Link className="text-link" href="/about">
-              Meet ImperialDAO <ArrowUpRight size={17} aria-hidden="true" />
+              Meet ImperialDAO <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -94,6 +95,7 @@ export default function Home() {
         </div>
       </section>
       <StatementBand />
+      <EventsStrip />
       <section className="consensus-section">
         <div className="container consensus-layout">
           <div className="reveal">
@@ -106,7 +108,7 @@ export default function Home() {
               <Button href={links.consensus}>Explore IFBS Consensus</Button>
               <Link href="/software" className="text-link">
                 The engineering roadmap{" "}
-                <ArrowUpRight size={17} aria-hidden="true" />
+                <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
             <FundPanel />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { links, type EventPhoto } from "@/lib/content";
 import type { ReactNode } from "react";
@@ -27,7 +27,11 @@ export function Button({
       className={`button ${secondary ? "button-secondary" : ""} ${className}`}
     >
       {children}
-      <Arrow />
+      {href.startsWith("/") ? (
+        <ArrowRight size={18} aria-hidden="true" />
+      ) : (
+        <Arrow />
+      )}
     </Link>
   );
 }
@@ -91,16 +95,20 @@ export function EmptyState({
   title,
   children,
   icon,
+  action,
 }: {
   title: string;
   children: ReactNode;
   icon: ReactNode;
+  /** Optional in-page next step, shown before the WhatsApp link. */
+  action?: ReactNode;
 }) {
   return (
     <div className="empty-state">
       <div className="empty-icon">{icon}</div>
       <h3>{title}</h3>
       <p>{children}</p>
+      {action}
       <a className="text-link" href={links.whatsapp}>
         Stay in the loop <Arrow />
       </a>

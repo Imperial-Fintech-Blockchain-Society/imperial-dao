@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Committee } from "@/components/committee";
 import { JoinSection, PageIntro } from "@/components/ui";
-import { TrendingUp, Code2, ArrowUpRight } from "lucide-react";
+import { TrendingUp, Code2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 export const metadata: Metadata = { title: "About" };
 export default function About() {
@@ -40,7 +40,7 @@ export default function About() {
               simulated capital, with no real money at risk.
             </p>
             <Link className="text-link" href="/research">
-              Explore research <ArrowUpRight size={17} aria-hidden="true" />
+              Explore research <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </article>
           <article>
@@ -54,7 +54,7 @@ export default function About() {
               source.
             </p>
             <Link className="text-link" href="/software">
-              Explore software <ArrowUpRight size={17} aria-hidden="true" />
+              Explore software <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </article>
         </div>

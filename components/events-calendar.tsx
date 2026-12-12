@@ -5,6 +5,8 @@ import {
   ChevronRight,
   CalendarDays,
   ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
   MapPin,
   Clock,
 } from "lucide-react";
@@ -15,6 +17,8 @@ import {
   eventOccursOn,
   eventOccursInMonth,
   initialMonth,
+  isPastEvent,
+  nearestMonthWithEvents,
 } from "@/lib/calendar";
 import { EmptyState } from "./ui";
 const categories = ["All events", "Trading", "Engineering", "Community"];
@@ -41,6 +45,20 @@ export function EventsCalendar({ today }: { today: string }) {
   const shown = monthEvents.filter(
     (e) => !selected || eventOccursOn(e, selected),
   );
+  // For an empty month view: the closest month (either side) that has events.
+  const nearest =
+    !selected && monthEvents.length === 0
+      ? nearestMonthWithEvents(
+          view,
+          events.filter((e) => filter === "All events" || e.type === filter),
+        )
+      : null;
+  const monthLabel = (m: { year: number; month: number }) =>
+    new Intl.DateTimeFormat("en-GB", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(m.year, m.month, 1)));
   function move(delta: number) {
     const d = new Date(Date.UTC(view.year, view.month + delta, 1));
     setView({ year: d.getUTCFullYear(), month: d.getUTCMonth() });
@@ -144,8 +162,15 @@ export function EventsCalendar({ today }: { today: string }) {
             </span>
           </div>
           {shown.length ? (
-            shown.map((e, i) => (
-              <article className="event-card" key={`${e.date}-${i}`}>
+            shown.map((e, i) => {
+              // A finished event drops its "to be announced" rows: they only
+              // make sense before it happens.
+              const past = isPastEvent(e, today);
+              return (
+              <article
+                className={`event-card${past ? " is-past" : ""}`}
+                key={`${e.date}-${i}`}
+              >
                 <span className="micro">
                   {e.type} /{" "}
                   {new Intl.DateTimeFormat("en-GB", {
@@ -155,35 +180,59 @@ export function EventsCalendar({ today }: { today: string }) {
                   }).format(new Date(e.date))}
                   {e.endDate &&
                     ` – ${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(e.endDate))}`}
+                  {past && <span className="event-past"> · Past event</span>}
                 </span>
                 <h3>{e.title}</h3>
                 {e.description && (
                   <p className="event-description">{e.description}</p>
                 )}
-                <p>
-                  <Clock size={14} aria-hidden="true" />
-                  {e.time === "To be announced"
-                    ? "Time to be announced"
-                    : e.time}
-                </p>
-                <p>
-                  <MapPin size={14} aria-hidden="true" />
-                  {e.location === "To be announced"
-                    ? "Venue to be announced"
-                    : e.location}
-                </p>
+                {!(past && e.time === "To be announced") && (
+                  <p>
+                    <Clock size={14} aria-hidden="true" />
+                    {e.time === "To be announced"
+                      ? "Time to be announced"
+                      : e.time}
+                  </p>
+                )}
+                {!(past && e.location === "To be announced") && (
+                  <p>
+                    <MapPin size={14} aria-hidden="true" />
+                    {e.location === "To be announced"
+                      ? "Venue to be announced"
+                      : e.location}
+                  </p>
+                )}
                 {e.url && (
                   <a className="text-link" href={e.url}>
                     Event details <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </article>
-            ))
+              );
+            })
           ) : (
             <EmptyState
               icon={<CalendarDays size={25} aria-hidden="true" />}
               title={
                 selected ? "No events on this day." : "Nothing scheduled this month"
+              }
+              action={
+                nearest && (
+                  <button
+                    className="text-link agenda-jump"
+                    onClick={() => setView(nearest)}
+                  >
+                    {(nearest.year * 12 + nearest.month <
+                      view.year * 12 + view.month) && (
+                      <ArrowLeft size={16} aria-hidden="true" />
+                    )}
+                    See events in {monthLabel(nearest)}
+                    {(nearest.year * 12 + nearest.month >
+                      view.year * 12 + view.month) && (
+                      <ArrowRight size={16} aria-hidden="true" />
+                    )}
+                  </button>
+                )
               }
             >
               {selected
@@ -196,7 +245,7 @@ export function EventsCalendar({ today }: { today: string }) {
               className="text-link agenda-reset"
               onClick={() => setSelected(null)}
             >
-              Show the full month <ArrowUpRight size={16} aria-hidden="true" />
+              <ArrowLeft size={16} aria-hidden="true" /> Show the full month
             </button>
           )}
         </aside>
