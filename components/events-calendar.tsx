@@ -14,12 +14,14 @@ import {
   dateKey,
   eventOccursOn,
   eventOccursInMonth,
+  initialMonth,
 } from "@/lib/calendar";
 import { EmptyState } from "./ui";
 const categories = ["All events", "Trading", "Engineering", "Community"];
 export function EventsCalendar({ today }: { today: string }) {
   const [year, month] = today.split("-").map(Number);
-  const [view, setView] = useState({ year, month: month - 1 });
+  // Opens on the current month if it has events, else the next month with one.
+  const [view, setView] = useState(() => initialMonth(today, events));
   const [filter, setFilter] = useState("All events");
   const [selected, setSelected] = useState<string | null>(null);
   const monthName = new Intl.DateTimeFormat("en-GB", {
@@ -181,12 +183,12 @@ export function EventsCalendar({ today }: { today: string }) {
             <EmptyState
               icon={<CalendarDays size={25} aria-hidden="true" />}
               title={
-                selected ? "No events on this day." : "No events this month yet."
+                selected ? "No events on this day." : "Nothing scheduled this month"
               }
             >
               {selected
                 ? "No events are listed for this day. Select another date or join our community for the latest updates."
-                : "There are no published events for this month yet. Join our WhatsApp community for announcements."}
+                : "New events are announced on WhatsApp first."}
             </EmptyState>
           )}
           {selected && (

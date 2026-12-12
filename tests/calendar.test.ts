@@ -33,3 +33,27 @@ test("multi-day events can cross a month boundary and single-day events only occ
   assert.equal(eventOccursOn({ date: "2026-10-21" }, "2026-10-21"), true);
   assert.equal(eventOccursOn({ date: "2026-10-21" }, "2026-10-22"), false);
 });
+
+import { initialMonth } from "../lib/calendar.ts";
+const oct = { date: "2026-10-16" };
+const span = { date: "2026-10-30", endDate: "2026-11-02" };
+test("initialMonth stays on the current month when it has events", () => {
+  assert.deepEqual(initialMonth("2026-10-20", [oct]), { year: 2026, month: 9 });
+  // A multi-day event running into the current month counts.
+  assert.deepEqual(initialMonth("2026-11-01", [span]), { year: 2026, month: 10 });
+});
+test("initialMonth jumps to the next month with an upcoming event", () => {
+  const later = { date: "2027-02-10" };
+  assert.deepEqual(initialMonth("2026-12-12", [oct, later]), { year: 2027, month: 1 });
+  // Order of the list does not matter; the earliest upcoming month wins.
+  const mar = { date: "2027-03-01" };
+  assert.deepEqual(initialMonth("2026-12-12", [mar, later]), { year: 2027, month: 1 });
+});
+test("initialMonth ignores past events and keeps the current month when none are upcoming", () => {
+  assert.deepEqual(initialMonth("2026-12-12", [oct, span]), { year: 2026, month: 11 });
+  assert.deepEqual(initialMonth("2026-12-12", []), { year: 2026, month: 11 });
+});
+test("initialMonth handles a year boundary and an event that started earlier but is still running", () => {
+  assert.deepEqual(initialMonth("2026-12-12", [{ date: "2027-01-05" }]), { year: 2027, month: 0 });
+  assert.deepEqual(initialMonth("2026-12-12", [{ date: "2026-12-01", endDate: "2026-12-20" }]), { year: 2026, month: 11 });
+});
