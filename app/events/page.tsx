@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EventsCalendar } from "@/components/events-calendar";
-import { PageIntro, JoinSection, Label } from "@/components/ui";
+import { PageIntro, JoinSection } from "@/components/ui";
 import { londonToday } from "@/lib/calendar";
 export const metadata: Metadata = { title: "Events" };
 export const dynamic = "force-dynamic";
@@ -26,7 +26,6 @@ export default function Events() {
       <section className="section container calendar-section">
         <div className="section-heading reveal">
           <div>
-            <Label>COME ALONG</Label>
             <h2>See what’s next.</h2>
           </div>
         </div>

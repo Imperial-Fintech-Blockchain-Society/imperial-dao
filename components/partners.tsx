@@ -1,4 +1,3 @@
-import { Label } from "@/components/ui";
 import { partners } from "@/lib/content";
 
 export function Partners() {
@@ -7,7 +6,6 @@ export function Partners() {
     <section className="section container partners-section">
       <div className="section-heading reveal">
         <div>
-          <Label>WITH THANKS TO</Label>
           <h2>Our partners.</h2>
         </div>
       </div>

@@ -391,14 +391,7 @@ html.menu-open {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 9px;
-  color: var(--muted);
-}
-.hero-side {
-  position: absolute;
-  right: 0;
-  bottom: 33px;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
 }
 /* Scattered crest pieces may drift past the viewport edge while assembling. */
@@ -495,22 +488,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-.circle-arrow {
-  border: 1px solid #bcc1d4;
-  border-radius: 50%;
-  height: 37px;
-  width: 37px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.division-card:hover .circle-arrow {
-  background: var(--ink);
-  color: var(--paper);
 }
 .card-art {
   height: 165px;
@@ -640,13 +617,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 .diagram-heading > svg {
   color: #d6d9e8;
 }
-.diagram-live {
-  margin-left: auto;
-  font-size: 7px;
-  color: #b9bfd8;
-  border: 1px solid #3a4378;
-  padding: 3px 5px;
-}
 .diagram-step {
   display: flex;
   align-items: center;
@@ -717,11 +687,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 .explore-rows > a:hover {
   padding-left: 14px;
 }
-.explore-rows > a > .micro {
-  align-self: flex-start;
-  padding-top: 5px;
-  color: var(--muted);
-}
 .explore-rows h3 {
   font-size: 25px;
   margin-bottom: 8px;
@@ -777,11 +742,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 }
 .join-actions .text-link {
   font-size: 12px;
-}
-.join-actions > .micro {
-  color: var(--muted);
-  font-size: 8px;
-  margin-top: 6px;
 }
 .site-footer {
   padding: 61px 0 20px;
@@ -1576,9 +1536,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   .hero-motto {
     font-size: 17px;
   }
-  .hero-side {
-    display: none;
-  }
   .scroll-cue {
     bottom: 24px;
     font-size: 11px;
@@ -1688,9 +1645,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   }
   .join-actions {
     gap: 18px;
-  }
-  .join-actions > .micro {
-    margin-top: 0;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Committee } from "@/components/committee";
-import { JoinSection, Label, PageIntro } from "@/components/ui";
+import { JoinSection, PageIntro } from "@/components/ui";
 import { TrendingUp, Code2, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 export const metadata: Metadata = { title: "About" };
@@ -40,7 +40,6 @@ export default function About() {
       <section className="section container">
         <div className="section-heading reveal">
           <div>
-            <Label>HOW WE WORK</Label>
             <h2>Find your people.</h2>
           </div>
         </div>
@@ -77,7 +76,6 @@ export default function About() {
       <section className="section container committee-section">
         <div className="section-heading reveal">
           <div>
-            <Label>THE PEOPLE BEHIND IMPERIALDAO</Label>
             <h2>
               Student led.
               <br />

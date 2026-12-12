@@ -24,7 +24,7 @@ const CURSOR_LINKS = 3; // nearest nodes that reach for the pointer
 // (the idle drift is under 3 px), so nothing ever drifts behind text.
 const TEXT_PAD = 16;
 const DRIFT_MARGIN = 3;
-const TEXT_SCOPES = ".hero-copy, .scroll-cue, .hero-side, .hero-motto";
+const TEXT_SCOPES = ".hero-copy, .scroll-cue, .hero-motto";
 // Clear zone behind the crest: an ellipse over the crest's box plus a small
 // margin, feathered out over CREST_FEATHER.
 const CREST_MARGIN = 12;

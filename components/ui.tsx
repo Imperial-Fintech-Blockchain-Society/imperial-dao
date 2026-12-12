@@ -66,7 +66,6 @@ export function JoinSection() {
     <section className="join-section">
       <div className="container join-inner">
         <div className="reveal">
-          <Label>YOUR NEXT CHAPTER</Label>
           <h2>
             Curiosity is all
             <br />
@@ -81,7 +80,6 @@ export function JoinSection() {
           <a href={links.whatsapp} className="text-link">
             Join our WhatsApp community <Arrow />
           </a>
-          <span className="micro">OPEN MINDS. SHARED AMBITION.</span>
         </div>
       </div>
     </section>

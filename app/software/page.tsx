@@ -84,7 +84,6 @@ export default function Software() {
       <section className="section container">
         <div className="section-heading reveal">
           <div>
-            <Label>TWO SIDES OF ENGINEERING</Label>
             <h2>
               Build today.
               <br />
@@ -118,7 +117,6 @@ export default function Software() {
       <section className="section container roadmap-section">
         <div className="section-heading reveal">
           <div>
-            <Label>THE DIRECTION OF TRAVEL</Label>
             <h2>Built with the long view.</h2>
           </div>
         </div>

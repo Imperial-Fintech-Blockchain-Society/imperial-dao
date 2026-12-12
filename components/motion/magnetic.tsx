@@ -110,18 +110,3 @@ export function MagneticLink({
     </Link>
   );
 }
-
-export function MagneticSpan({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  const ref = useMagnetic<HTMLSpanElement>();
-  return (
-    <span ref={ref} className={className}>
-      {children}
-    </span>
-  );
-}

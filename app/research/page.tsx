@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro, Label, JoinSection } from "@/components/ui";
+import { PageIntro, JoinSection } from "@/components/ui";
 import { ResearchLibrary } from "@/components/research-library";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { links } from "@/lib/content";
@@ -41,7 +41,6 @@ export default function Research() {
       <section className="section container">
         <div className="section-heading reveal">
           <div>
-            <Label>THE ARCHIVE</Label>
             <h2>Research, in the open.</h2>
           </div>
         </div>

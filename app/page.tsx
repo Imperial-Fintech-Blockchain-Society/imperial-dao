@@ -11,7 +11,6 @@ import { TradingArt, EngineeringArt } from "@/components/art";
 import { HeroCrest } from "@/components/crest/hero-crest";
 import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
-import { MagneticSpan } from "@/components/motion/magnetic";
 import { StatementBand } from "@/components/statement-band";
 import { Partners } from "@/components/partners";
 import { links } from "@/lib/content";
@@ -45,14 +44,10 @@ export default function Home() {
         <a className="scroll-cue micro" href="#divisions">
           <ArrowDown size={14} aria-hidden="true" /> SCROLL TO EXPLORE
         </a>
-        <span className="hero-side micro">
-          INDEPENDENT THINKING. COLLECTIVE PROGRESS.
-        </span>
       </section>
       <section className="section container" id="divisions">
         <div className="section-heading reveal">
           <div>
-            <Label>FIND YOUR DIRECTION</Label>
             <h2>
               Two divisions.
               <br />
@@ -70,10 +65,7 @@ export default function Home() {
             href="/research"
           >
             <div className="card-top">
-              <span className="micro">01 / TRADING</span>
-              <MagneticSpan className="circle-arrow">
-                <ArrowUpRight size={21} />
-              </MagneticSpan>
+              <span className="micro">TRADING</span>
             </div>
             <div className="card-art">
               <TradingArt />
@@ -93,10 +85,7 @@ export default function Home() {
             href="/software"
           >
             <div className="card-top">
-              <span className="micro">02 / ENGINEERING</span>
-              <MagneticSpan className="circle-arrow">
-                <ArrowUpRight size={21} />
-              </MagneticSpan>
+              <span className="micro">ENGINEERING</span>
             </div>
             <div className="card-art">
               <EngineeringArt />
@@ -121,7 +110,6 @@ export default function Home() {
       <section className="consensus-section">
         <div className="container consensus-layout">
           <div className="reveal">
-            <Label light>OUR IDEAS, IN CONSENSUS</Label>
             <h2>
               Good ideas deserve
               <br />a collective voice.
@@ -154,7 +142,6 @@ export default function Home() {
             <div className="diagram-heading">
               <Code2 size={17} aria-hidden="true" />
               <span>IFBS / CONSENSUS</span>
-              <span className="diagram-live">MEMBER LED</span>
             </div>
             {[
               {
@@ -191,7 +178,6 @@ export default function Home() {
       <section className="section container explore-section">
         <div className="section-heading reveal">
           <div>
-            <Label>BEYOND THE FEED</Label>
             <h2>Stay curious. Get involved.</h2>
           </div>
           <Link className="text-link" href="/events">
@@ -200,7 +186,6 @@ export default function Home() {
         </div>
         <div className="explore-rows reveal">
           <Link href="/research">
-            <span className="micro">01</span>
             <div>
               <h3>Ideas worth sharing.</h3>
               <p>
@@ -212,7 +197,6 @@ export default function Home() {
             <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/events">
-            <span className="micro">02</span>
             <div>
               <h3>Better in good company.</h3>
               <p>
@@ -226,7 +210,6 @@ export default function Home() {
             <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/about">
-            <span className="micro">03</span>
             <div>
               <h3>The people behind the ideas.</h3>
               <p>
