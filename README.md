@@ -48,7 +48,12 @@ The supplied October programme is entered as **October 2026**, based on the date
 
 ### Links and design
 
-The membership and social links come from https://linktr.ee/blockchain_ic. The specific membership product is for 2026–27; update it for future academic years. Design uses CSS in `app/globals.css`, Lucide icons, original SVG diagrams, and Google Fonts (with system fallbacks).
+The membership and social links come from https://linktr.ee/blockchain_ic. The specific membership product is for 2026–27; update it for future academic years. Design uses plain CSS in `app/globals.css`, Lucide icons and original SVG diagrams. Fonts (Cormorant Garamond for headings, DM Sans for text, IBM Plex Mono for small labels) are self-hosted with `next/font` in `app/layout.tsx`; do not go back to a CSS `@import`, which the production build drops.
+
+- **Palette:** `lib/theme.ts` is the source of truth (navy-led: navy, paper, ink, muted, line, navy-soft). `app/globals.css` mirrors it in `:root`; keep the two in sync (`tests/theme.test.ts` checks contrast).
+- **Crest:** the source artwork is `assets/brand/crest-source.svg`. `npm run crest` (scripts/prepare-crest.mjs) turns it into the optimised SVGs in `public/brand` (full crest in navy and paper, the header shield, and the small shield used for the favicon in `app/icon.svg`) and the per-piece hero data in `components/crest/crest-data.ts`. Re-run it only when the artwork changes.
+- **Motion:** `components/motion/motion-provider.tsx` picks one mode per visit and follows changes live. `full` (mouse or trackpad): the hero crest assembles, shatters around the cursor and rebuilds, the block network drifts and reacts to the cursor, buttons lean towards the pointer, cards get a soft light. `assemble-only` (touch): the crest assembles once and the network only drifts; nothing follows a finger. `static` (`prefers-reduced-motion: reduce`): nothing moves; the crest is drawn assembled and the network is one still frame. Without JavaScript everything is visible and assembled. Animations pause off screen and in hidden tabs. Motion maths lives in `lib/motion.ts` and `lib/network.ts`, with tests.
+- **Accessibility:** every focusable element has a visible focus ring (paper on navy sections, navy elsewhere), small text is never below 11 px, and on touch screens links and controls are at least 44 px tall.
 
 ## Production
 
