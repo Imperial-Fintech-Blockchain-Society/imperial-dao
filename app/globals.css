@@ -844,6 +844,20 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   font-size: var(--text-label);
   color: #c9cde0;
 }
+.footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+/* Divider so the two marks read as separate logos, not one lockup. */
+.footer-society {
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding-right: 18px;
+  box-sizing: content-box;
+  border-right: 1px solid rgba(248, 246, 240, 0.28);
+}
 /* Imperial wordmark: shown at its own proportions (1548:170), never stretched. */
 .footer-imperial {
   display: block;

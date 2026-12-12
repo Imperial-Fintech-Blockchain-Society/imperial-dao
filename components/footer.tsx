@@ -21,16 +21,28 @@ export function Footer() {
               />
             </Link>
             <p>Imperial Fintech &amp; Blockchain Society.</p>
-            {/* Imperial's own artwork, reversed to paper for the navy footer
-                (sources: assets/brand/imperial/). Not a link: no endorsement implied. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="footer-imperial"
-              src="/brand/imperial-logo-paper.svg"
-              alt="Imperial College London"
-              width={146}
-              height={16}
-            />
+            {/* Society mark (source: assets/brand/society/, recoloured to paper with the
+                outer blocks at reduced opacity to keep its two-tone look) beside Imperial's
+                own artwork, reversed to paper (sources: assets/brand/imperial/).
+                Not links: no endorsement implied. */}
+            <div className="footer-logos">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="footer-society"
+                src="/brand/society-logo-paper.svg"
+                alt="Imperial Fintech & Blockchain Society logo"
+                width={32}
+                height={32}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="footer-imperial"
+                src="/brand/imperial-logo-paper.svg"
+                alt="Imperial College London"
+                width={146}
+                height={16}
+              />
+            </div>
           </div>
           <div className="footer-links">
             <span className="micro">EXPLORE</span>
