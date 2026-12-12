@@ -90,23 +90,14 @@ const keep = crestD.filter((d, i) => pieces[i].clipped || (boxes[i][2] - boxes[i
 const shieldSmallBody = (fill) => `<g fill="${fill}">${keep.map((d) => `<path d="${d}"/>`).join("")}</g>`;
 const shieldSmall = (fill) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${crestViewBox}" role="img" aria-label="ImperialDAO crest">${shieldSmallBody(fill)}</svg>\n`;
-// Favicon: a solid navy shield silhouette with the crest's own lion pieces in paper inside,
-// on a transparent background. A cut-down of the full crest turns to noise at 16 px; this
-// keeps a clear shape there and still reads as the crest.
-const LION_PIECES = [37, 38, 41, 42, 51, 52, 59, 61, 67, 79];
+// Favicon: the small (simplified) navy shield, centred in a square on a transparent
+// background. The crest is taller than wide, so the square pads it left and right.
 const icon = () => {
-  const lion = LION_PIECES.map((i) => crestD[i]);
-  const lb = lion.map((d) => svgPathBbox(d));
-  const lx0 = Math.min(...lb.map((b) => b[0]));
-  const ly0 = Math.min(...lb.map((b) => b[1]));
-  const lw = Math.max(...lb.map((b) => b[2])) - lx0;
-  const lh = Math.max(...lb.map((b) => b[3])) - ly0;
-  // Fit the lion into the box (13, 9, 38 x 44) inside the 64-unit shield.
-  const [bx, by, bw, bh] = [13, 9, 38, 44];
-  const s = Math.min(bw / lw, bh / lh);
-  const tx = bx + (bw - lw * s) / 2 - lx0 * s;
-  const ty = by + (bh - lh * s) / 2 - ly0 * s;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M8 4h48v32a24 24 0 0 1-48 0Z" fill="${NAVY}"/><g fill="${PAPER}" transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(5)})">${lion.map((d) => `<path d="${d}"/>`).join("")}</g></svg>\n`;
+  const [vx, vy, vw, vh] = crestViewBox.split(" ").map(Number);
+  const side = vh;
+  const tx = (side - vw) / 2 - vx;
+  const ty = -vy;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}"><g transform="translate(${tx} ${ty})">${shieldSmallBody(NAVY)}</g></svg>\n`;
 };
 
 mkdirSync("public/brand", { recursive: true });
