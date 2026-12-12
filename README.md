@@ -26,9 +26,9 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 ## Pages
 
 - `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, the statement band, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
-- `/about` — Society structure and current/past committee directory.
-- `/research` — Searchable archive with article, investment pitch, and slide filters.
-- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery.
+- `/about` — Society structure and the committee; a "Past committees" tab appears once past members exist.
+- `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
+- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event (`initialMonth` in `lib/calendar.ts`); with nothing upcoming it stays on the current month and shows "Nothing scheduled this month". "Today" always returns to the current month.
 - `/software` — IFBS Consensus, off-chain and on-chain teams, Solana plans, and open-source ambition.
 
 ## Project layout
@@ -64,7 +64,7 @@ The navy band on the homepage reads from `statement` in `lib/content.ts`. To sho
 
 ### Event photos
 
-Photos live in `public/images/events/` and are listed in `eventPhotos` in `lib/content.ts` with their `src`, descriptive `alt` text and pixel size. They are shown without captions as a "Past events" gallery on `/events`, and served resized through `next/image`, so originals around 2000 px wide are fine. Only add photos the people pictured are happy to see published. `tests/content.test.ts` checks every photo has alt text and that the file exists.
+Photos live in `public/images/events/` and are listed in `eventPhotos` in `lib/content.ts` with their `src`, descriptive `alt` text and pixel size. They are shown without captions as a "Past events" gallery on `/events`, and served resized through `next/image`, so originals around 2000 px wide are fine. Each photo can set `position` (CSS object-position) and `aspect` (the lead slot's aspect ratio) so projected third-party slides, sponsor logos and Instagram carousel dots stay out of frame; crop each new photo and look at it before adding it. The homepage join photo is `joinPhoto`. Only add photos the people pictured are happy to see published. `tests/content.test.ts` checks every photo has alt text and that the file exists.
 
 ### Links and design
 
@@ -79,7 +79,7 @@ The membership and social links come from https://linktr.ee/blockchain_ic. The s
 
 The site is deployed on Vercel through its GitHub integration. Every push to `main` deploys to production. Other branches and pull requests get their own preview URL, which is the place to check a change on a real phone before merging. A failed build leaves the live site unchanged.
 
-It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
 
 ### Paper fund panel
 
