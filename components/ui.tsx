@@ -31,32 +31,23 @@ export function Button({
     </Link>
   );
 }
-export function Label({
-  children,
-  light = false,
-}: {
-  children: ReactNode;
-  light?: boolean;
-}) {
+export function Label({ children }: { children: ReactNode }) {
   return (
-    <p className={`eyebrow ${light ? "light" : ""}`}>
+    <p className="eyebrow">
       <span />
       {children}
     </p>
   );
 }
 export function PageIntro({
-  label,
   title,
   children,
 }: {
-  label: string;
   title: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section className="page-intro container">
-      <Label>{label}</Label>
       <h1>{title}</h1>
       <div className="intro-description">{children}</div>
     </section>
@@ -69,13 +60,10 @@ export function JoinSection({ photo }: { photo?: EventPhoto }) {
         className={photo ? "container join-inner has-photo" : "container join-inner"}
       >
         <div className="reveal">
-          <h2>
-            Curiosity is all
-            <br />
-            you need to start.
-          </h2>
+          <h2>Join the society.</h2>
           <p>
-            Find your people. Challenge an idea. Build something that matters.
+            Membership is bought through Imperial College Union. Announcements
+            go out on WhatsApp.
           </p>
         </div>
         <div className="join-actions">
@@ -91,6 +79,7 @@ export function JoinSection({ photo }: { photo?: EventPhoto }) {
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
+            style={photo.position ? { objectPosition: photo.position } : undefined}
             sizes="(min-width: 1001px) 520px, (min-width: 761px) min(560px, calc(100vw - 72px)), calc(100vw - 40px)"
           />
         )}

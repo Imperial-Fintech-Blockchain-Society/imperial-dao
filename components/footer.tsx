@@ -23,7 +23,7 @@ export function Footer() {
             <p>
               Imperial Fintech &amp; Blockchain Society.
               <br />
-              Research with conviction. Build with purpose.
+              Imperial College London.
             </p>
             {/* Imperial's own artwork, reversed to paper for the navy footer
                 (sources: assets/brand/imperial/). Not a link: no endorsement implied. */}
@@ -67,7 +67,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} ImperialDAO</span>
-          <span>Student led. Community driven.</span>
           <a href={links.linktree}>
             All our links <ArrowUpRight size={12} aria-hidden="true" />
           </a>

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { PageIntro, Label, JoinSection, Button } from "@/components/ui";
+import { PageIntro, JoinSection, Button } from "@/components/ui";
 import { links } from "@/lib/content";
 import {
-  Code2,
-  Blocks,
   GitBranch,
   ArrowUpRight,
   Vote,
@@ -14,30 +12,16 @@ export const metadata: Metadata = { title: "Software" };
 export default function Software() {
   return (
     <>
-      <PageIntro
-        label="THE ENGINEERING DIVISION"
-        title={
-          <>
-            From an idea.
-            <br />
-            <span>To a working future.</span>
-          </>
-        }
-      >
+      <PageIntro title="Software">
         <p>
-          We build the tools that bring our society’s thinking together. Our
-          engineering division spans off-chain development today and a future on
-          Solana, with the ambition to make all our software open-source.
+          The engineering division builds IFBS Consensus, the society’s
+          pitching and voting app. It runs as a web app today, a Solana version
+          is planned, and we aim to open-source all our software.
         </p>
       </PageIntro>
       <section className="container software-feature">
         <div>
-          <Label light>OUR FLAGSHIP PROJECT</Label>
-          <h2>
-            IFBS
-            <br />
-            <span>Consensus.</span>
-          </h2>
+          <h2>IFBS Consensus</h2>
           <p>
             The society’s web app for member-created investment pitches and
             community voting. A shared space to put your research forward and
@@ -81,43 +65,10 @@ export default function Software() {
           ))}
         </div>
       </section>
-      <section className="section container">
-        <div className="section-heading reveal">
-          <div>
-            <h2>
-              Build today.
-              <br />
-              Explore tomorrow.
-            </h2>
-          </div>
-        </div>
-        <div className="about-divisions reveal">
-          <article>
-            <Code2 size={29} aria-hidden="true" />
-            <span className="micro">OFF-CHAIN / CURRENT PLATFORM</span>
-            <h3>The app behind the ideas.</h3>
-            <p>
-              Our off-chain team develops the current IFBS Consensus web app,
-              creating the experience members use to submit investment pitches
-              and vote.
-            </p>
-          </article>
-          <article>
-            <Blocks size={29} aria-hidden="true" />
-            <span className="micro">ON-CHAIN / PLANNED</span>
-            <h3>A future on Solana.</h3>
-            <p>
-              Our on-chain direction is to bring IFBS Consensus onto the Solana
-              blockchain. This is a future stage of the project; the platform
-              currently operates off-chain.
-            </p>
-          </article>
-        </div>
-      </section>
       <section className="section container roadmap-section">
         <div className="section-heading reveal">
           <div>
-            <h2>Built with the long view.</h2>
+            <h2>Roadmap</h2>
           </div>
         </div>
         <div className="roadmap reveal">
@@ -154,11 +105,13 @@ export default function Software() {
         <div className="opensource-note">
           <GitBranch size={23} aria-hidden="true" />
           <p>
-            Interested in contributing? Join the engineering community to follow
-            our work and help shape what comes next.
+            Want to contribute? Our code is on{" "}
+            <a href={links.github}>GitHub</a>, and the engineering community
+            talks on WhatsApp.
           </p>
           <a href={links.whatsapp} className="text-link">
-            Meet the builders <ArrowUpRight size={17} aria-hidden="true" />
+            Join the WhatsApp community{" "}
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </section>

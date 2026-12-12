@@ -9,9 +9,9 @@ export async function FundPanel() {
   const glyph = ret.startsWith("+") ? "▲ " : ret.startsWith("\u2212") ? "▼ " : "";
   return (
     <section className="fund-panel" aria-labelledby="fund-panel-title">
-      <h3 id="fund-panel-title" className="fund-label">
+      <p id="fund-panel-title" className="fund-label">
         PAPER FUND
-      </h3>
+      </p>
       <p className="fund-value">
         <data value={fund.total.toFixed(2)}>{formatUsd(fund.total)}</data>
       </p>

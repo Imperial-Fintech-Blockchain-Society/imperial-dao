@@ -24,15 +24,15 @@ export const viewport: Viewport = {
 };
 export const metadata: Metadata = {
   title: {
-    default: "ImperialDAO — Research. Build. Together.",
+    default: "ImperialDAO — Imperial Fintech & Blockchain Society",
     template: "%s | ImperialDAO",
   },
   description:
-    "Imperial Fintech & Blockchain Society. A student community at Imperial College London exploring finance, crypto research and open-source engineering.",
+    "Imperial Fintech & Blockchain Society: student research, a paper fund and IFBS Consensus, at Imperial College London.",
   openGraph: {
     title: "ImperialDAO",
     description:
-      "Research with conviction. Build with purpose. Imperial Fintech & Blockchain Society.",
+      "Imperial Fintech & Blockchain Society: student research, a paper fund and IFBS Consensus, at Imperial College London.",
     type: "website",
     locale: "en_GB",
   },

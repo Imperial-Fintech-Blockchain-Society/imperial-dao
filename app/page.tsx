@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  CalendarDays,
-  Code2,
-  GitBranch,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
 import { TradingArt, EngineeringArt } from "@/components/art";
 import { FundPanel } from "@/components/fund-panel";
 import { HeroCrest } from "@/components/crest/hero-crest";
@@ -14,7 +7,7 @@ import { BlockNetwork } from "@/components/hero/block-network";
 import { Button, JoinSection, Label } from "@/components/ui";
 import { StatementBand } from "@/components/statement-band";
 import { Partners } from "@/components/partners";
-import { eventPhotos, links } from "@/lib/content";
+import { joinPhoto, links } from "@/lib/content";
 export default function Home() {
   return (
     <>
@@ -30,12 +23,12 @@ export default function Home() {
             <span>Build it together.</span>
           </h1>
           <p>
-            A community of curious minds at Imperial College London.
-            <br className="desktop-break" /> Exploring markets. Engineering
-            ideas. Shaping what’s next.
+            Imperial College London’s fintech and blockchain society. We
+            research markets, pitch ideas, and build IFBS Consensus, our
+            members’ pitching and voting app.
           </p>
           <div className="hero-actions">
-            <Button href={links.membership}>Find your place</Button>
+            <Button href={links.membership}>Become a member</Button>
             <Link className="text-link" href="/about">
               Meet ImperialDAO <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -49,15 +42,11 @@ export default function Home() {
       <section className="section container" id="divisions">
         <div className="section-heading reveal">
           <div>
-            <h2>
-              Two divisions.
-              <br />
-              One shared curiosity.
-            </h2>
+            <h2>Trading and engineering</h2>
           </div>
           <p>
-            Whether you follow the markets or write the code,
-            <br className="desktop-break" /> there’s a place for you here.
+            Trading turns research into investment pitches. Engineering builds
+            the app those pitches live in.
           </p>
         </div>
         <div className="division-grid reveal">
@@ -71,7 +60,7 @@ export default function Home() {
             <div className="card-art">
               <TradingArt />
             </div>
-            <h3>Question the market.</h3>
+            <h3>Research and pitch investments</h3>
             <p>
               Turn financial and crypto research into investment theses. Publish
               your thinking and put it to the test with our paper fund.
@@ -91,34 +80,27 @@ export default function Home() {
             <div className="card-art">
               <EngineeringArt />
             </div>
-            <h3>Build what comes next.</h3>
+            <h3>Build IFBS Consensus</h3>
             <p>
-              Develop IFBS Consensus, our member-led pitching and voting
-              platform. Build off-chain today. Explore Solana for tomorrow.
+              Work on IFBS Consensus, our member-led pitching and voting
+              platform. It runs as a web app today; a Solana version is
+              planned.
             </p>
             <div className="card-bottom">
-              <span>Off-chain · On-chain · Open-source ambition</span>
+              <span>Web app · Solana (planned) · Open source (aim)</span>
               <ArrowRight size={18} aria-hidden="true" />
             </div>
           </Link>
         </div>
-        <p className="section-footnote">
-          <span className="status-dot" /> Real research. Simulated capital. Our
-          paper fund never uses real money.
-        </p>
       </section>
       <StatementBand />
       <section className="consensus-section">
         <div className="container consensus-layout">
           <div className="reveal">
-            <h2>
-              Good ideas deserve
-              <br />a collective voice.
-            </h2>
+            <h2>How a pitch becomes a vote</h2>
             <p>
-              Meet IFBS Consensus. A place for members to share investment
-              pitches, weigh the research, and vote on the ideas they believe
-              in.
+              IFBS Consensus is where members post investment pitches, read the
+              research behind them and vote.
             </p>
             <div className="consensus-actions">
               <Button href={links.consensus}>Explore IFBS Consensus</Button>
@@ -127,24 +109,17 @@ export default function Home() {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
-            <div className="consensus-labels">
-              <span>
-                <i className="status-dot" /> OFF-CHAIN TODAY
-              </span>
-              <span>
-                <GitBranch size={13} aria-hidden="true" /> SOLANA ON THE HORIZON
-              </span>
-            </div>
             <FundPanel />
           </div>
-          <div
+          <figure
             className="consensus-diagram"
             aria-label="IFBS Consensus workflow: research, pitch, discuss, and vote"
           >
-            <div className="diagram-heading">
+            <figcaption className="diagram-heading">
               <Code2 size={17} aria-hidden="true" />
               <span>IFBS / CONSENSUS</span>
-            </div>
+            </figcaption>
+            <ol className="diagram-steps">
             {[
               {
                 n: "01",
@@ -162,69 +137,23 @@ export default function Home() {
                 desc: "Learn from different perspectives.",
               },
             ].map((step) => (
-              <div className="diagram-step" key={step.n}>
-                <span className="step-number">{step.n}</span>
+              <li className="diagram-step" key={step.n}>
+                <span className="step-number" aria-hidden="true">
+                  {step.n}
+                </span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.desc}</p>
                 </div>
                 <ArrowDown size={16} aria-hidden="true" />
-              </div>
+              </li>
             ))}
-            <div className="diagram-footer">
-              <span className="status-dot" /> BETTER DECISIONS, TOGETHER.
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section container explore-section">
-        <div className="section-heading reveal">
-          <div>
-            <h2>Stay curious. Get involved.</h2>
-          </div>
-          <Link className="text-link" href="/events">
-            Explore our events <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="explore-rows reveal">
-          <Link href="/research">
-            <div>
-              <h3>Ideas worth sharing.</h3>
-              <p>
-                Research articles, investment pitches, and the thinking behind
-                them.
-              </p>
-            </div>
-            <span className="row-label micro">THE RESEARCH ARCHIVE</span>
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <Link href="/events">
-            <div>
-              <h3>Better in good company.</h3>
-              <p>
-                Find the next opportunity to learn, build, and meet the
-                community.
-              </p>
-            </div>
-            <span className="row-label micro">
-              <CalendarDays size={14} aria-hidden="true" /> THE SOCIETY CALENDAR
-            </span>
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <Link href="/about">
-            <div>
-              <h3>The people behind the ideas.</h3>
-              <p>
-                Get to know our society and the committees that move it forward.
-              </p>
-            </div>
-            <span className="row-label micro">MEET IMPERIALDAO</span>
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
+            </ol>
+          </figure>
         </div>
       </section>
       <Partners />
-      <JoinSection photo={eventPhotos[1]} />
+      <JoinSection photo={joinPhoto} />
     </>
   );
 }

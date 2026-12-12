@@ -7,16 +7,7 @@ export const metadata: Metadata = { title: "About" };
 export default function About() {
   return (
     <>
-      <PageIntro
-        label="THE SOCIETY"
-        title={
-          <>
-            Different perspectives.
-            <br />
-            <span>Shared ambition.</span>
-          </>
-        }
-      >
+      <PageIntro title="About the society">
         <p>
           We’re ImperialDAO, also known as Imperial Fintech &amp; Blockchain
           Society. A community at Imperial College London for people curious
@@ -24,12 +15,7 @@ export default function About() {
         </p>
       </PageIntro>
       <section className="container about-statement reveal">
-        <span className="micro">WHAT BRINGS US TOGETHER</span>
-        <h2>
-          We learn by questioning.
-          <br />
-          We move forward by building.
-        </h2>
+        <h2>What we do</h2>
         <p>
           From an investment thesis to a line of code, our work starts with
           curiosity. Trading and engineering bring different skills to the same
@@ -40,14 +26,14 @@ export default function About() {
       <section className="section container">
         <div className="section-heading reveal">
           <div>
-            <h2>Find your people.</h2>
+            <h2>The two divisions</h2>
           </div>
         </div>
         <div className="about-divisions reveal">
           <article>
             <TrendingUp size={28} aria-hidden="true" />
             <span className="micro">TRADING</span>
-            <h3>Research. Pitch. Reflect.</h3>
+            <h3>Trading</h3>
             <p>
               Explore finance and crypto, write research articles, and develop
               investment pitches. Test ideas through our paper fund using
@@ -60,7 +46,7 @@ export default function About() {
           <article>
             <Code2 size={28} aria-hidden="true" />
             <span className="micro">ENGINEERING</span>
-            <h3>Think. Build. Iterate.</h3>
+            <h3>Engineering</h3>
             <p>
               Develop IFBS Consensus and the software behind our community. Our
               off-chain division builds the current app, while our on-chain
@@ -76,16 +62,9 @@ export default function About() {
       <section className="section container committee-section">
         <div className="section-heading reveal">
           <div>
-            <h2>
-              Student led.
-              <br />
-              Year after year.
-            </h2>
+            <h2>Committee 2026–27</h2>
           </div>
-          <p>
-            Our present committee and the people
-            <br className="desktop-break" /> who helped shape the society.
-          </p>
+          <p>The students running the society this year.</p>
         </div>
         <Committee />
       </section>

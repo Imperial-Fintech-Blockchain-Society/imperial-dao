@@ -9,26 +9,16 @@ export const dynamic = "force-dynamic";
 export default function Events() {
   return (
     <>
-      <PageIntro
-        label="THE SOCIETY CALENDAR"
-        title={
-          <>
-            Meet minds.
-            <br />
-            <span>Make connections.</span>
-          </>
-        }
-      >
+      <PageIntro title="Events">
         <p>
-          Keep up with what’s happening across ImperialDAO. Find opportunities
-          to explore markets, build with our engineering community, and get to
-          know the people behind the ideas.
+          Talks, workshops and hackathons run by the society. All times are
+          London time.
         </p>
       </PageIntro>
       <section className="section container calendar-section">
         <div className="section-heading reveal">
           <div>
-            <h2>See what’s next.</h2>
+            <h2>Calendar</h2>
           </div>
         </div>
         <EventsCalendar today={londonToday()} />
@@ -44,6 +34,10 @@ export default function Events() {
             <Image
               key={p.src}
               className={i === 0 ? "past-photo past-lead" : "past-photo"}
+              style={{
+                objectPosition: p.position,
+                ["--photo-aspect" as string]: p.aspect,
+              }}
               src={p.src}
               alt={p.alt}
               width={p.width}
@@ -51,7 +45,7 @@ export default function Events() {
               sizes={
                 i === 0
                   ? "(min-width: 1352px) 1240px, calc(100vw - 72px)"
-                  : "(min-width: 1352px) 608px, (min-width: 640px) calc(50vw - 48px), calc(100vw - 40px)"
+                  : "(min-width: 1352px) 400px, (min-width: 640px) calc((100vw - 160px) / 3), calc(100vw - 40px)"
               }
             />
           ))}
