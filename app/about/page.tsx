@@ -50,8 +50,8 @@ export default function About() {
             <p>
               Develop IFBS Consensus and the software behind our community. Our
               off-chain division builds the current app, while our on-chain
-              division explores its future on Solana. We aim to open-source all
-              our software.
+              division explores its future on Solana. IFBS Consensus is open
+              source.
             </p>
             <Link className="text-link" href="/software">
               Explore software <ArrowUpRight size={17} aria-hidden="true" />

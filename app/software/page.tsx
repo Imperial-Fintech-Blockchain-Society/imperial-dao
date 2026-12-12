@@ -16,7 +16,7 @@ export default function Software() {
         <p>
           The engineering division builds IFBS Consensus, the society’s
           pitching and voting app. It runs as a web app today, a Solana version
-          is planned, and we aim to open-source all our software.
+          is planned, and it’s open source.
         </p>
       </PageIntro>
       <section className="container software-feature">
@@ -87,9 +87,9 @@ export default function Software() {
             },
             {
               n: "03",
-              status: "OUR AMBITION",
-              title: "Open-source software",
-              text: "Make all our society software open for others to learn from and contribute to.",
+              status: "CURRENT",
+              title: "Open source",
+              text: "Consensus and this website are open source on GitHub, for others to learn from and contribute to.",
             },
           ].map((s) => (
             <article key={s.n}>

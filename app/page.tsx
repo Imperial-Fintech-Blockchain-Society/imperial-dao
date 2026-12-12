@@ -87,7 +87,7 @@ export default function Home() {
               planned.
             </p>
             <div className="card-bottom">
-              <span>Web app · Solana (planned) · Open source (aim)</span>
+              <span>Web app · Solana (planned) · Open source</span>
               <ArrowRight size={18} aria-hidden="true" />
             </div>
           </Link>
