@@ -103,7 +103,10 @@ export function EventsCalendar({ today }: { today: string }) {
                   className={`calendar-day ${key === today ? "is-today" : ""} ${key === selected ? "selected" : ""}`}
                   aria-label={`${day} ${monthName}${key === today ? ", today" : ""}, ${dayEvents.length} ${dayEvents.length === 1 ? "event" : "events"}`}
                   aria-pressed={key === selected}
-                  onClick={() => setSelected(selected === key ? null : key)}
+                  // Clicking the selected day again keeps it selected; "Show the
+                  // full month" is the one way back, so the agenda never flips
+                  // between the day and month views on a repeat click.
+                  onClick={() => setSelected(key)}
                 >
                   <span>{day}</span>
                   {dayEvents.length > 0 && (
@@ -178,9 +181,7 @@ export function EventsCalendar({ today }: { today: string }) {
             <EmptyState
               icon={<CalendarDays size={25} aria-hidden="true" />}
               title={
-                selected
-                  ? "A little space for curiosity."
-                  : "Good things are on the way."
+                selected ? "No events on this day." : "No events this month yet."
               }
             >
               {selected
