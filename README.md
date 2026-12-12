@@ -83,9 +83,9 @@ It also runs on any Node-compatible Next.js host with `npm run build` and `npm r
 
 ### Paper fund panel
 
-The Consensus section on the homepage shows the live value of the society paper fund (simulated USD, no real money). It reads the public `https://www.ifbsconsensus.com/api/fund` endpoint on the server (`lib/fund-server.ts`) with `fetch` `next.revalidate: 60` and a 4 s timeout, so the page stays prerendered and refreshes about once a minute. Parsing, formatting and the return-% maths are in `lib/fund.ts`, with tests. If the endpoint is down, slow or returns something unexpected, the panel renders nothing and the rest of the page is unaffected. No environment variables or keys are needed.
+The Consensus section on the homepage shows the live value of the society paper fund (simulated USD, no real money). It reads the public `https://www.ifbsconsensus.com/api/fund` endpoint on the server (`lib/fund-server.ts`) with `fetch` `next.revalidate: 60` and a 4 s timeout, so the page stays prerendered and refreshes about once a minute. Parsing, formatting, the return-% maths and the chart geometry are in `lib/fund.ts`, with tests. The chart shows daily closes from `history`. If the endpoint is down, slow or returns something unexpected, the panel renders nothing and the rest of the page is unaffected. No environment variables or keys are needed.
 
-The endpoint's `history` array grows every day (about 6.7 KB a day; the response is already several hundred KB) and the site ignores it. Around 2 MB the response will no longer fit Next's data cache and each refresh will refetch uncached. Ask the IFBS Consensus maintainers for a summary endpoint (or a `?history=0` option) and switch `lib/fund-server.ts` to it.
+The endpoint's `history` array grows every day (about 6.7 KB a day; the response is already several hundred KB). The panel reduces it to daily closes (London days, plus the latest point) and draws a small inline SVG value-over-time chart with a dashed line at the starting capital. Around 2 MB the response will no longer fit Next's data cache and each refresh will refetch uncached. Ask the IFBS Consensus maintainers for a summary endpoint (or a `?history=0` option) and switch `lib/fund-server.ts` to it.
 
 ### Upgrading Next.js
 
