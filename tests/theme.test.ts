@@ -17,6 +17,10 @@ test("text pairs meet WCAG AA (4.5:1)", () => {
     [palette.navy, palette.paper],
     [palette.paper, palette.navy],
     [palette.navySoft, palette.paper],
+    [palette.ink, palette.background],
+    [palette.muted, palette.background],
+    [palette.navy, palette.background],
+    [palette.navySoft, palette.background],
   ]) assert.ok(contrastRatio(fg, bg) >= 4.5, `${fg} on ${bg}`);
 });
 test("orange is retired from the palette", () => {
@@ -28,6 +32,7 @@ test("focus outline colours meet 3:1 against their backgrounds", () => {
 });
 test("focus ring colour is at least 3:1 on every background it sits on", () => {
   assert.ok(contrastRatio(focusRing.onLight, palette.paper) >= 3);
+  assert.ok(contrastRatio(focusRing.onLight, palette.background) >= 3);
   assert.ok(contrastRatio(focusRing.onDark, palette.navy) >= 3);
   assert.ok(contrastRatio(focusRing.onDark, palette.ink) >= 3);
 });
@@ -37,6 +42,7 @@ test("globals.css :root colours match the palette in lib/theme.ts", () => {
   const tokens: Record<string, string> = {
     navy: "--navy",
     paper: "--paper",
+    background: "--background",
     ink: "--ink",
     muted: "--muted",
     line: "--line",

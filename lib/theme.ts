@@ -1,7 +1,10 @@
 // Brand palette. Keep in sync with the :root custom properties in app/globals.css.
 export const palette = {
   navy: "#0B1240",
+  // The crest's own cream: the crest on navy, text on navy, the dark favicon.
   paper: "#f8f6f0",
+  // Page and header background.
+  background: "#ffffff",
   ink: "#141a3a",
   muted: "#585c73",
   line: "#d9dbe4",

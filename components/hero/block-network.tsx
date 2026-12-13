@@ -169,7 +169,7 @@ export function BlockNetwork() {
     };
 
     // Pointer, in client px; converted against the canvas rect each frame so
-    // scrolling and the pin keep it accurate.
+    // scrolling keeps it accurate.
     let clientX = 0;
     let clientY = 0;
     let pointer = false; // a mouse/pen pointer is on the page

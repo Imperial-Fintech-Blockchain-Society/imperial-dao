@@ -21,14 +21,8 @@ export function Header() {
   }, [pathname]);
   // While the menu is open: lock page scroll, close on Escape (focus returns
   // to the toggle) and close if the viewport grows past the mobile layout.
-  // Opening or closing changes the page height, so the hero pin re-measures
-  // (hero-crest listens for "site:layout").
   useEffect(() => {
-    const announce = () => window.dispatchEvent(new Event("site:layout"));
-    if (!open) {
-      announce();
-      return;
-    }
+    if (!open) return;
     const html = document.documentElement;
     html.classList.add("menu-open");
     const onKey = (e: KeyboardEvent) => {
@@ -47,7 +41,6 @@ export function Header() {
     };
     document.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
-    announce();
     return () => {
       html.classList.remove("menu-open");
       document.removeEventListener("keydown", onKey);

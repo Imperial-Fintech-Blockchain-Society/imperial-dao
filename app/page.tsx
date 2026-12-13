@@ -17,9 +17,7 @@ export default function Home() {
         <div className="hero-copy">
           <Label>IMPERIAL FINTECH &amp; BLOCKCHAIN SOCIETY</Label>
           <h1>
-            Research the
-            <br />
-            future.
+            Research the future.
             <br />
             <span>Build it together.</span>
           </h1>
@@ -43,7 +41,7 @@ export default function Home() {
       <section className="section container" id="divisions">
         <div className="section-heading reveal">
           <div>
-            <h2>Trading and engineering</h2>
+            <h2>Trading &amp; Engineering</h2>
           </div>
           <p>
             Trading turns research into investment pitches. Engineering builds

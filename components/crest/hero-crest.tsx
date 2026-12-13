@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import {
   crestMaxDistance,
@@ -15,7 +14,7 @@ import { depthFor, repelOffset, scatterFor } from "@/lib/motion";
 import { useMotionMode } from "@/components/motion/motion-provider";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
+  gsap.registerPlugin(useGSAP);
 }
 
 // Small padding around the tight crest bounds so antialiased edges aren't clipped.
@@ -46,7 +45,7 @@ export function HeroCrest() {
   const mode = useMotionMode(); // null until hydrated: render assembled
 
   useGSAP(
-    (context, contextSafe) => {
+    (_context, contextSafe) => {
       const el = root.current;
       if (!el || mode === null) return;
 
@@ -57,8 +56,8 @@ export function HeroCrest() {
 
       el.dataset.ready = "";
       if (mode === "static") {
-        // Nothing to animate. If reduced motion was switched on mid-visit, the
-        // reverted scrub can leave the motto at its hidden start state, so
+        // Nothing to animate. If reduced motion was switched on mid-visit, a
+        // reverted tween can leave the motto at its hidden start state, so
         // clear any leftover inline styles (outside GSAP, so it isn't undone).
         motto.removeAttribute("style");
         pieces.forEach((piece) => {
@@ -101,48 +100,6 @@ export function HeroCrest() {
         { opacity: 1, duration: MOTTO_FADE, ease: "power1.out" },
         PIECE_DURATION + STAGGER_SPREAD - MOTTO_FADE / 2,
       );
-
-      // Short pin with a subtle scrubbed rise of the motto. The scrub only
-      // touches y, never opacity, so it can't hide the motto. Taller-than-
-      // viewport heroes (single column on small screens) pin once their
-      // bottom is in view.
-      // The header is sticky, so the pin starts below it. Measured on every
-      // refresh (invalidateOnRefresh) so a resize or the mobile menu is picked up.
-      // --header-h is the closed header's full height (border included), so
-      // an open mobile menu never inflates it.
-      const headerHeight = () =>
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue(
-            "--header-h",
-          ),
-        ) || 0;
-      if (hero) {
-        // The mobile menu changes the page height above the hero.
-        const relayout = () => ScrollTrigger.refresh();
-        window.addEventListener("site:layout", relayout);
-        context.add(
-          () => () => window.removeEventListener("site:layout", relayout),
-        );
-        gsap.fromTo(
-          motto,
-          { y: 6 },
-          {
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: () =>
-                hero.offsetHeight > window.innerHeight
-                  ? "bottom bottom"
-                  : `top top+=${headerHeight()}`,
-              end: "+=40%",
-              pin: true,
-              scrub: 0.5,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
 
       if (mode !== "full" || !hero) return;
 

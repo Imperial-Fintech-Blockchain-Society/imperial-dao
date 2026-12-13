@@ -21,7 +21,7 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 export const viewport: Viewport = {
-  themeColor: "#f8f6f0", // --paper, behind the sticky header
+  themeColor: "#ffffff", // --background, behind the sticky header
 };
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

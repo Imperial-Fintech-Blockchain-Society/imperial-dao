@@ -43,7 +43,7 @@ A student society at Imperial that pairs market research with building real soft
 - Name: ImperialDAO / Imperial Fintech & Blockchain Society.
 - Crest artwork (`assets/brand/crest-source.svg`) with the motto "Act as one, prosper as many" (Latin on the banner: AGITE UT UNUM FLOREATE UT MULTI). The crest is the site's identity in header, hero and footer.
 - Tone: calm, professional and credible to students, sponsors and industry; must not feel like an art exhibition or a game (design doc anti-goals).
-- Settled by the user: navy-led palette on warm paper, the crest shatter interaction, the hero block-network backdrop, the statement band, the sticky header with the crest. No manifesto strip.
+- Settled by the user: navy-led palette on a white background (changed from warm paper in December 2026; the crest keeps its cream), the crest shatter interaction, the hero block-network backdrop, the statement band, the sticky header with the crest. No manifesto strip.
 
 ## Evidence on Hand
 

@@ -2,6 +2,7 @@
   /* keep in sync with lib/theme.ts */
   --navy: #0b1240;
   --paper: #f8f6f0;
+  --background: #ffffff;
   --ink: #141a3a;
   --muted: #585c73;
   --line: #d9dbe4;
@@ -33,13 +34,13 @@
   box-sizing: border-box;
 }
 /* No CSS smooth scrolling: it also animated route changes and the browser's
-   back/forward scroll restoration, which the hero pin then cut short. */
+   back/forward scroll restoration. */
 html {
   scroll-padding-top: var(--header-h);
 }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--background);
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--text-body);
@@ -211,7 +212,7 @@ h3 {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--background);
   transition: box-shadow 0.25s;
 }
 .site-header[data-scrolled] {
@@ -337,8 +338,8 @@ html.menu-open {
   padding-top: 50px;
   padding-bottom: 100px;
   gap: 0;
-  /* Own stacking context, so the network (z-index -1) paints above the paper
-     and the body grain but below every piece of hero content. */
+  /* Own stacking context, so the network (z-index -1) paints above the page
+     background but below every piece of hero content. */
   isolation: isolate;
 }
 /* Block-network backdrop (components/hero/block-network.tsx). Full bleed:
@@ -467,7 +468,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 .section-heading {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: baseline;
   gap: 30px;
   margin-bottom: 38px;
 }
@@ -489,6 +490,7 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   display: block;
   padding: 28px 32px 0;
   overflow: hidden;
+  background: #f3f4f8;
   border: 1px solid #d9dbe4;
   transition:
     transform 0.25s,
@@ -497,12 +499,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
 .division-card:hover {
   transform: translateY(-5px);
   border-color: #a3a8c2;
-}
-.trading-card {
-  background: #e9ebf2;
-}
-.engineering-card {
-  background: #efeae1;
 }
 .card-top {
   display: flex;
@@ -775,9 +771,9 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
   visibility: hidden;
 }
 .join-section {
-  background: #eee9de;
-  border-top: 1px solid #e2dccf;
-  border-bottom: 1px solid #e2dccf;
+  background: #f3f4f8;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .join-inner {
   display: flex;
@@ -1940,28 +1936,6 @@ html.js .hero-crest:not([data-ready]) .hero-motto {
    boot script in app/layout.tsx) and switched off under reduced motion, both
    by the media query and by the reduce-motion class the provider maintains. */
 
-/* Grain: fixed noise tile painted behind page content (z-index -1 in the root
-   stacking context), so it textures the paper but can never sit on top of
-   text. Kept at 0.03 so the darkest specks barely shift the paper colour. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/textures/grain.svg") repeat;
-  background-size: 160px 160px;
-  opacity: 0.03;
-}
-html.reduce-motion body::after {
-  display: none;
-}
-/* Also without JavaScript (no reduce-motion class). */
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    display: none;
-  }
-}
 /* Print every section, revealed or not. */
 @media print {
   .reveal {
@@ -2023,12 +1997,12 @@ html[data-motion="full"] .light-card:hover::before {
 }
 
 /* Statement band: full-width navy, no focusable content. The bottom margin
-   leaves a paper gap (same as the .section top padding) before the navy
+   leaves a light gap (same as the .section top padding) before the navy
    Consensus section so the two never read as one block. */
 .statement-band {
   background: var(--navy);
   color: var(--paper);
-  padding: 110px 24px;
+  padding: 64px 24px;
   margin-bottom: 88px;
   text-align: center;
 }
@@ -2042,7 +2016,7 @@ html[data-motion="full"] .light-card:hover::before {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(44px, 7vw, 96px);
+  font-size: clamp(36px, 5vw, 64px);
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -2061,7 +2035,7 @@ html[data-motion="full"] .light-card:hover::before {
   justify-content: center;
   height: 120px;
   padding: 24px 28px;
-  background: var(--paper);
+  background: var(--background);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -2176,7 +2150,7 @@ html[data-motion="full"] .light-card:hover::before {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: 1px solid #d3cdbf;
+  border: 1px solid var(--line);
 }
 @media (max-width: 1000px) {
   .join-inner.has-photo {
@@ -2195,7 +2169,6 @@ html[data-motion="full"] .light-card:hover::before {
   padding-bottom: 88px;
 }
 .events-strip .section-heading {
-  align-items: baseline;
   margin-bottom: 20px;
 }
 .events-strip-list {
