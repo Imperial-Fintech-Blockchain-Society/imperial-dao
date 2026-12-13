@@ -28,7 +28,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 - `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, the statement band, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
 - `/about` — Society structure and the committee; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
-- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event (`initialMonth` in `lib/calendar.ts`); with nothing upcoming it stays on the current month and shows "Nothing scheduled this month". "Today" always returns to the current month.
+- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event, otherwise on the most recent month that had events, so it never opens empty while any event exists (`initialMonth` in `lib/calendar.ts`). Events that have ended are marked "Past event". "Today" always returns to the current month; an empty month offers a link to the nearest month with events.
 - `/software` — the engineering division, IFBS Consensus, the roadmap (Solana planned) and open-source aim.
 
 ## Project layout
@@ -79,7 +79,9 @@ The membership and social links come from https://linktr.ee/blockchain_ic. The s
 
 The site is deployed on Vercel through its GitHub integration. Every push to `main` deploys to production. Other branches and pull requests get their own preview URL, which is the place to check a change on a real phone before merging. A failed build leaves the live site unchanged.
 
-It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required.
+
+The site's public address comes from `lib/site.ts`: on Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically), elsewhere `http://localhost:3000`. It is the `metadataBase` for the social card and the base of `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`). Add new top-level pages to `sitePaths` in `lib/site.ts` so they appear in the sitemap. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
 
 ### Paper fund panel
 

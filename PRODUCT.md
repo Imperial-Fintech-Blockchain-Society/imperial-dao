@@ -27,7 +27,7 @@ A student society at Imperial that pairs market research with building real soft
 
 - Linktree (https://linktr.ee/blockchain_ic) is the hub for social links; WhatsApp is the main community channel.
 - Membership is bought on the Imperial College Union shop (2026–27 product).
-- IFBS Consensus is an external app at https://ifbsconsensus.com. The site describes it but does not collect votes or show fund performance.
+- IFBS Consensus is an external app at https://ifbsconsensus.com. The site describes it and shows a read-only paper fund value and chart fetched from its public API, but does not collect votes.
 - Events run on the Imperial academic calendar; dates are Europe/London calendar dates.
 
 ## Capabilities and Constraints

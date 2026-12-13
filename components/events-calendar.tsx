@@ -24,7 +24,8 @@ import { EmptyState } from "./ui";
 const categories = ["All events", "Trading", "Engineering", "Community"];
 export function EventsCalendar({ today }: { today: string }) {
   const [year, month] = today.split("-").map(Number);
-  // Opens on the current month if it has events, else the next month with one.
+  // Opens on the current month if it has events, else the next month with an
+  // upcoming one, else the most recent month that had events.
   const [view, setView] = useState(() => initialMonth(today, events));
   const [filter, setFilter] = useState("All events");
   const [selected, setSelected] = useState<string | null>(null);
