@@ -99,7 +99,7 @@ h1,
 h2,
 h3 {
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   font-weight: 500;
   text-wrap: balance;
 }
@@ -109,7 +109,7 @@ h2 {
   font-weight: 600;
 }
 h2 {
-  font-size: 44px;
+  font-size: 40px;
   margin-bottom: 0;
 }
 h3 {
@@ -232,8 +232,8 @@ h3 {
   font-family: var(--serif);
   font-style: normal;
   font-weight: 600;
-  font-size: 31px;
-  letter-spacing: -0.01em;
+  font-size: 29px;
+  letter-spacing: -0.015em;
   line-height: 1;
   color: var(--navy);
 }
@@ -363,8 +363,8 @@ html.menu-open {
   z-index: 2;
 }
 .hero h1 {
-  font-size: clamp(55px, 5.9vw, 83px);
-  letter-spacing: -0.065em;
+  font-size: clamp(50px, 5.3vw, 75px);
+  letter-spacing: -0.03em;
   line-height: 1.025;
   margin-bottom: 26px;
   font-weight: 500;
@@ -375,7 +375,7 @@ html.menu-open {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 .hero .eyebrow {
   line-height: 1.4;
@@ -437,7 +437,7 @@ html.menu-open {
   margin-top: 22px;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.3;
   color: var(--navy);
 }
@@ -700,7 +700,7 @@ html.reduce-motion .chain-slot {
   align-items: center;
 }
 .consensus-layout h2 {
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.12;
   margin-bottom: 24px;
 }
@@ -773,7 +773,7 @@ html.reduce-motion .chain-slot {
 }
 .fund-value {
   font-family: var(--serif);
-  font-size: 48px;
+  font-size: 44px;
   line-height: 1.1;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--paper);
@@ -845,7 +845,7 @@ html.reduce-motion .chain-slot {
     max-width: none;
   }
   .fund-value {
-    font-size: 40px;
+    font-size: 36px;
   }
   .fund-chart svg {
     height: 56px;
@@ -933,7 +933,7 @@ html.reduce-motion .chain-slot {
   margin-bottom: 20px;
 }
 .join-inner h2 {
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.09;
 }
 .join-inner p {
@@ -1052,10 +1052,10 @@ html.reduce-motion .chain-slot {
   border-bottom: 1px solid var(--line);
 }
 .page-intro h1 {
-  font-size: clamp(50px, 5.5vw, 77px);
+  font-size: clamp(45px, 5vw, 70px);
   line-height: 1.06;
   margin-bottom: 28px;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 .intro-description {
   max-width: 635px;
@@ -1346,7 +1346,7 @@ html.reduce-motion .chain-slot {
 }
 .calendar-header h3 {
   font-size: 22px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   margin-bottom: 0;
 }
 .calendar-header > div {
@@ -1529,7 +1529,7 @@ html.reduce-motion .chain-slot {
   margin-block: 45px 0;
 }
 .software-feature h2 {
-  font-size: 65px;
+  font-size: 58px;
   line-height: 1.05;
   margin-bottom: 25px;
 }
@@ -1648,7 +1648,7 @@ html.reduce-motion .chain-slot {
   padding-block: 120px;
 }
 .not-found h1 {
-  font-size: 70px;
+  font-size: 63px;
 }
 .not-found > p {
   margin-bottom: 30px;
@@ -1658,7 +1658,7 @@ html.reduce-motion .chain-slot {
     min-height: 720px;
   }
   .hero h1 {
-    font-size: 86px;
+    font-size: 78px;
   }
 }
 @media (max-width: 1150px) {
@@ -1673,7 +1673,7 @@ html.reduce-motion .chain-slot {
     min-height: 610px;
   }
   .hero h1 {
-    font-size: 6.1vw;
+    font-size: 5.5vw;
   }
   .hero-actions {
     gap: 20px;
@@ -1682,7 +1682,7 @@ html.reduce-motion .chain-slot {
     gap: 50px;
   }
   .consensus-layout h2 {
-    font-size: 40px;
+    font-size: 36px;
   }
   .division-card {
     padding-inline: 25px;
@@ -1725,7 +1725,7 @@ html.reduce-motion .chain-slot {
     gap: 10px;
   }
   .brand-word {
-    font-size: 26px;
+    font-size: 24px;
   }
   .brand img {
     width: 28px;
@@ -1754,10 +1754,10 @@ html.reduce-motion .chain-slot {
     gap: 20px;
   }
   .hero h1 {
-    font-size: clamp(47px, 9.7vw, 72px);
+    font-size: clamp(42px, 8.8vw, 64px);
     line-height: 1.06;
     white-space: normal;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.03em;
   }
   .hero .eyebrow {
     margin-bottom: 24px;
@@ -1783,7 +1783,7 @@ html.reduce-motion .chain-slot {
     margin-top: 16px;
   }
   .hero-motto {
-    font-size: 17px;
+    font-size: 16px;
   }
   .scroll-cue {
     bottom: 24px;
@@ -1801,7 +1801,7 @@ html.reduce-motion .chain-slot {
     margin-bottom: 17px;
   }
   h2 {
-    font-size: 37px;
+    font-size: 34px;
   }
   .division-grid {
     grid-template-columns: 1fr;
@@ -1851,7 +1851,7 @@ html.reduce-motion .chain-slot {
     gap: 30px;
   }
   .join-inner h2 {
-    font-size: 40px;
+    font-size: 36px;
   }
   .join-inner p {
     max-width: 340px;
@@ -1882,7 +1882,7 @@ html.reduce-motion .chain-slot {
     padding-block: 52px 43px;
   }
   .page-intro h1 {
-    font-size: clamp(41px, 8.7vw, 66px);
+    font-size: clamp(37px, 7.8vw, 60px);
   }
   .about-statement {
     padding-block: 39px;
@@ -1992,7 +1992,7 @@ html.reduce-motion .chain-slot {
     margin-top: 30px;
   }
   .software-feature h2 {
-    font-size: 57px;
+    font-size: 51px;
   }
   .software-workflow {
     gap: 0;
@@ -2032,7 +2032,7 @@ html.reduce-motion .chain-slot {
     padding-block: 80px;
   }
   .not-found h1 {
-    font-size: 46px;
+    font-size: 42px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2075,7 +2075,7 @@ html.reduce-motion .chain-slot {
   .header-join { padding-inline: 12px; }
 }
 @media (max-width: 380px) {
-  .hero h1 { font-size: 46px; }
+  .hero h1 { font-size: 41px; }
   .hero-actions { gap: 14px; }
 }
 /* ---- Site-wide motion (components/motion) ----
@@ -2163,7 +2163,7 @@ html[data-motion="full"] .light-card:hover::before {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(32px, 4.5vw, 58px);
   line-height: 1.05;
   letter-spacing: -0.01em;
 }

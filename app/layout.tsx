@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MotionBootScript } from "@/components/motion/boot-script";
@@ -8,18 +8,16 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 // Self-hosted by next/font (no request to Google at runtime). The CSS
 // variables feed --serif, --sans and --mono in globals.css.
-const serif = Cormorant_Garamond({
+// Newsreader is variable in weight and optical size (opsz), so display sizes
+// get the tighter headline cut automatically.
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: ["500", "600"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-serif",
 });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const viewport: Viewport = {
   themeColor: "#ffffff", // --background, behind the sticky header
 };
