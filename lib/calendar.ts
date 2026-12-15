@@ -77,3 +77,34 @@ export function formatEventDate(event: Dated) {
     ? `${start.getUTCDate()}–${dayMonth.format(end)}`
     : `${dayMonth.format(start)} – ${dayMonth.format(end)}`;
 }
+
+const weekdayLong = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
+  timeZone: "UTC",
+});
+const weekdayShort = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short",
+  timeZone: "UTC",
+});
+
+/**
+ * The two lines of the timeline's date label: "19 Jan" over "Tuesday" for one
+ * day; for a range, "26–30 Oct" over "Mon – Fri".
+ */
+export function eventDateLabel(event: Dated): { day: string; weekday: string } {
+  const start = utc(event.date);
+  if (!event.endDate || event.endDate === event.date)
+    return { day: dayMonth.format(start), weekday: weekdayLong.format(start) };
+  return {
+    day: formatEventDate(event),
+    weekday: `${weekdayShort.format(start)} – ${weekdayShort.format(utc(event.endDate))}`,
+  };
+}
+
+/** "Today" while an event is running, "Tomorrow" the day before it, else null. */
+export function relativeDay(event: Dated, today: string): "Today" | "Tomorrow" | null {
+  if (event.date <= today && (event.endDate ?? event.date) >= today) return "Today";
+  const next = utc(today);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return event.date === next.toISOString().slice(0, 10) ? "Tomorrow" : null;
+}

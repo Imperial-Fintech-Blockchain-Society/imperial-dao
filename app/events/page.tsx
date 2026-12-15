@@ -7,7 +7,8 @@ import { eventPhotos, events } from "@/lib/content";
 export const metadata: Metadata = { title: "Events" };
 export const dynamic = "force-dynamic";
 export default function Events() {
-  const { upcoming, past } = splitEvents(londonToday(), events);
+  const today = londonToday();
+  const { upcoming, past } = splitEvents(today, events);
   return (
     <>
       <PageIntro title="Events">
@@ -25,7 +26,7 @@ export default function Events() {
             <h2 id="upcoming-title">Upcoming</h2>
           </div>
         </div>
-        <UpcomingEvents items={upcoming} />
+        <UpcomingEvents items={upcoming} today={today} />
       </section>
       <section className="section container past-events" aria-labelledby="past-events-title">
         <div className="section-heading reveal">
@@ -33,7 +34,7 @@ export default function Events() {
             <h2 id="past-events-title">Past events</h2>
           </div>
         </div>
-        <PastEvents items={past} />
+        <PastEvents items={past} today={today} />
         <div className="past-grid reveal">
           {eventPhotos.map((p, i) => (
             <Image

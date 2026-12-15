@@ -30,7 +30,10 @@ export type SocietyEvent = {
   location: string;
   description?: string;
   type: "Trading" | "Engineering" | "Community";
+  /** Sign-up or details page; shows a "Register" button. */
   url?: string;
+  /** Optional cover image in public/, e.g. "/images/events/x.jpg", with alt text. */
+  image?: { src: string; alt: string };
 };
 // Committee members live in lib/committee.ts. Add approved research when available.
 export const research: ResearchItem[] = [];

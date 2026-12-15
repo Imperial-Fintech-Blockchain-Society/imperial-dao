@@ -28,7 +28,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 - `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, recent or upcoming events, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
 - `/about` — Society structure, the society committee and the ImperialDAO committee beneath it; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
-- `/events` — Upcoming events, soonest first (date, title, type, time and venue, description, and an "Event details" link when the event has a `url`), or a short "Nothing scheduled right now" note with the WhatsApp link when none are coming up. Past events follow, most recent first: the latest three, with the rest under "Show all past events". Then a "Past events" photo gallery. The upcoming/past split is `splitEvents` in `lib/calendar.ts`; an event still running today counts as upcoming.
+- `/events` — A dated timeline of event cards. Upcoming events come first, soonest first: the date and weekday on the left, then a card with the time (and a "Today" or "Tomorrow" label), title, type, venue, description, a "Register" button when the event has a `url`, and a cover image when it has an `image`. With nothing coming up it shows "Nothing scheduled right now" and the WhatsApp link. Past events follow on the same timeline, smaller and dimmed: the latest three, with the rest under "Show all past events". Then a "Past events" photo gallery. Helpers are in `lib/calendar.ts` (`splitEvents`, `eventDateLabel`, `relativeDay`); an event still running today counts as upcoming.
 - `/software` — the engineering division, IFBS Consensus, the roadmap (Solana planned) and open-source aim.
 
 ## Project layout
@@ -54,7 +54,7 @@ The research archive is intentionally empty until actual publications are ready.
 
 ### Events
 
-Use `YYYY-MM-DD` for `date`. Add `endDate` for a multi-day event; it shows as a range ("26–30 Oct", or "30 Oct – 2 Nov" across months) and stays under Upcoming until its last day. Set the event `type` to `Trading`, `Engineering`, or `Community`. Add an optional `description` and registration `url`.
+Use `YYYY-MM-DD` for `date`. Add `endDate` for a multi-day event; it shows as a range ("26–30 Oct", or "30 Oct – 2 Nov" across months) and stays under Upcoming until its last day. Set the event `type` to `Trading`, `Engineering`, or `Community`. Add an optional `description`, registration `url` (shows a "Register" button) and cover `image` (`{ src: "/images/events/name.jpg", alt: "…" }`, with the file in `public/images/events/`). Without an image the card simply has no cover.
 
 The supplied October programme is entered as **October 2026**, based on the date of the brief. Times and venues are marked to be announced; an upcoming event with neither shows "Time and venue to be announced". "Today" is the current date in the Europe/London timezone. Event dates are calendar dates, not UTC-shifted timestamps.
 

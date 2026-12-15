@@ -45,3 +45,20 @@ test("formatEventDate: single day, a range in one month, and a range across mont
   assert.equal(formatEventDate({ date: "2026-10-26", endDate: "2026-10-30" }), "26–30 Oct");
   assert.equal(formatEventDate({ date: "2026-10-30", endDate: "2026-11-02" }), "30 Oct – 2 Nov");
 });
+
+import { eventDateLabel, relativeDay } from "../lib/calendar.ts";
+
+test("eventDateLabel: day and weekday for one day, a weekday span for a range", () => {
+  assert.deepEqual(eventDateLabel({ date: "2027-01-19" }), { day: "19 Jan", weekday: "Tuesday" });
+  assert.deepEqual(eventDateLabel({ date: "2026-10-26", endDate: "2026-10-30" }), { day: "26–30 Oct", weekday: "Mon – Fri" });
+  assert.deepEqual(eventDateLabel({ date: "2026-10-30", endDate: "2026-11-02" }), { day: "30 Oct – 2 Nov", weekday: "Fri – Mon" });
+});
+
+test("relativeDay: Today for a running event, Tomorrow for the next day, else null", () => {
+  assert.equal(relativeDay({ date: "2026-12-15" }, "2026-12-15"), "Today");
+  assert.equal(relativeDay({ date: "2026-12-10", endDate: "2026-12-20" }, "2026-12-15"), "Today");
+  assert.equal(relativeDay({ date: "2026-12-16" }, "2026-12-15"), "Tomorrow");
+  assert.equal(relativeDay({ date: "2027-01-01" }, "2026-12-31"), "Tomorrow");
+  assert.equal(relativeDay({ date: "2026-12-17" }, "2026-12-15"), null);
+  assert.equal(relativeDay({ date: "2026-12-01" }, "2026-12-15"), null);
+});
