@@ -21,6 +21,9 @@ export function Footer() {
               />
             </Link>
             <p>Imperial Fintech &amp; Blockchain Society.</p>
+            <a className="footer-email" href={`mailto:${links.email}`}>
+              {links.email}
+            </a>
             {/* Society mark (source: assets/brand/society/, recoloured to paper with the
                 outer blocks at reduced opacity to keep its two-tone look) beside Imperial's
                 own artwork, reversed to paper (sources: assets/brand/imperial/).

@@ -1,61 +1,97 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Users } from "lucide-react";
 import { LinkedInIcon } from "./linkedin-icon";
-import { committee, hasPastCommittee } from "@/lib/committee";
+import {
+  committee,
+  hasPastCommittee,
+  splitCommittee,
+  type CommitteeMember,
+} from "@/lib/committee";
 import { EmptyState } from "./ui";
+
+function PersonCard({
+  p,
+  heading: Heading,
+  cardRef,
+}: {
+  p: CommitteeMember;
+  heading: "h3" | "h4";
+  cardRef?: Ref<HTMLElement>;
+}) {
+  return (
+    <article className="person light-card" ref={cardRef}>
+      <span className="person-initials">
+        {p.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")}
+      </span>
+      <span className="micro">{p.year}</span>
+      <div className="person-name">
+        <Heading>{p.name}</Heading>
+        {p.linkedin && (
+          <a
+            className="person-linkedin"
+            href={p.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${p.name} on LinkedIn (opens in a new tab)`}
+          >
+            <LinkedInIcon size={20} />
+          </a>
+        )}
+      </div>
+      <p>{p.role}</p>
+      {p.note && <p className="person-note">{p.note}</p>}
+    </article>
+  );
+}
+
 export function Committee() {
   const [tab, setTab] = useState("Current committee");
   // The tabs only exist once there is a past committee to switch to.
   const showTabs = hasPastCommittee(committee);
   const current = !showTabs || tab === "Current committee";
-  const people = committee.filter((p) => p.current === current);
-  return (
-    <>
-      {showTabs && (
-        <div className="tabs" role="group" aria-label="Committee archive">
-          {["Current committee", "Past committees"].map((t) => (
-            <button
-              className={tab === t ? "active" : ""}
-              onClick={() => setTab(t)}
-              key={t}
-              aria-pressed={tab === t}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
-      {people.length ? (
-        <div className="people-grid reveal">
-          {people.map((p) => (
-            <article className="person light-card" key={`${p.name}-${p.year}`}>
-              <span className="person-initials">
-                {p.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
-              </span>
-              <span className="micro">{p.year}</span>
-              <div className="person-name">
-                <h3>{p.name}</h3>
-                {p.linkedin && (
-                  <a
-                    className="person-linkedin"
-                    href={p.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${p.name} on LinkedIn (opens in a new tab)`}
-                  >
-                    <LinkedInIcon size={20} />
-                  </a>
-                )}
-              </div>
-              <p>{p.role}</p>
-            </article>
-          ))}
-        </div>
-      ) : (
+  const { society, dao, lead } = splitCommittee(
+    committee.filter((p) => p.current === current),
+  );
+
+  // The line from the DAO lead's card to the ImperialDAO committee: measured
+  // from the real layout so it follows the card at every grid width.
+  const treeRef = useRef<HTMLDivElement>(null);
+  const leadRef = useRef<HTMLElement>(null);
+  const daoRef = useRef<HTMLElement>(null);
+  const [path, setPath] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    const tree = treeRef.current;
+    const leadCard = leadRef.current;
+    const daoBox = daoRef.current;
+    if (!tree || !leadCard || !daoBox) {
+      setPath(null);
+      return;
+    }
+    const draw = () => {
+      const t = tree.getBoundingClientRect();
+      const l = leadCard.getBoundingClientRect();
+      const d = daoBox.getBoundingClientRect();
+      const x = l.left + l.width / 2 - t.left;
+      const top = l.bottom - t.top;
+      const end = d.top - t.top;
+      const mid = top + (end - top) / 2;
+      const rule = d.left - t.left + 0.75; // centre of the 1.5px left rule
+      setPath(`M${x} ${top}V${mid}H${rule}V${end}`);
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(tree);
+    return () => ro.disconnect();
+  }, [current, lead, dao.length]);
+
+  if (!society.length && !dao.length) {
+    return (
+      <>
+        <Tabs show={showTabs} tab={tab} setTab={setTab} />
         <EmptyState
           title={
             current
@@ -68,7 +104,77 @@ export function Committee() {
             ? "The current committee directory will be published here once confirmed. In the meantime, meet the society through our community."
             : "Past committee members will be recognised here as we bring our society archive together."}
         </EmptyState>
-      )}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Tabs show={showTabs} tab={tab} setTab={setTab} />
+      <div className="committee-tree reveal" ref={treeRef}>
+        <div className="people-grid">
+          {society.map((p) => (
+            <PersonCard
+              p={p}
+              heading="h3"
+              key={`${p.name}-${p.role}-${p.year}`}
+              cardRef={p === lead ? leadRef : undefined}
+            />
+          ))}
+        </div>
+        {dao.length > 0 && (
+          <section
+            className="dao-committee"
+            ref={daoRef}
+            aria-labelledby="dao-committee-title"
+          >
+            <div className="committee-group-head">
+              <h3 id="dao-committee-title">ImperialDAO committee</h3>
+              <p>Sits under the society committee.</p>
+            </div>
+            <div className="people-grid">
+              {dao.map((p) => (
+                <PersonCard
+                  p={p}
+                  heading="h4"
+                  key={`${p.name}-${p.role}-${p.year}`}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+        {path && (
+          <svg className="committee-connector" aria-hidden="true">
+            <path d={path} />
+          </svg>
+        )}
+      </div>
     </>
+  );
+}
+
+function Tabs({
+  show,
+  tab,
+  setTab,
+}: {
+  show: boolean;
+  tab: string;
+  setTab: (t: string) => void;
+}) {
+  if (!show) return null;
+  return (
+    <div className="tabs" role="group" aria-label="Committee archive">
+      {["Current committee", "Past committees"].map((t) => (
+        <button
+          className={tab === t ? "active" : ""}
+          onClick={() => setTab(t)}
+          key={t}
+          aria-pressed={tab === t}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
   );
 }

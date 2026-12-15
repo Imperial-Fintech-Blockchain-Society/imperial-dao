@@ -62,7 +62,7 @@ export default function About() {
       <section className="section container committee-section">
         <div className="section-heading reveal">
           <div>
-            <h2>Committee 2026–27</h2>
+            <h2>Imperial Fintech &amp; Blockchain Society Committee 2026–27</h2>
           </div>
         </div>
         <Committee />

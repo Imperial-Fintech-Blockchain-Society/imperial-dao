@@ -11,6 +11,7 @@ export const links = {
   github: "https://github.com/Imperial-Fintech-Blockchain-Society",
   consensus: "https://ifbsconsensus.com",
   consensusFund: "https://www.ifbsconsensus.com/fund",
+  email: "imperialblockchainsociety@imperial.ac.uk",
 };
 export type ResearchItem = {
   title: string;

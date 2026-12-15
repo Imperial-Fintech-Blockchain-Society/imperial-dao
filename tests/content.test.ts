@@ -54,3 +54,29 @@ test("the homepage join photo is the lecture theatre", () => {
 test("the launch-panel photo (readable slide, carousel dots) is not shown", () => {
   assert.ok(!eventPhotos.some((p) => p.src.includes("launch-panel")));
 });
+
+import { splitCommittee } from "../lib/committee.ts";
+test("splitCommittee puts the DAO lead last and separates the DAO committee", () => {
+  const base = { role: "R", year: "2026–27", current: true };
+  const list = [
+    { ...base, name: "A" },
+    { ...base, name: "Lead", leads: "dao" as const },
+    { ...base, name: "B" },
+    { ...base, name: "D1", team: "dao" as const },
+  ];
+  const { society, dao, lead } = splitCommittee(list);
+  assert.deepEqual(society.map((p) => p.name), ["A", "B", "Lead"]);
+  assert.deepEqual(dao.map((p) => p.name), ["D1"]);
+  assert.equal(lead?.name, "Lead");
+});
+test("splitCommittee keeps the listed order when there is no DAO committee", () => {
+  const base = { role: "R", year: "2026–27", current: true };
+  const list = [{ ...base, name: "A" }, { ...base, name: "Lead", leads: "dao" as const }, { ...base, name: "B" }];
+  const { society, dao, lead } = splitCommittee(list);
+  assert.deepEqual(society.map((p) => p.name), ["A", "Lead", "B"]);
+  assert.equal(dao.length, 0);
+  assert.equal(lead, undefined);
+});
+test("the real committee has exactly one DAO lead", () => {
+  assert.equal(committee.filter((p) => p.leads === "dao" && p.current).length, 1);
+});

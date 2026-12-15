@@ -26,7 +26,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 ## Pages
 
 - `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, recent or upcoming events, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
-- `/about` — Society structure and the committee; a "Past committees" tab appears once past members exist.
+- `/about` — Society structure, the society committee and the ImperialDAO committee beneath it; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
 - `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event, otherwise on the most recent month that had events, so it never opens empty while any event exists (`initialMonth` in `lib/calendar.ts`). Events that have ended are marked "Past event". "Today" always returns to the current month; an empty month offers a link to the nearest month with events.
 - `/software` — the engineering division, IFBS Consensus, the roadmap (Solana planned) and open-source aim.
@@ -46,7 +46,7 @@ Edit `lib/content.ts` for the public links, research archive, and event programm
 
 ### Committee
 
-Edit `lib/committee.ts` (step-by-step handover notes are at the top of the file). Add a record to `committee` with a name, role, academic year, and `current` flag. Set `current: false` to include a member in the past committee archive. A LinkedIn URL is optional. The supplied current committee is listed under 2026–27.
+Edit `lib/committee.ts` (step-by-step handover notes are at the top of the file). ImperialDAO committee members take `team: "dao"` and appear in their own section under the society committee, joined by a line from the member marked `leads: "dao"`. Add a record to `committee` with a name, role, academic year, and `current` flag. Set `current: false` to include a member in the past committee archive. A LinkedIn URL is optional. The supplied current committee is listed under 2026–27.
 
 ### Research
 
