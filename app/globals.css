@@ -1189,17 +1189,41 @@ html.reduce-motion .chain-slot {
   font-size: var(--text-label);
   color: var(--muted);
 }
-.person > h3 {
-  font-size: 26px;
+.person-name {
   margin: 12px 0 10px;
+}
+.person-name h3 {
+  display: inline;
+  font-size: 26px;
+  margin: 0;
 }
 .person > p {
   line-height: var(--lh-body);
   font-size: var(--text-body);
   margin-bottom: 0;
 }
-.person .text-link {
-  margin-top: 17px;
+/* LinkedIn mark: 22px glyph in a 44px tap target, pulled back so the glyph
+   lines up with the card text. */
+.person-linkedin {
+  position: relative;
+  display: inline-flex;
+  vertical-align: -2px;
+  margin-left: 8px;
+  color: var(--navy);
+  transition: color 0.2s ease;
+}
+/* 44px tap target around the 20px mark without growing the line. */
+.person-linkedin::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+.person-linkedin:hover {
+  color: #0a66c2; /* LinkedIn blue */
+}
+.person-linkedin:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
 }
 .research-context {
   padding-block: 30px;
@@ -1906,7 +1930,7 @@ html.reduce-motion .chain-slot {
   .person {
     padding: 20px;
   }
-  .person > h3 {
+  .person-name h3 {
     font-size: 22px;
   }
   .person-initials {

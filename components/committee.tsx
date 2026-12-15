@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Users, ArrowUpRight } from "lucide-react";
+import { Users } from "lucide-react";
+import { LinkedInIcon } from "./linkedin-icon";
 import { committee, hasPastCommittee } from "@/lib/committee";
 import { EmptyState } from "./ui";
 export function Committee() {
@@ -36,17 +37,21 @@ export function Committee() {
                   .join("")}
               </span>
               <span className="micro">{p.year}</span>
-              <h3>{p.name}</h3>
+              <div className="person-name">
+                <h3>{p.name}</h3>
+                {p.linkedin && (
+                  <a
+                    className="person-linkedin"
+                    href={p.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${p.name} on LinkedIn (opens in a new tab)`}
+                  >
+                    <LinkedInIcon size={20} />
+                  </a>
+                )}
+              </div>
               <p>{p.role}</p>
-              {p.linkedin && (
-                <a
-                  className="text-link"
-                  href={p.linkedin}
-                  aria-label={`${p.name} on LinkedIn`}
-                >
-                  LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
             </article>
           ))}
         </div>
