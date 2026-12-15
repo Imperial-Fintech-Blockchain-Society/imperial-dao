@@ -17,7 +17,7 @@ Open http://localhost:3000.
 npm run build      # Production build, including TypeScript validation
 npm run start      # Serve the production build
 npm run typecheck # Standalone type check after Next.js types are generated
-npm test           # Unit tests: calendar, palette contrast and the CSS palette mirror, motion and network maths, crest data, content, paper fund
+npm test           # Unit tests: events, palette contrast and the CSS palette mirror, motion and network maths, crest data, content, paper fund
 npm run crest      # Regenerate the crest assets (only when the crest artwork changes)
 ```
 
@@ -28,14 +28,14 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 - `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, recent or upcoming events, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
 - `/about` — Society structure, the society committee and the ImperialDAO committee beneath it; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
-- `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event, otherwise on the most recent month that had events, so it never opens empty while any event exists (`initialMonth` in `lib/calendar.ts`). Events that have ended are marked "Past event". "Today" always returns to the current month; an empty month offers a link to the nearest month with events.
+- `/events` — Upcoming events, soonest first (date, title, type, time and venue, description, and an "Event details" link when the event has a `url`), or a short "Nothing scheduled right now" note with the WhatsApp link when none are coming up. Past events follow, most recent first: the latest three, with the rest under "Show all past events". Then a "Past events" photo gallery. The upcoming/past split is `splitEvents` in `lib/calendar.ts`; an event still running today counts as upcoming.
 - `/software` — the engineering division, IFBS Consensus, the roadmap (Solana planned) and open-source aim.
 
 ## Project layout
 
 - `app/` — routes, `layout.tsx` (fonts, motion provider) and `globals.css` (all styling).
 - `components/` — page sections; `crest/` (hero crest), `hero/` (block network), `motion/` (motion provider, boot script).
-- `lib/` — content (`content.ts`), palette (`theme.ts`), calendar, and the tested motion and network maths.
+- `lib/` — content (`content.ts`), palette (`theme.ts`), event helpers (`calendar.ts`), and the tested motion and network maths.
 - `public/` — crest SVGs and the Imperial logo (`brand/`; Imperial source files in `assets/brand/imperial/`), event photos (`images/events/`), partner logos (`partners/`).
 - `docs/superpowers/` — the approved redesign spec and its implementation plan.
 - `PRODUCT.md` — who the site is for and what it must do; read by the Impeccable design skill.
@@ -54,9 +54,9 @@ The research archive is intentionally empty until actual publications are ready.
 
 ### Events
 
-Use `YYYY-MM-DD` for `date`. Add `endDate` for a multi-day event; the calendar includes both endpoints and supports events crossing month boundaries. Set the event `type` to `Trading`, `Engineering`, or `Community`. Add an optional `description` and registration `url`.
+Use `YYYY-MM-DD` for `date`. Add `endDate` for a multi-day event; it shows as a range ("26–30 Oct", or "30 Oct – 2 Nov" across months) and stays under Upcoming until its last day. Set the event `type` to `Trading`, `Engineering`, or `Community`. Add an optional `description` and registration `url`.
 
-The supplied October programme is entered as **October 2026**, based on the date of the brief. Times and venues are marked to be announced. The calendar opens on the current month in the Europe/London timezone. Event dates are calendar dates, not UTC-shifted timestamps.
+The supplied October programme is entered as **October 2026**, based on the date of the brief. Times and venues are marked to be announced; an upcoming event with neither shows "Time and venue to be announced". "Today" is the current date in the Europe/London timezone. Event dates are calendar dates, not UTC-shifted timestamps.
 
 ### Statement band and partners
 
@@ -81,7 +81,7 @@ The site is deployed on Vercel through its GitHub integration. Every push to `ma
 
 It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required.
 
-The site's public address comes from `lib/site.ts`: on Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically), elsewhere `http://localhost:3000`. It is the `metadataBase` for the social card and the base of `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`). Add new top-level pages to `sitePaths` in `lib/site.ts` so they appear in the sitemap. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee` in `lib/committee.ts`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+The site's public address comes from `lib/site.ts`: on Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically), elsewhere `http://localhost:3000`. It is the `metadataBase` for the social card and the base of `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`). Add new top-level pages to `sitePaths` in `lib/site.ts` so they appear in the sitemap. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee` in `lib/committee.ts`). The events route is server rendered so the upcoming/past split always uses the current London date. Other pages are prerendered.
 
 ### Paper fund panel
 

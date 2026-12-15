@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EventsCalendar } from "@/components/events-calendar";
+import { UpcomingEvents, PastEvents } from "@/components/events-list";
 import { PageIntro, JoinSection } from "@/components/ui";
-import { londonToday } from "@/lib/calendar";
-import { eventPhotos } from "@/lib/content";
+import { londonToday, splitEvents } from "@/lib/calendar";
+import { eventPhotos, events } from "@/lib/content";
 export const metadata: Metadata = { title: "Events" };
 export const dynamic = "force-dynamic";
 export default function Events() {
+  const { upcoming, past } = splitEvents(londonToday(), events);
   return (
     <>
       <PageIntro title="Events">
@@ -15,13 +16,16 @@ export default function Events() {
           London time.
         </p>
       </PageIntro>
-      <section className="section container calendar-section">
+      <section
+        className="section container upcoming-events"
+        aria-labelledby="upcoming-title"
+      >
         <div className="section-heading reveal">
           <div>
-            <h2>Calendar</h2>
+            <h2 id="upcoming-title">Upcoming</h2>
           </div>
         </div>
-        <EventsCalendar today={londonToday()} />
+        <UpcomingEvents items={upcoming} />
       </section>
       <section className="section container past-events" aria-labelledby="past-events-title">
         <div className="section-heading reveal">
@@ -29,6 +33,7 @@ export default function Events() {
             <h2 id="past-events-title">Past events</h2>
           </div>
         </div>
+        <PastEvents items={past} />
         <div className="past-grid reveal">
           {eventPhotos.map((p, i) => (
             <Image
