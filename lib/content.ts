@@ -100,8 +100,9 @@ export const events: SocietyEvent[] = [
   },
 ];
 
-// TODO(society): confirm wording
-export const statement = "Research. Trade. Build.";
+// The navy statement band on the homepage. Empty hides it; add a short line
+// (at most 40 characters) once the society has confirmed one.
+export const statement = "";
 
 export type Partner = { name: string; logo: string; url: string };
 // Logos live in public/partners/. Add entries here once partners are confirmed.

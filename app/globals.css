@@ -2309,9 +2309,10 @@ html[data-motion="full"] .light-card:hover::before {
   }
 }
 
-/* Homepage events strip: sits in the paper gap after the statement band (the
-   band's bottom margin is its top spacing) and before the navy Consensus
-   section. A plain dated list, not cards. */
+/* Homepage events strip: no top padding of its own; the gap above comes from
+   the divisions section's bottom padding, or the statement band's bottom
+   margin when the band is shown. Sits before the navy Consensus section. A
+   plain dated list, not cards. */
 .events-strip {
   padding-bottom: 88px;
 }

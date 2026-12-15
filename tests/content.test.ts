@@ -22,10 +22,8 @@ test("isValidPartner rejects malformed partners", () => {
 test("partners are well formed", () => {
   assert.ok(partners.every(isValidPartner));
 });
-test("statement is a short single line", () => {
-  assert.ok(
-    statement.length > 0 && statement.length <= 40 && !statement.includes("\n"),
-  );
+test("statement is empty (band hidden) or a short single line", () => {
+  assert.ok(statement.length <= 40 && !statement.includes("\n"));
 });
 
 import { existsSync } from "node:fs";

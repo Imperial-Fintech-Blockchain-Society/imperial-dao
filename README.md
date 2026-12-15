@@ -25,7 +25,7 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 
 ## Pages
 
-- `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, the statement band, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
+- `/` — Hero with the interactive crest and block-network backdrop, the trading and engineering divisions, recent or upcoming events, IFBS Consensus, a community photo and membership. A partners grid appears automatically once partners are added.
 - `/about` — Society structure and the committee; a "Past committees" tab appears once past members exist.
 - `/research` — Searchable archive with article, investment pitch, and slide filters, shown once research is published (a short notice until then).
 - `/events` — Interactive Monday-first calendar, event categories, date selection, monthly agenda, and a "Past events" photo gallery. The calendar opens on the current month if it has events, otherwise on the next month that has an upcoming event, otherwise on the most recent month that had events, so it never opens empty while any event exists (`initialMonth` in `lib/calendar.ts`). Events that have ended are marked "Past event". "Today" always returns to the current month; an empty month offers a link to the nearest month with events.
@@ -60,7 +60,7 @@ The supplied October programme is entered as **October 2026**, based on the date
 
 ### Statement band and partners
 
-The navy band on the homepage reads from `statement` in `lib/content.ts`. To show sponsors, add the logo file to `public/partners/` and an entry to `partners` with `name`, `logo` (for example `/partners/acme.svg`) and an `https://` `url`. The partners section stays hidden while the list is empty, and `tests/content.test.ts` rejects invalid entries.
+The navy statement band on the homepage reads from `statement` in `lib/content.ts`. It is empty for now, which hides the band; set it to a confirmed line of at most 40 characters to show it again (`tests/content.test.ts` checks the length). To show sponsors, add the logo file to `public/partners/` and an entry to `partners` with `name`, `logo` (for example `/partners/acme.svg`) and an `https://` `url`. The partners section stays hidden while the list is empty, and `tests/content.test.ts` rejects invalid entries.
 
 ### Event photos
 

@@ -36,14 +36,14 @@ A student society at Imperial that pairs market research with building real soft
 - Content lives in `lib/content.ts`, reviewed in code. No CMS, database, analytics or admin login.
 - Next.js 16 App Router, React 19, TypeScript, plain CSS in `app/globals.css`, Lucide icons. `/events` is server-rendered; other pages are prerendered.
 - Terminology: "ImperialDAO" and "Imperial Fintech & Blockchain Society" (IFBS) are the same society; "IFBS Consensus" is the app; "paper fund" means simulated capital.
-- Open: statement band wording ("Research. Trade. Build." is a placeholder awaiting society confirmation), partner and sponsor list, event times and venues (currently "To be announced"), past committee records, founding date, member numbers.
+- Open: statement band wording (the band is hidden until the society confirms a line; "Research. Trade. Build." was dropped as generic), partner and sponsor list, event times and venues (currently "To be announced"), past committee records, founding date, member numbers.
 
 ## Brand Commitments
 
 - Name: ImperialDAO / Imperial Fintech & Blockchain Society.
 - Crest artwork (`assets/brand/crest-source.svg`) with the motto "Act as one, prosper as many" (Latin on the banner: AGITE UT UNUM FLOREATE UT MULTI). The crest is the site's identity in header, hero and footer.
 - Tone: calm, professional and credible to students, sponsors and industry; must not feel like an art exhibition or a game (design doc anti-goals).
-- Settled by the user: navy-led palette on a white background (changed from warm paper in December 2026; the crest keeps its cream), the crest shatter interaction, the hero block-network backdrop, the statement band, the sticky header with the crest. No manifesto strip.
+- Settled by the user: navy-led palette on a white background (changed from warm paper in December 2026; the crest keeps its cream), the crest shatter interaction, the hero block-network backdrop, the statement band (shown only with confirmed wording), the sticky header with the crest. No manifesto strip.
 
 ## Evidence on Hand
 
