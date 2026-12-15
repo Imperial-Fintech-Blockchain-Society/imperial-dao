@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Users, ArrowUpRight } from "lucide-react";
-import { committee, hasPastCommittee } from "@/lib/content";
+import { committee, hasPastCommittee } from "@/lib/committee";
 import { EmptyState } from "./ui";
 export function Committee() {
   const [tab, setTab] = useState("Current committee");

@@ -12,13 +12,6 @@ export const links = {
   consensus: "https://ifbsconsensus.com",
   consensusFund: "https://www.ifbsconsensus.com/fund",
 };
-export type CommitteeMember = {
-  name: string;
-  role: string;
-  year: string;
-  current: boolean;
-  linkedin?: string;
-};
 export type ResearchItem = {
   title: string;
   type: "Article" | "Investment pitch" | "Slides";
@@ -38,30 +31,7 @@ export type SocietyEvent = {
   type: "Trading" | "Engineering" | "Community";
   url?: string;
 };
-// Committee and events supplied by the society. Add approved research when available.
-export const committee: CommitteeMember[] = [
-  {
-    name: "Eren Geridonmez",
-    role: "Co-president",
-    year: "2026–27",
-    current: true,
-  },
-  { name: "May Yu", role: "Co-president", year: "2026–27", current: true },
-  { name: "Yin Chun", role: "Treasurer", year: "2026–27", current: true },
-  {
-    name: "Zak Nowshadi",
-    role: "Head of ImperialDAO",
-    year: "2026–27",
-    current: true,
-  },
-  { name: "Qi Z.", role: "Head of Marketing", year: "2026–27", current: true },
-  {
-    name: "Kieran Kwa",
-    role: "Head of Outreach",
-    year: "2026–27",
-    current: true,
-  },
-];
+// Committee members live in lib/committee.ts. Add approved research when available.
 export const research: ResearchItem[] = [];
 // Event dates use YYYY-MM-DD and are interpreted as Europe/London calendar dates.
 export const events: SocietyEvent[] = [
@@ -167,7 +137,3 @@ export const eventPhotos: EventPhoto[] = [
 // Homepage join-section photo: the lecture theatre, not the branded group shot.
 export const joinPhoto: EventPhoto = eventPhotos[1];
 
-/** True once at least one past committee member exists (shows the tab). */
-export function hasPastCommittee(list: { current: boolean }[]): boolean {
-  return list.some((p) => !p.current);
-}

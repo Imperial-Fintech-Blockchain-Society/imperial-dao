@@ -42,11 +42,11 @@ Tests use Node's built-in runner (`node:test`); there is no browser test suite. 
 
 ## Update society content
 
-Edit `lib/content.ts`. It contains the public links, committee directory, research archive, and event programme. Content changes are reviewed in code and published with the site; no database, API keys, or admin account is needed.
+Edit `lib/content.ts` for the public links, research archive, and event programme, and `lib/committee.ts` for the committee. Content changes are reviewed in code and published with the site; no database, API keys, or admin account is needed.
 
 ### Committee
 
-Add a record to `committee` with a name, role, academic year, and `current` flag. Set `current: false` to include a member in the past committee archive. A LinkedIn URL is optional. The supplied current committee is listed under 2026–27.
+Edit `lib/committee.ts` (step-by-step handover notes are at the top of the file). Add a record to `committee` with a name, role, academic year, and `current` flag. Set `current: false` to include a member in the past committee archive. A LinkedIn URL is optional. The supplied current committee is listed under 2026–27.
 
 ### Research
 
@@ -81,7 +81,7 @@ The site is deployed on Vercel through its GitHub integration. Every push to `ma
 
 It also runs on any Node-compatible Next.js host with `npm run build` and `npm run start`. No environment variables are required.
 
-The site's public address comes from `lib/site.ts`: on Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically), elsewhere `http://localhost:3000`. It is the `metadataBase` for the social card and the base of `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`). Add new top-level pages to `sitePaths` in `lib/site.ts` so they appear in the sitemap. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
+The site's public address comes from `lib/site.ts`: on Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically), elsewhere `http://localhost:3000`. It is the `metadataBase` for the social card and the base of `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`). Add new top-level pages to `sitePaths` in `lib/site.ts` so they appear in the sitemap. Sections that have no content yet stay hidden and reappear automatically once content exists: the /research archive (search, filters and list; a one-line notice shows meanwhile) while `research` is empty, and the /about "Past committees" tab while no committee member has `current: false` (`hasPastCommittee` in `lib/committee.ts`). The events route is server rendered so the calendar always opens at the current London date. Other pages are prerendered.
 
 ### Paper fund panel
 

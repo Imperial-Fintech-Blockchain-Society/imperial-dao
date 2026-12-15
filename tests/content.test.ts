@@ -38,7 +38,7 @@ test("event photos have alt text, live under /images/events/ and exist", () => {
   }
 });
 
-import { committee, hasPastCommittee } from "../lib/content.ts";
+import { committee, hasPastCommittee } from "../lib/committee.ts";
 test("hasPastCommittee is true only when a past member exists", () => {
   const m = { name: "A", role: "R", year: "2025–26" };
   assert.equal(hasPastCommittee([{ ...m, current: true }]), false);
