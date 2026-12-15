@@ -143,7 +143,18 @@ export function Committee() {
             aria-labelledby="dao-committee-title"
           >
             <div className="committee-group-head">
-              <h3 id="dao-committee-title">ImperialDAO Committee</h3>
+              <h3 id="dao-committee-title">
+                ImperialDAO Committee{" "}
+                {/* Decorative: the heading names the DAO. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="committee-mark committee-mark-shield"
+                  src="/brand/shield-navy.svg"
+                  alt=""
+                  width={34}
+                  height={46}
+                />
+              </h3>
               <p>Sits under the Society Committee.</p>
             </div>
             <div className="people-grid">

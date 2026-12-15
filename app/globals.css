@@ -1237,12 +1237,26 @@ html.reduce-motion .chain-slot {
   padding-left: 40px;
   border-left: 1.5px solid var(--navy);
 }
+/* Committee headings end with their mark (society blocks / DAO shield),
+   inline after the last word so it stays beside the text when it wraps.
+   Sized in em to scale with the heading. */
+.committee-mark {
+  display: inline-block;
+  height: 0.8em;
+  width: auto;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+}
+.committee-mark-shield {
+  height: 1em;
+  vertical-align: -0.15em;
+}
 .committee-group-head h3 {
   /* Same serif as the society committee heading, one step smaller. */
   font-family: var(--serif);
   font-weight: 600;
   font-size: 32px;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 .committee-group-head p {
   margin: 0;

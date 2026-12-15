@@ -62,7 +62,18 @@ export default function About() {
       <section className="section container committee-section">
         <div className="section-heading reveal">
           <div>
-            <h2>Imperial Fintech &amp; Blockchain Society Committee 2026–27</h2>
+            <h2>
+              Imperial Fintech &amp; Blockchain Society Committee 2026–27{" "}
+              {/* Decorative: the heading names the society. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="committee-mark"
+                src="/brand/society-logo.svg"
+                alt=""
+                width={44}
+                height={41}
+              />
+            </h2>
           </div>
         </div>
         <Committee />
