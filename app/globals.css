@@ -1250,6 +1250,10 @@ html.reduce-motion .chain-slot {
   font-size: var(--text-body);
   line-height: var(--lh-body);
 }
+/* With the connector drawn, the SVG line is the rule (one continuous stroke). */
+.dao-committee.is-connected {
+  border-left-color: transparent;
+}
 .dao-committee .people-grid {
   margin-top: 24px;
 }

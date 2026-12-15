@@ -79,11 +79,12 @@ export function Committee() {
       const d = daoBox.getBoundingClientRect();
       const x = l.left + l.width / 2 - t.left;
       const top = l.bottom - t.top;
-      const end = d.top - t.top;
-      const mid = top + (end - top) / 2;
+      const start = d.top - t.top;
+      const end = d.bottom - t.top; // the line is the section's whole rule
+      const mid = top + (start - top) / 2;
       const rule = d.left - t.left + 0.75; // centre of the 1.5px left rule
       // Rounded elbows: down from the card, across, then down into the rule.
-      const r = Math.max(0, Math.min(14, (x - rule) / 2, (end - top) / 2));
+      const r = Math.max(0, Math.min(14, (x - rule) / 2, (start - top) / 2));
       setLine({
         d:
           `M${x} ${top}V${mid - r}` +
@@ -137,7 +138,7 @@ export function Committee() {
         </div>
         {dao.length > 0 && (
           <section
-            className="dao-committee"
+            className={`dao-committee${line ? " is-connected" : ""}`}
             ref={daoRef}
             aria-labelledby="dao-committee-title"
           >
