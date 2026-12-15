@@ -143,8 +143,8 @@ export function Committee() {
             aria-labelledby="dao-committee-title"
           >
             <div className="committee-group-head">
-              <h3 id="dao-committee-title">ImperialDAO committee</h3>
-              <p>Sits under the society committee.</p>
+              <h3 id="dao-committee-title">ImperialDAO Committee</h3>
+              <p>Sits under the Society Committee.</p>
             </div>
             <div className="people-grid">
               {dao.map((p) => (
