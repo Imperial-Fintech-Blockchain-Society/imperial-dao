@@ -39,7 +39,11 @@ export function Committee() {
               <h3>{p.name}</h3>
               <p>{p.role}</p>
               {p.linkedin && (
-                <a className="text-link" href={p.linkedin}>
+                <a
+                  className="text-link"
+                  href={p.linkedin}
+                  aria-label={`${p.name} on LinkedIn`}
+                >
                   LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}

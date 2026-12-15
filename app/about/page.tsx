@@ -64,7 +64,6 @@ export default function About() {
           <div>
             <h2>Committee 2026–27</h2>
           </div>
-          <p>The students running the society this year.</p>
         </div>
         <Committee />
       </section>
