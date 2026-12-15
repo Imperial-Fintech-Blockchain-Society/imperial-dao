@@ -62,13 +62,15 @@ export function Committee() {
   const treeRef = useRef<HTMLDivElement>(null);
   const leadRef = useRef<HTMLElement>(null);
   const daoRef = useRef<HTMLElement>(null);
-  const [path, setPath] = useState<string | null>(null);
+  const [line, setLine] = useState<{ d: string; x: number; y: number } | null>(
+    null,
+  );
   useLayoutEffect(() => {
     const tree = treeRef.current;
     const leadCard = leadRef.current;
     const daoBox = daoRef.current;
     if (!tree || !leadCard || !daoBox) {
-      setPath(null);
+      setLine(null);
       return;
     }
     const draw = () => {
@@ -80,7 +82,18 @@ export function Committee() {
       const end = d.top - t.top;
       const mid = top + (end - top) / 2;
       const rule = d.left - t.left + 0.75; // centre of the 1.5px left rule
-      setPath(`M${x} ${top}V${mid}H${rule}V${end}`);
+      // Rounded elbows: down from the card, across, then down into the rule.
+      const r = Math.max(0, Math.min(14, (x - rule) / 2, (end - top) / 2));
+      setLine({
+        d:
+          `M${x} ${top}V${mid - r}` +
+          `Q${x} ${mid} ${x - r} ${mid}` +
+          `H${rule + r}` +
+          `Q${rule} ${mid} ${rule} ${mid + r}` +
+          `V${end}`,
+        x,
+        y: top,
+      });
     };
     draw();
     const ro = new ResizeObserver(draw);
@@ -143,9 +156,10 @@ export function Committee() {
             </div>
           </section>
         )}
-        {path && (
+        {line && (
           <svg className="committee-connector" aria-hidden="true">
-            <path d={path} />
+            <path d={line.d} />
+            <circle cx={line.x} cy={line.y} r={3.5} />
           </svg>
         )}
       </div>

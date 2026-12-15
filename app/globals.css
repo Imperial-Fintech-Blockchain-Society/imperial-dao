@@ -1265,6 +1265,12 @@ html.reduce-motion .chain-slot {
   fill: none;
   stroke: var(--navy);
   stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Anchor dot where the line leaves the Head of ImperialDAO's card. */
+.committee-connector circle {
+  fill: var(--navy);
 }
 @media (max-width: 760px) {
   .dao-committee {
