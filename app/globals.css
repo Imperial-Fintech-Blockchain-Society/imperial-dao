@@ -1238,7 +1238,10 @@ html.reduce-motion .chain-slot {
   border-left: 1.5px solid var(--navy);
 }
 .committee-group-head h3 {
-  font-size: 26px;
+  /* Same serif as the society committee heading, one step smaller. */
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 32px;
   margin: 0 0 6px;
 }
 .committee-group-head p {
@@ -1267,6 +1270,9 @@ html.reduce-motion .chain-slot {
   .dao-committee {
     margin: 48px 0 0 8px;
     padding-left: 16px;
+  }
+  .committee-group-head h3 {
+    font-size: 28px;
   }
 }
 .person-linkedin {
