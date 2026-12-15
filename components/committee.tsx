@@ -155,7 +155,7 @@ export function Committee() {
                   height={46}
                 />
               </h3>
-              <p>Sits under the Society Committee.</p>
+              <p>Sits under the Fintech &amp; Blockchain Society.</p>
             </div>
             <div className="people-grid">
               {dao.map((p) => (
